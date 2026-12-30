@@ -14,4 +14,6 @@ Play it online: https://tariqhamid.github.io/oud-play-along/
 
 Or open `index.html` in any browser. It needs no internet connection or installation. Add `#canon`, `#misirlou`, `#uskudar`, `#exercise53`, `#canon-drill`, `#misirlou-drill` or `#uskudar-drill` to the address to open a piece directly.
 
+To share a tune with a picture preview, use its own address: [Canon in D](https://tariqhamid.github.io/oud-play-along/canon/), [Misirlou](https://tariqhamid.github.io/oud-play-along/misirlou/), [Üsküdar’a gider iken](https://tariqhamid.github.io/oud-play-along/uskudar/).
+
 The fingerings are suggestions.
