@@ -6,11 +6,12 @@ A single web page for practising four pieces on one Turkish oud:
 - **Misirlou**: the melody credited to N. Roubanis (1934), in two keys
 - **Üsküdar’a gider iken** (Katibim): a traditional Istanbul song, following Exercise 52 in Baha Yetkin’s *Turkish Oud Method, Volume I* (2022)
 - **Exercise 53**: a scale speed drill by Baha Yetkin, from *Turkish Oud Method, Volume I* (© Baha Yetkin 2022, www.bahayetkin.com)
+- **Speed drills** for Canon in D, Misirlou and Üsküdar’a, written for this page, with an option to raise the tempo by 5 after every run
 
-The music scrolls and highlights each note as it plays. A floating fretboard shows the string, position and finger.
+The music scrolls and highlights each note as it plays. A floating fretboard shows the string, position and finger, and flashing lights count the beats in each bar.
 
 Play it online: https://tariqhamid.github.io/oud-play-along/
 
-Or open `index.html` in any browser. It needs no internet connection or installation. Add `#canon`, `#misirlou`, `#uskudar` or `#exercise53` to the address to open a piece directly.
+Or open `index.html` in any browser. It needs no internet connection or installation. Add `#canon`, `#misirlou`, `#uskudar`, `#exercise53`, `#canon-drill`, `#misirlou-drill` or `#uskudar-drill` to the address to open a piece directly.
 
 The fingerings are suggestions.
