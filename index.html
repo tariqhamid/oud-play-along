@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Turkish oud play-along</title>
-<meta name="claude:search" content="Play-along music for one Turkish oud with two pieces, Canon in D and Misirlou. Sheet music scrolls and highlights each note as it plays, with note names, finger numbers and string positions. A draggable floating fretboard shows where to put each finger. Includes piece, part, key, tempo and loop controls, like a guitar tab player.">
+<meta name="claude:search" content="Play-along music for one Turkish oud with three pieces, Canon in D, Misirlou and Üsküdar’a gider iken (Katibim). Sheet music scrolls and highlights each note as it plays, with note names, finger numbers and string positions. A draggable floating fretboard shows where to put each finger. Includes piece, part, key, tempo and loop controls, like a guitar tab player.">
 <style>
 :root{color-scheme:light dark;--bg:#fbfaf7;--card:#fff;--ink:#23211e;--soft:#6a655d;--line:#cfc9be;--bass:#b8461b;--mel:#0f7a59;--now:#fff0d6;--neck:#efe3d0}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#191816;--card:#23211e;--ink:#f0ece4;--soft:#aaa397;--line:#4a463f;--bass:#d2602f;--mel:#1c8f6b;--now:#3b3020;--neck:#352c21}}
@@ -60,6 +60,7 @@ const CANON={G3:['Sol',-5,5,1,1],B3:['Si',-3,4,0,0],C4:['Do',-2,4,1,1],D4:['Re',
 const MIS_A={D:['Re',-1,4,3,3],E:['Mi♭',0,4,4,4],F:['Fa♯',1,3,2,2],G:['Sol',2,3,3,3],A:['La',3,2,0,0],B:['Si♭',4,2,1,1],C:['Do',5,2,3,3],K:['Do♯',5,2,4,4],d:['Re',6,1,0,0],e:['Mi♭',7,1,1,1]};
 const MIS_D={D:['Sol',2,3,3,3],E:['La♭',3,3,4,4],F:['Si',4,2,2,2],G:['Do',5,2,3,3],A:['Re',6,1,0,0],B:['Mi♭',7,1,1,1],C:['Fa',8,1,3,3],K:['Fa♯',8,1,4,4],d:['Sol',9,0,0,0],e:['La♭',10,0,1,1]};
 const OPEN=[62,57,52,47,42,37],CN=['Sol','Re','La','Mi','Si','Fa♯'],FN=['open','index','middle','ring','little'];
+const USK={a:['La',3,2,0,0],b:['Si',4,2,2,2],c:['Do',5,2,3,3],d:['Re',6,1,0,0],e:['Mi',7,1,2,2],f:['Fa',8,1,3,3],g:['Sol',9,0,0,0],s:['Sol♯',2,3,4,3]};
 // Bars are split by |. A note is its key, ":" and its length in eighths; ~ ties it to the note before.
 const even=(t,d)=>{const a=t.split(' '),n=8/d;return a.map((k,i)=>(i&&i%n===0?'| ':'')+k+':'+d).join(' ').replace(/ \| /g,'|')};
 const SONGS={
@@ -79,7 +80,19 @@ S:[['Bars 1–4 (bars 5–8 are the same)','Strike down on every note, except up
 ['Bars 21–24','The tune climbs to the high home note.','B:6 A:1 B:1|K:6 B:1 K:1|d:8|~d:8'],
 ['Bars 25–28','The ring finger plays the lower note here, not the little finger.','e:1 d:2 e:1 d:2 C:2|d:1 C:2 d:1 C:2 B:2|A:8|~A:8'],
 ['Bars 29–32 (then repeat from bar 17)','Back down to the home note.','C:1 B:2 C:1 B:2 A:2|A:1 G:2 A:1 F:2 E:2|D:8|~D:8'],
-['Coda: bars 33–38','Play once, at the very end. Hold the last note.','B:6 A:1 B:1|K:6 B:1 K:1|d:8|~d:8|~d:8']]}
+['Coda: bars 33–38','Play once, at the very end. Hold the last note.','B:6 A:1 B:1|K:6 B:1 K:1|d:8|~d:8|~d:8']]},
+uskudar:{name:'Üsküdar’a gider iken',title:'Üsküdar’a gider iken for Turkish oud',bpm:40,num:2,keys:[['Written in La',USK]],order:[0,1,2,3,0,1,2,3,4,5,4,6,7,8,7,9],
+intro:'<p>“On the way to Üsküdar”, a traditional Istanbul song, also known as Katibim. The tune follows Exercise 52 in Baha Yetkin’s <i>Turkish Oud Method, Volume I</i> (2022). It is written in La, which sounds in Mi (E) on a Turkish oud. “Whole piece” plays all the repeats and endings.</p>',
+S:[['Part 1, bars 1–2','Four quick notes to each beat. Strike down, up, down, up.','e:.5 f:.5 e:.5 d:.5 c:.5 b:.5 c:.5 d:.5|e:.5 f:.5 e:.5 d:.5 c:.5 b:.5 a:1'],
+['Part 1, bars 3–4','Bar 3 is the same as bar 1. Let the long Mi ring for both beats.','e:.5 f:.5 e:.5 d:.5 c:.5 b:.5 c:.5 d:.5|e:4'],
+['Part 1, bars 5–6','The same notes as bars 1–2.','e:.5 f:.5 e:.5 d:.5 c:.5 b:.5 c:.5 d:.5|e:.5 f:.5 e:.5 d:.5 c:.5 b:.5 a:1'],
+['Part 1, bars 7–8 (then repeat from bar 1)','Reach Sol♯ with the ring finger, then come home to open La.','b:.5 d:.5 c:.5 b:.5 b:.5 a:.5 a:.5 s:.5|a:4'],
+['Part 2, bars 9–10','Slower notes, then a quick turn up to the open Sol string.','a:1 e:1 e:1 e:1|f:.5 e:.5 f:.5 g:.5 e:1 e:1'],
+['Part 2, first ending (then repeat from bar 9)','One slow note and two quick ones: long, short-short.','d:1 d:.5 d:.5 c:1 d:1|e:1 e:.5 d:.5 c:.5 b:.5 a:1'],
+['Part 2, second ending','The same bar 11, but stop on the long Mi.','d:1 d:.5 d:.5 c:1 d:1|e:4'],
+['Part 3, bars 14–15','Four even steps up, then run back down.','a:1 b:1 c:1 d:1|e:1 e:.5 d:.5 c:.5 b:.5 a:1'],
+['Part 3, first ending (then repeat from bar 14)','Touch Sol♯, return to La and wait on Si.','b:.5 d:.5 c:.5 b:.5 b:.5 a:.5 s:.5 a:.5|b:4'],
+['Part 3, second ending','The last time: Sol♯, then home to La.','b:.5 d:.5 c:.5 b:.5 b:.5 a:.5 a:.5 s:.5|a:4']]}
 };
 let song,D,S=[],E=[];
 const OPENPLACE='open',place=k=>CN[D[k][2]]+' '+(D[k][3]||OPENPLACE);
@@ -95,18 +108,19 @@ function draw(){
   let h='',body='',x=x0,j=0,last=null;const bars=[];
   const flush=()=>{if(last){const e=last,[nm,,,,f]=D[e.k];body+=`<g class="nt" id="n${e.id}" data-e="${e.id}" style="--c:var(${e.b?'--bass':'--mel'})" tabindex="0" role="button" aria-label="${nm}, ${place(e.k)}, ${f?'finger '+f:'open string'}"><rect class="bg" x="${e.x0-w/2+1}" y="6" width="${e.x1-e.x0+w-2}" height="242" rx="6"/>${e.g}</g>`;last=null}};
   s.bars.forEach((b,bi)=>{
-   let paired=-1;
+   const beams={};let at=0,grp=[],gb=-1;
+   const close=()=>{if(grp.length>1)grp.forEach(v=>beams[v]=grp);grp=[]};
+   b.forEach((n,q)=>{const beat=Math.floor(at/2);if(n.d>1||beat!==gb)close();gb=beat;if(n.d<=1)grp.push(q);at+=n.d});close();
    b.forEach((n,q)=>{
     const [nm,st,,,f]=D[n.k],y=Y(st);let g='';
     if(!n.t){flush();const bass=s.k==='b'||(s.k==='x'&&j%2===0)||(s.k==='e'&&j===0);last={id:E.length,i,j,k:n.k,d:0,b:bass,g:'',x0:x};E.push(last);j++}
     const c=last.b?'--bass':'--mel',px=last.x1;last.d+=n.d;last.x1=x;
     for(let v=-2;v>=st;v-=2)g+=ln(x-12,Y(v),x+12,Y(v),1,'--soft');
     for(let v=10;v<=st;v+=2)g+=ln(x-12,Y(v),x+12,Y(v),1,'--soft');
-    let up=st<4,e=y+(up?-38:38),m=null,first=false;
-    if(n.d===1){if(paired===q)m=b[q-1];else if(b[q+1]&&b[q+1].d===1){m=b[q+1];first=true;paired=q+1}}
-    if(m){const o=D[m.k][1];up=(st+o)/2<4;e=up?Y(Math.max(st,o))-26:Y(Math.min(st,o))+26}
-    const dx=up?6.5:-6.5;
-    if(first)h+=ln(x+dx,e,x+w+dx,e,5);
+    let up=st<4,e=y+(up?-38:38),m=beams[q];
+    if(m){const o=m.map(v=>D[b[v].k][1]);up=o.reduce((a,v)=>a+v)/o.length<4;e=up?Y(Math.max(...o))-26:Y(Math.min(...o))+26}
+    const dx=up?6.5:-6.5,nb=m&&m.includes(q+1);
+    if(nb){h+=ln(x+dx,e,x+w+dx,e,5);if(n.d===.5&&b[q+1].d===.5)h+=ln(x+dx,e+(up?8:-8),x+w+dx,e+(up?8:-8),5)}
     if(n.d<8)g+=ln(x+dx,y,x+dx,e,1.5);
     if(n.d===1&&!m)g+=`<path d="M${x+dx} ${e}q9 ${up?7:-7} 6 ${up?17:-17}" fill="none" stroke="var(--ink)" stroke-width="1.8"/>`;
     g+=`<ellipse class="hd" cx="${x}" cy="${y}" rx="7" ry="5.3" fill="${n.d>=4?'var(--card)':`var(${c})`}" stroke="var(${c})" stroke-width="2"/>`;
@@ -120,7 +134,7 @@ function draw(){
   });
   flush();const end=bars.at(-1);let top='';
   for(let k=0;k<5;k++)top+=ln(12,Y(k*2),end,Y(k*2),1,'--soft');
-  top+=`<path transform="translate(8 -7) scale(1.2)" d="M30 90C30 85 37 85 37 91C37 99 22 100 21 89C20 78 37 72 37 57C37 45 29 47 29 58L34 108C35 117 25 117 25 110" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>`+(song.sharp?tx(66,Y(8),'♯',22):'')+tx(84,Y(6),'4',22)+tx(84,Y(2),'4',22);
+  top+=`<path transform="translate(8 -7) scale(1.2)" d="M30 90C30 85 37 85 37 91C37 99 22 100 21 89C20 78 37 72 37 57C37 45 29 47 29 58L34 108C35 117 25 117 25 110" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>`+(song.sharp?tx(66,Y(8),'♯',22):'')+tx(84,Y(6),song.num||4,22)+tx(84,Y(2),'4',22);
   bars.forEach(v=>top+=ln(v,Y(8),v,Y(0),v===end?2.5:1));
   top+=tx(40,176,'Note',13,'s')+tx(40,205,'Finger',13,'s')+tx(40,235,'Place',13,'s');
   return `<section id="s${i}"><h2>${s.t}</h2><p class="hint">${s.h}</p><div class="sc"><svg viewBox="0 0 1000 252"><g pointer-events="none">${top}</g>${body}<g pointer-events="none">${h}</g></svg></div></section>`;
