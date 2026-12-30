@@ -287,8 +287,22 @@ function pluck(e,t){
  for(let i=0;i<n;i++){if(i<=N+1)a[i]=Math.random()*2-1;else{const p=(1-fr)*a[i-N]+fr*a[i-N-1],q=(1-fr)*a[i-N-1]+fr*(a[i-N-2]||0);a[i]=.498*(p+q)}}
  const s=ac.createBufferSource(),g=ac.createGain(),v=e.b?.3:.4;s.buffer=b;g.gain.setValueAtTime(v,t);g.gain.setValueAtTime(v,t+len);g.gain.linearRampToValueAtTime(0,t+len+.35);s.connect(g).connect(out);s.start(t);
 }
-function audio(){if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();ac.resume();if(out)out.disconnect();out=ac.createGain();out.connect(ac.destination)}
+// iPhone and iPad: play as media, so the silent switch does not mute the page. Older versions need a silent media clip playing.
+let quiet=null;
+function asMedia(){
+ if(navigator.audioSession){try{navigator.audioSession.type='playback'}catch(e){}return}
+ if(!/iP(hone|ad|od)/.test(navigator.userAgent)&&!(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))return;
+ if(!quiet){const n=8000,b=new DataView(new ArrayBuffer(44+n)),w=(o,t)=>[...t].forEach((c,i)=>b.setUint8(o+i,c.charCodeAt(0)));
+  w(0,'RIFF');b.setUint32(4,36+n,true);w(8,'WAVEfmt ');b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,1,true);b.setUint32(24,8000,true);b.setUint32(28,8000,true);b.setUint16(32,1,true);b.setUint16(34,8,true);w(36,'data');b.setUint32(40,n,true);for(let i=0;i<n;i++)b.setUint8(44+i,128);
+  quiet=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));quiet.loop=true}
+ quiet.play().catch(()=>{});
+}
+// Must run inside a tap or key press. Safari can leave sound 'interrupted' after a call or a locked screen: then start afresh.
+function audio(){asMedia();if(ac&&(ac.state==='interrupted'||ac.state==='closed')){try{ac.close()}catch(e){}ac=out=null}
+ if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume().catch(()=>{});if(out)out.disconnect();out=ac.createGain();out.connect(ac.destination)}
 function tick(){
+ if(ac.state!=='running')return; // Safari may take a moment to start sound
+ if(nextT===null)nextT=ac.currentTime+.15;
  while(nextI>=0&&nextT<ac.currentTime+.12){const e=E[seq[nextI]];pluck(e,nextT);queue.push([nextT,nextI]);
   const u=30/+$('bpm').value,num=song.num||4;for(let q=Math.ceil(e.at/2)*2;q<e.at+e.d;q+=2)beatQ.push([nextT+(q-e.at)*u,q/2%num]);
   nextT+=e.d*u;const nx=after(nextI);if(nx===0&&$('ramp').checked){$('bpm').value=+$('bpm').value+5;$('bpm').oninput()}nextI=nx}
@@ -299,11 +313,12 @@ function tick(){
 // beat lights: beat 1 is the large orange one
 function beat(n){for(const id of['big','beats'])[...$(id).children].forEach((b,i)=>b.classList.toggle('on',i===n))}
 let ended=false;
-function stop(){clearInterval(timer);timer=0;queue=[];beatQ=[];beat(-1);if(out)out.disconnect();$('play').textContent='Play'}
+function stop(){clearInterval(timer);timer=0;queue=[];beatQ=[];beat(-1);if(out)out.disconnect();if(quiet)quiet.pause();$('play').textContent='Play'}
 function start(){
- nextI=pos<0||ended?0:pos;ended=false;audio();nextT=ac.currentTime+.15;queue=[];$('play').textContent='Pause';timer=setInterval(tick,20);
+ nextI=pos<0||ended?0:pos;ended=false;audio();nextT=null;queue=[];$('play').textContent='Pause';timer=setInterval(tick,20);
 }
-function one(p){stop();ended=false;audio();show(p);pluck(E[seq[p]],ac.currentTime+.03)}
+function one(p){stop();ended=false;audio();show(p);const e=E[seq[p]],c=ac,o=out,go=()=>{if(c===ac&&o===out)pluck(e,c.currentTime+.03)};if(c.state==='running')go();else c.resume().then(go,()=>{});setTimeout(()=>{if(quiet&&!timer&&o===out)quiet.pause()},6000)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ac&&timer&&ac.state!=='running')ac.resume().catch(()=>{})});
 const step=k=>one(pos<0?0:Math.min(seq.length-1,Math.max(0,pos+k)));
 $('play').onclick=()=>timer?stop():start();
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
