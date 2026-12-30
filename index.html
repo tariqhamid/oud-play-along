@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Turkish oud play-along</title>
-<meta name="claude:search" content="Play-along music for one Turkish oud with three pieces, Canon in D, Misirlou and Üsküdar’a gider iken (Katibim). Sheet music scrolls and highlights each note as it plays, with note names, finger numbers and string positions. A draggable floating fretboard shows where to put each finger. Includes piece, part, key, tempo and loop controls, like a guitar tab player.">
+<meta name="claude:search" content="Play-along music for one Turkish oud with four pieces: Canon in D, Misirlou, Üsküdar’a gider iken (Katibim) and a scale speed drill. Sheet music scrolls and highlights each note as it plays, with note names, finger numbers and string positions. A draggable floating fretboard shows where to put each finger. Includes piece, part, key, tempo and loop controls, like a guitar tab player.">
 <style>
 :root{color-scheme:light dark;--bg:#fbfaf7;--card:#fff;--ink:#23211e;--soft:#6a655d;--line:#cfc9be;--bass:#b8461b;--mel:#0f7a59;--now:#fff0d6;--neck:#efe3d0}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#191816;--card:#23211e;--ink:#f0ece4;--soft:#aaa397;--line:#4a463f;--bass:#d2602f;--mel:#1c8f6b;--now:#3b3020;--neck:#352c21}}
@@ -61,6 +61,7 @@ const MIS_A={D:['Re',-1,4,3,3],E:['Mi♭',0,4,4,4],F:['Fa♯',1,3,2,2],G:['Sol',
 const MIS_D={D:['Sol',2,3,3,3],E:['La♭',3,3,4,4],F:['Si',4,2,2,2],G:['Do',5,2,3,3],A:['Re',6,1,0,0],B:['Mi♭',7,1,1,1],C:['Fa',8,1,3,3],K:['Fa♯',8,1,4,4],d:['Sol',9,0,0,0],e:['La♭',10,0,1,1]};
 const OPEN=[62,57,52,47,42,37],CN=['Sol','Re','La','Mi','Si','Fa♯'],FN=['open','index','middle','ring','little'];
 const USK={a:['La',3,2,0,0],b:['Si',4,2,2,2],c:['Do',5,2,3,3],d:['Re',6,1,0,0],e:['Mi',7,1,2,2],f:['Fa',8,1,3,3],g:['Sol',9,0,0,0],s:['Sol♯',2,3,4,3]};
+const EX53={...CANON,F4:['Fa♯',1,3,2,2]};
 // Bars are split by |. A note is its key, ":" and its length in eighths; ~ ties it to the note before.
 const even=(t,d)=>{const a=t.split(' '),n=8/d;return a.map((k,i)=>(i&&i%n===0?'| ':'')+k+':'+d).join(' ').replace(/ \| /g,'|')};
 const SONGS={
@@ -92,7 +93,15 @@ S:[['Part 1, bars 1–2','Four quick notes to each beat. Strike down, up, down, 
 ['Part 2, second ending','The same bar 11, but stop on the long Mi.','d:1 d:.5 d:.5 c:1 d:1|e:4'],
 ['Part 3, bars 14–15','Four even steps up, then run back down.','a:1 b:1 c:1 d:1|e:1 e:.5 d:.5 c:.5 b:.5 a:1'],
 ['Part 3, first ending (then repeat from bar 14)','Touch Sol♯, return to La and wait on Si.','b:.5 d:.5 c:.5 b:.5 b:.5 a:.5 s:.5 a:.5|b:4'],
-['Part 3, second ending','The last time: Sol♯, then home to La.','b:.5 d:.5 c:.5 b:.5 b:.5 a:.5 a:.5 s:.5|a:4']]}
+['Part 3, second ending','The last time: Sol♯, then home to La.','b:.5 d:.5 c:.5 b:.5 b:.5 a:.5 a:.5 s:.5|a:4']]},
+exercise53:{name:'Exercise 53: speed drill',title:'Exercise 53: scale speed drill',bpm:50,sharp:1,keys:[['Written in Sol',EX53]],order:[0,0,1,1,2,3,2,3,4,5,4,5],
+intro:'<p>Exercise 53 by Baha Yetkin, from <i>Turkish Oud Method, Volume I</i> (© Baha Yetkin 2022, <a href="https://www.bahayetkin.com" style="color:inherit">www.bahayetkin.com</a>). A run up and down the scale of Sol, which sounds in Re (D) on a Turkish oud. Raise the tempo a little at a time, and only when every note is clear and even.</p>',
+S:[['Bar 1 (play twice)','Up five notes and back. Strike down, up, down, up throughout.',even('G4 A4 B4 C5 D5 C5 B4 A4 G4 A4 B4 C5 D5 C5 B4 A4',.5)],
+['Bar 2 (play twice)','The full octave, up to the open Sol string and back down.',even('G4 A4 B4 C5 D5 E5 F5 G5 F5 E5 D5 C5 B4 A4 G4 F4',.5)],
+['Bar 3','Beyond the octave, up to high Si with the little finger.',even('G4 A4 B4 C5 D5 E5 F5 G5 A5 B5 A5 G5 F5 E5 D5 C5',.5)],
+['Bar 4 (then repeat from bar 3)','Down to low Re on the Si string, then back up.',even('B4 A4 G4 F4 E4 D4 E4 F4 G4 A4 B4 C5 D5 C5 B4 A4',.5)],
+['Bar 5','The same as bar 3.',even('G4 A4 B4 C5 D5 E5 F5 G5 A5 B5 A5 G5 F5 E5 D5 C5',.5)],
+['Bar 6 (then repeat from bar 5)','Down and around, then rest on Sol.','B4:.5 A4:.5 G4:.5 F4:.5 E4:.5 D4:.5 E4:.5 F4:.5 G4:4']]}
 };
 let song,D,S=[],E=[];
 const OPENPLACE='open',place=k=>CN[D[k][2]]+' '+(D[k][3]||OPENPLACE);
