@@ -87,8 +87,8 @@ S:[['Intro: bass alone','One note per beat. This bass line runs under everything
 ['Phrase 2: bass and melody','Same bass, with the melody lower down.',even('G4 G5 D4 F5 E4 E5 B3 D5 C4 C5 G3 B4 C4 C5 D4 A4',1),'x'],
 ['Phrase 3: melody alone','Even notes: strike down, up, down, up.',even('G4 B4 D5 C5 B4 G4 B4 A4 G4 E4 G4 D5 C5 E5 D5 C5',1),'m'],
 ['Ending: let it ring','Hold each finger down as you add the next note.',even('G3 G4 B4 G5',2),'e']]},
-misirlou:{name:'Misirlou',title:'Misirlou for Turkish oud',bpm:70,keys:[['As sheet (in A)',MIS_A],['In D',MIS_D]],order:[0,1,2,3,0,1,2,3,4,5,6,7,4,5,6,7,8],
-intro:'<p>The melody, credited to N. Roubanis (1934). Play section 1 twice, section 2 twice, then the coda. “Whole piece” does this for you. Your hand stays in one place, with one finger for each position. Pluck long notes as a fast, even tremolo so they keep sounding.</p>',
+misirlou:{name:'Misirlou',chords:{1:'D',9:'Gm',11:'D',13:'Cm',15:'D',17:'Gm',19:'F',21:'Bm',22:'A',23:'D',25:'Cm',27:'D',29:'Cm',31:'D',33:'Gm',34:'A',35:'D'},title:'Misirlou for Turkish oud',bpm:70,keys:[['As sheet (in A)',MIS_A],['In D',MIS_D]],order:[0,1,2,3,0,1,2,3,4,5,6,7,4,5,6,7,8],
+intro:'<p>The melody, credited to N. Roubanis (1934). The slanted numbers count the bars. The letters above them are the sheet’s chords, for someone accompanying you: you don’t play them. Play section 1 twice, section 2 twice, then the coda. “Whole piece” does this for you. Your hand stays in one place, with one finger for each position. Pluck long notes as a fast, even tremolo so they keep sounding.</p>',
 S:[['Section 1, bars 1–4','Strike down on every note, except up on the last La of bar 2.','D:3 E:1 F:2 G:2|A:3 B:1 K:2 B:1 A:1|A:8|~A:8','m',{s:1}],
 ['Section 1, bars 5–8','The same notes as bars 1–4.','D:3 E:1 F:2 G:2|A:3 B:1 K:2 B:1 A:1|A:8|~A:8'],
 ['Section 1, bars 9–12','Strike down, up, down, up, down in each of the first two bars.','B:1 A:2 B:1 A:2 G:2|A:1 G:2 A:1 G:2 F:2|F:8|~F:8'],
@@ -190,6 +190,8 @@ function draw(){
 const R='--bass',dot2=v=>[3,5].map(k=>`<circle cx="${v}" cy="${Y(k)}" r="4" fill="var(${R})"/>`).join('');
   bars.forEach((v,q)=>{const e=s.m.e&&s.m.e.includes(q);top+=e?ln(v,Y(8)-1,v,Y(0)+1,7,R)+ln(v-8,Y(8),v-8,Y(0),2,R)+dot2(v-16):ln(v,Y(8),v,Y(0),v===end?2.5:1)});
   if(s.m.s)top+=ln(98,Y(8)-1,98,Y(0)+1,7,R)+ln(105,Y(8),105,Y(0),2,R)+dot2(113);
+  top+=tx(74,50,'Bar',13,'s');if(song.chords)top+=tx(72,26,'Chord',13,'s');
+  s.bars.forEach((_,q)=>{const c=song.chords&&song.chords[no+q];if(c)top+=`<text x="${(q?bars[q-1]:104)+8}" y="26" font-size="19" font-weight="700" style="text-anchor:start">${c}</text>`});
   s.bars.forEach((_,q)=>top+=`<text x="${q?bars[q-1]:s.m.s?98:104}" y="50" font-size="17" font-style="italic" font-weight="600">${no+q}</text>`);
   (s.m.v||[]).forEach(([a,b,t])=>{const p=a?bars[a-1]+7:102,q=bars[b]-1;top+=ln(p,12,q,12,3,R)+ln(p,12,p,38,3,R)+ln(q,12,q,38,3,R)+`<text x="${p+9}" y="29" font-size="26" font-weight="800" style="text-anchor:start;fill:var(${R})">${t}</text>`});
   top+=tx(40,176,'Note',13,'s')+tx(40,205,'Finger',13,'s')+tx(40,233,'String',13,'s')+tx(40,249,'Position',13,'s');
