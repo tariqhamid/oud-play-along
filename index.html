@@ -17,7 +17,11 @@ h1{font-size:26px;margin:0 0 4px}p{margin:4px 0 10px;color:var(--soft);max-width
 button,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px;min-height:36px;cursor:pointer}
 #play{background:var(--mel);border-color:var(--mel);color:#fff;min-width:86px;font-weight:600}
 button:focus-visible,select:focus-visible,.nt:focus-visible{outline:3px solid #4a90d9;outline-offset:1px}
-#bpm{width:90px}[hidden]{display:none!important}label{display:flex;gap:6px;align-items:center}
+#bpm{width:90px}[hidden]{display:none!important}
+.box{margin:14px 0;padding:12px 14px;background:var(--now);border:1px solid var(--line);border-radius:12px}.box p{color:var(--ink);margin:8px 0 0;max-width:none}
+.box dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:8px 0 0}.box dt{font-weight:700;font-size:18px;white-space:nowrap}.box dd{margin:0}
+.dot{display:inline-block;width:26px;height:26px;border-radius:50%;background:var(--mel);color:#fff;font-size:15px;line-height:26px;text-align:center}
+label{display:flex;gap:6px;align-items:center}
 section{margin:14px 0;padding:10px 8px;background:var(--card);border:1px solid var(--line);border-radius:12px}
 section.on{border-color:var(--mel)}
 h2{font-size:16px;margin:0}.pass{margin-left:12px;color:var(--mel);font-weight:600}.hint{font-size:14px;margin:0}
@@ -61,6 +65,15 @@ select{max-width:190px}svg text.s{fill:var(--soft)}svg text.w{fill:#fff;font-wei
 <div id="intro"></div>
 <p>Fingers: 1 index, 2 middle, 3 ring, 4 little, 0 open string. “Mi” with “3” under it means the Mi string, three semitones up from the nut. Strings use their Turkish written names. Click any note to hear it and start from there. Space plays and pauses; the arrow keys step. The numbered boxes at the top flash once on every beat, and beat 1 is orange.</p>
 <p id="rep" hidden>Repeats: two dots before a bar line mean go back to the bar line with two dots after it and play again. Under a bracket marked <b>1.</b>, play that ending the first time. The second time, skip it and play the ending marked <b>2.</b> “Whole piece” does all of this for you.</p>
+<div id="key-top" class="box" hidden>
+<h2>What the top row means: D 1 2 3 4 5</h2>
+<dl>
+<dt>D</dt><dd>A <b>chord</b>, for someone accompanying you on guitar or piano. It lasts until the next letter, such as Gm at bar 9. You play the melody, so you can ignore it.</dd>
+<dt><i>1 2 3 4 5</i></dt><dd><b>Bar numbers.</b> They count the bars from the start, so you can find your place. Each number sits at the start of its bar. They are not fingers or neck positions.</dd>
+<dt><span class="dot">3</span></dt><dd><b>Finger numbers</b> are in the coloured circles under the notes: 1 index, 2 middle, 3 ring, 4 little, 0 open string.</dd>
+</dl>
+<p>Printed sheets often leave out the number 1 and fit a different number of bars on each line. To compare a sheet with this page, match the bar numbers, not the lines.</p>
+</div>
 <div id="music"></div>
 </main>
 <div id="fl" role="region" aria-label="Floating fretboard">
@@ -88,7 +101,7 @@ S:[['Intro: bass alone','One note per beat. This bass line runs under everything
 ['Phrase 3: melody alone','Even notes: strike down, up, down, up.',even('G4 B4 D5 C5 B4 G4 B4 A4 G4 E4 G4 D5 C5 E5 D5 C5',1),'m'],
 ['Ending: let it ring','Hold each finger down as you add the next note.',even('G3 G4 B4 G5',2),'e']]},
 misirlou:{name:'Misirlou',chords:{1:'D',9:'Gm',11:'D',13:'Cm',15:'D',17:'Gm',19:'F',21:'Bm',22:'A',23:'D',25:'Cm',27:'D',29:'Cm',31:'D',33:'Gm',34:'A',35:'D'},title:'Misirlou for Turkish oud',bpm:70,keys:[['As sheet (in A)',MIS_A],['In D',MIS_D]],order:[0,1,2,3,0,1,2,3,4,5,6,7,4,5,6,7,8],
-intro:'<p>The melody, credited to N. Roubanis (1934). The slanted numbers count the bars. The letters above them are the sheet’s chords, for someone accompanying you: you don’t play them. Play section 1 twice, section 2 twice, then the coda. “Whole piece” does this for you. Your hand stays in one place, with one finger for each position. Pluck long notes as a fast, even tremolo so they keep sounding.</p>',
+intro:'<p>The melody, credited to N. Roubanis (1934). Play section 1 twice, section 2 twice, then the coda. “Whole piece” does this for you. Your hand stays in one place, with one finger for each position. Pluck long notes as a fast, even tremolo so they keep sounding.</p>',
 S:[['Section 1, bars 1–4','Strike down on every note, except up on the last La of bar 2.','D:3 E:1 F:2 G:2|A:3 B:1 K:2 B:1 A:1|A:8|~A:8','m',{s:1}],
 ['Section 1, bars 5–8','The same notes as bars 1–4.','D:3 E:1 F:2 G:2|A:3 B:1 K:2 B:1 A:1|A:8|~A:8'],
 ['Section 1, bars 9–12','Strike down, up, down, up, down in each of the first two bars.','B:1 A:2 B:1 A:2 G:2|A:1 G:2 A:1 G:2 F:2|F:8|~F:8'],
@@ -238,7 +251,7 @@ function load(id,key=0){
  $('part').replaceChildren(new Option('Whole piece','all'),...song.S.map((s,i)=>new Option(s[0].split(/: | \(/)[0],i)));
  $('big').innerHTML=$('beats').innerHTML=Array.from({length:song.num||4},(_,i)=>`<i>${i+1}</i>`).join('');
  $('rampl').hidden=!song.drill;$('ramp').checked=false;
- $('rep').hidden=!song.S.some(a=>a[4]);
+ $('key-top').hidden=!song.chords;$('rep').hidden=!song.S.some(a=>a[4]);
  draw();setSeq();$('dots').innerHTML='';$('say').textContent='Press Play, or click a note';
 }
 // keep the playing line in the space the toolbar and floating neck leave free
