@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Turkish oud play-along</title>
-<meta name="claude:search" content="Play-along music for one Turkish oud with Canon in D, Misirlou, Üsküdar’a gider iken (Katibim), Yine Bir Gülnihal, Lamma Bada Yatathanna, La Bamba, Ode to Joy, Für Elise, Silent Night, Greensleeves, Promenade from Pictures at an Exhibition, Gnossienne No. 1, Beethoven’s Symphony No. 7 slow movement, Flow My Tears, Asturias, Scarborough Fair, Nikriz Longa, Raghupati Raghav Raja Ram, Evening in Yaman, Sarı Gelin, Night at the Court, El Vito, Lágrima, Capricho Árabe, Sor’s Study in B minor, Bach’s Bourrée, Mozart’s Turkish March, Holst’s Jupiter, Elgar’s Enigma theme and Nimrod, Hava Nagila, Lanterns, Six open strings, First string climb, an original surf-style exercise in Hicaz, a scale speed drill, a same-note and octave drill for the whole neck, a Raga Bhairav exercise, plus a speed drill for each tune. A flashing beacon counts the beats in each bar. Sheet music scrolls and highlights each note as it plays, with note names, finger numbers and string positions. A draggable floating fretboard shows where to put each finger. Includes piece, part, key, tempo and loop controls, like a guitar tab player.">
+<meta name="claude:search" content="Play-along music for one Turkish oud with Canon in D, Misirlou, Üsküdar’a gider iken (Katibim), Yine Bir Gülnihal, Lamma Bada Yatathanna, La Bamba, Ode to Joy, Für Elise, Silent Night, Greensleeves, Promenade from Pictures at an Exhibition, Gnossienne No. 1, Beethoven’s Symphony No. 7 slow movement, Flow My Tears, Asturias, Scarborough Fair, Nikriz Longa, Raghupati Raghav Raja Ram, Evening in Yaman, Sarı Gelin, Night at the Court, El Vito, Lágrima, Capricho Árabe, Sor’s Study in B minor, Bach’s Bourrée, Mozart’s Turkish March, Holst’s Jupiter, Elgar’s Enigma theme and Nimrod, Bells, Hava Nagila, Lanterns, Six open strings, First string climb, an original surf-style exercise in Hicaz, a scale speed drill, a same-note and octave drill for the whole neck, a Raga Bhairav exercise, plus a speed drill for each tune. A flashing beacon counts the beats in each bar. Sheet music scrolls and highlights each note as it plays, with note names, finger numbers and string positions. A draggable floating fretboard shows where to put each finger. Includes piece, part, key, tempo and loop controls, like a guitar tab player.">
 <meta name="description" content="Play along on one Turkish oud: scrolling music, a floating fretboard with finger positions, and a flashing beat. Canon in D, Misirlou, Üsküdar’a gider iken and speed drills.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Turkish oud play-along">
@@ -42,7 +42,7 @@ section.on{border-color:var(--mel)}
 h2{font-size:16px;margin:0}.pass{margin-left:12px;color:var(--mel);font-weight:600}.hint{font-size:14px;margin:0}
 .sc{overflow-x:auto}.sc svg{display:block;width:100%;min-width:600px}@media(max-width:700px) and (orientation:portrait),(max-height:500px) and (orientation:landscape){.sc svg.dense{min-width:800px}}
 svg text{fill:var(--ink);font-family:system-ui,sans-serif;text-anchor:middle;dominant-baseline:central}
-select{max-width:190px}svg text.s{fill:var(--soft)}svg text.w{fill:#fff;font-weight:700}
+#intro h3{margin:18px 0 4px;font-size:1.05em}#intro svg.how{display:block;width:100%;max-width:600px;margin:8px 0}#intro table.how{border-collapse:collapse;margin:8px 0}#intro table.how td,#intro table.how th{border:1px solid var(--line);padding:4px 12px;text-align:left}select{max-width:190px}svg text.s{fill:var(--soft)}svg text.w{fill:#fff;font-weight:700}
 .nt{cursor:pointer}.nt .bg{fill:transparent}.nt:hover .bg{fill:var(--neck)}.nt.now .bg{fill:var(--now)}
 .nt.now .hd{stroke:var(--c);stroke-width:5}
 #fl{position:fixed;z-index:10;left:50%;bottom:12px;transform:translateX(-50%);width:max(300px,min(620px,calc(100vw - 16px),72vh));background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 30px #0005;overflow:hidden;resize:horizontal;min-width:290px;max-width:calc(100vw - 8px)}
@@ -63,7 +63,7 @@ select{max-width:190px}svg text.s{fill:var(--soft)}svg text.w{fill:#fff;font-wei
 @keyframes beat{from{box-shadow:0 0 0 7px var(--b);filter:brightness(1.7)}to{box-shadow:0 0 0 0 transparent;filter:none}}
 @media(prefers-reduced-motion:reduce){#beats i.on,#big i.on{animation:none}}
 #hd button{padding:2px 10px;min-height:32px}
-#fl svg{display:block;width:100%}#fl.min svg{display:none}
+#fl svg{display:block;width:100%}#fl.min svg{display:none}#fl.wait{visibility:hidden}
 #more{display:none}
 /* phones: short toolbar, neck fixed to an edge, music in the space that is left */
 @media (max-width:700px) and (orientation:portrait),(max-height:500px) and (orientation:landscape){
@@ -163,6 +163,7 @@ const BOU={...VIT,Ds4:['Re♯',-1,4,4,4],Fs:['Fa♯',1,3,2,2],As4:['La♯',3,2,1
 const MOZ={...SOR,...VIT,Fs:['Fa♯',1,3,2,2],Cs5:['Do♯',5,2,4,4]};
 const NIM={...BOU,C4:['Do',-2,4,1,1],D4:['Re',-1,4,3,3],Ab4:['La♭',3,3,4,4],C6:['Do',12,0,5,4]};
 const ENI={...BOU,...MOZ,Ds5:BOU.Ds5,Fs5:BOU.Fs5};
+const BEL={...BOU,E4h:['Mi',0,3,12,3,0,12],A4h:['La',3,2,12,3,0,12],D5h:['Re',6,1,12,3,0,12],G5h:['Sol',9,0,12,3,0,12],B4h:['Si',4,3,7,3,0,19],E5h:['Mi',7,2,7,3,0,19],A5h:['La',10,1,7,3,0,19]};
 const HUS={...ALL,B4h:['Si',4,2,2,2,-45],F5h:['Fa♯',8,1,4,4,-32]};
 const SONGS={
 canon:{name:'Canon in D',title:'Canon in D for one Turkish oud',bpm:40,sharp:1,keys:[['Sounds in D',CANON]],order:[0,1,2,3,4],
@@ -551,6 +552,14 @@ S:[["Part A, bars 1–2", "Two long notes on open La, then a turn. Bar 2 has the
 ["Part C, bars 13–14", "The dance starts. Both bars are the same.", "D5:1 D5:1 F5:1.5 E5:.5 D5:1 F5:1 E5:1 D5:1|D5:1 D5:1 F5:1.5 E5:.5 D5:1 F5:1 E5:1 D5:1"],
 ["Part C, bars 15–16", "The same pattern, one step higher.", "E5:1 E5:1 G5:1.5 F5:.5 E5:1 G5:1 F5:1 E5:1|E5:1 E5:1 G5:1.5 F5:.5 E5:1 G5:1 F5:1 E5:1"],
 ["Part C, bars 17–18", "Jump up to La on the Sol string, then run down and finish on open Re. Many players slow down for the last bar.", "E5:1 E5:1 A5:2 E5:1 E5:1 A5:1.5 A4:.5|A4:1 A4:1 F5:.5 E5:.5 D5:.5 Cs:.5 D5:4"]]},
+bells:{name:'Harmonics: Bells',title:'Harmonics on the Turkish oud, with a practice piece',bpm:60,num:4,frets:12,lesson:1,keys:[['Home note Mi',BEL]],order:[0,1,2,3,4,5],
+intro:"<p>A <b>harmonic</b> is a clear, high note like a small bell. You touch the string lightly instead of pressing it. This page first shows you how, then gives you <b>Bells</b>, a short piece with many harmonics.</p><h3>1. Where to put the finger</h3><svg class=\"how\" viewBox=\"0 0 600 156\" role=\"img\" aria-label=\"The string from nut to bridge. Position 5 is a quarter of the way, position 7 one third and position 12 halfway. Pluck near the bridge.\"><path d=\"M212 60C300 -4 590 -2 590 80S300 164 212 100Z\" fill=\"var(--neck)\" opacity=\".55\"/><rect x=\"30\" y=\"60\" width=\"185\" height=\"40\" fill=\"var(--neck)\"/><rect x=\"455\" y=\"62\" width=\"70\" height=\"36\" rx=\"8\" fill=\"none\" stroke=\"var(--bass)\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"30\" y1=\"75\" x2=\"570\" y2=\"75\" stroke=\"var(--ink)\" stroke-width=\"2\"/><line x1=\"30\" y1=\"85\" x2=\"570\" y2=\"85\" stroke=\"var(--ink)\" stroke-width=\"2\"/><line x1=\"30\" y1=\"56\" x2=\"30\" y2=\"104\" stroke=\"var(--ink)\" stroke-width=\"6\"/><line x1=\"570\" y1=\"56\" x2=\"570\" y2=\"104\" stroke=\"var(--ink)\" stroke-width=\"6\"/><path d=\"M165 61L184 80L165 99L146 80Z\" fill=\"var(--soft)\"/><text x=\"165\" y=\"80\" font-size=\"16\" class=\"w\">5</text><path d=\"M210 61L229 80L210 99L191 80Z\" fill=\"var(--mel)\"/><text x=\"210\" y=\"80\" font-size=\"16\" class=\"w\">7</text><path d=\"M300 61L319 80L300 99L281 80Z\" fill=\"var(--mel)\"/><text x=\"300\" y=\"80\" font-size=\"16\" class=\"w\">12</text><text x=\"214.0\" y=\"122\" font-size=\"15\" class=\"\">one third</text><text x=\"300\" y=\"140\" font-size=\"15\" class=\"\">halfway</text><text x=\"153.0\" y=\"140\" font-size=\"15\" class=\"\">a quarter</text><line x1=\"210.0\" y1=\"100\" x2=\"210.0\" y2=\"113\" stroke=\"var(--soft)\" stroke-width=\"1\"/><line x1=\"300\" y1=\"100\" x2=\"300\" y2=\"131\" stroke=\"var(--soft)\" stroke-width=\"1\"/><line x1=\"165.0\" y1=\"100\" x2=\"157.0\" y2=\"131\" stroke=\"var(--soft)\" stroke-width=\"1\"/><text x=\"34\" y=\"44\" font-size=\"15\" class=\"\">nut</text><text x=\"566\" y=\"44\" font-size=\"15\" class=\"\">bridge</text><text x=\"490\" y=\"122\" font-size=\"15\" class=\"\">pluck here</text><text x=\"120\" y=\"24\" font-size=\"15\" class=\"s\">neck</text><text x=\"400\" y=\"24\" font-size=\"15\" class=\"s\">body</text></svg><p>Harmonics ring only at exact places on the string. <b>Position 12</b> is halfway between the nut and the bridge. It is the easiest, so start there. <b>Position 7</b> is one third of the way, about where the neck meets the body. <b>Position 5</b> is a quarter of the way, and is harder.</p><p>An oud has no frets, so measure once with a tape. On a 58.5 cm string, position 12 is 29.2 cm from the nut, position 7 is 19.5 cm and position 5 is 14.6 cm. Then find the clearest spot by ear.</p><h3>2. How to touch</h3><svg class=\"how\" viewBox=\"0 0 580 162\" role=\"img\" aria-label=\"Side view. For a normal note the finger presses the string onto the neck. For a harmonic the finger only rests on the string, and there is a gap under it.\"><text x=\"140\" y=\"18\" font-size=\"17\" class=\"\" font-weight=\"700\">Normal note: press</text><rect x=\"10\" y=\"128\" width=\"260\" height=\"26\" fill=\"var(--neck)\" stroke=\"var(--line)\"/><text x=\"140\" y=\"142\" font-size=\"14\" class=\"s\">neck</text><path d=\"M10 104L126 127H154L270 104\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"3\"/><path d=\"M118 40V104Q118 126 140 126T162 104V40\" fill=\"var(--now)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text x=\"222\" y=\"72\" font-size=\"14\" class=\"s\">string meets</text><text x=\"222\" y=\"90\" font-size=\"14\" class=\"s\">the neck</text><text x=\"440\" y=\"18\" font-size=\"17\" class=\"\" font-weight=\"700\">Harmonic: only touch</text><rect x=\"310\" y=\"128\" width=\"260\" height=\"26\" fill=\"var(--neck)\" stroke=\"var(--line)\"/><text x=\"440\" y=\"142\" font-size=\"14\" class=\"s\">neck</text><line x1=\"310\" y1=\"104\" x2=\"570\" y2=\"104\" stroke=\"var(--ink)\" stroke-width=\"3\"/><path d=\"M418 38V82Q418 103 440 103T462 82V38\" fill=\"var(--now)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><line x1=\"474\" y1=\"106\" x2=\"474\" y2=\"126\" stroke=\"var(--mel)\" stroke-width=\"2\"/><text x=\"524\" y=\"72\" font-size=\"14\" class=\"s\">string stays</text><text x=\"524\" y=\"90\" font-size=\"14\" class=\"s\">straight</text><text x=\"502\" y=\"117\" font-size=\"14\" class=\"\">gap</text></svg><p>Use the soft pad of your <b>ring finger</b>, not the nail. Lay it on the string as lightly as you would touch a soap bubble. The string must stay straight and <b>must not touch the neck</b>. Keep your other fingers and your thumb relaxed, and off the strings.</p><svg class=\"how\" viewBox=\"0 0 580 142\" role=\"img\" aria-label=\"Seen from above. Good: the fingertip covers both strings on the exact spot. Dull: it is beside the spot, or it covers only one string.\"><text x=\"90\" y=\"18\" font-size=\"15\" class=\"\" font-weight=\"700\">Good</text><rect x=\"8\" y=\"34\" width=\"164\" height=\"76\" fill=\"var(--neck)\"/><line x1=\"90\" y1=\"34\" x2=\"90\" y2=\"110\" stroke=\"var(--mel)\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><ellipse cx=\"90\" cy=\"72\" rx=\"17\" ry=\"23\" fill=\"var(--now)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><line x1=\"8\" y1=\"64\" x2=\"172\" y2=\"64\" stroke=\"var(--ink)\" stroke-width=\"2.5\"/><line x1=\"8\" y1=\"80\" x2=\"172\" y2=\"80\" stroke=\"var(--ink)\" stroke-width=\"2.5\"/><text x=\"90\" y=\"128\" font-size=\"15\" class=\"\">✓ clear bell</text><text x=\"290\" y=\"18\" font-size=\"15\" class=\"\" font-weight=\"700\">Beside the spot</text><rect x=\"208\" y=\"34\" width=\"164\" height=\"76\" fill=\"var(--neck)\"/><line x1=\"290\" y1=\"34\" x2=\"290\" y2=\"110\" stroke=\"var(--mel)\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><ellipse cx=\"324\" cy=\"72\" rx=\"17\" ry=\"23\" fill=\"var(--now)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><line x1=\"208\" y1=\"64\" x2=\"372\" y2=\"64\" stroke=\"var(--ink)\" stroke-width=\"2.5\"/><line x1=\"208\" y1=\"80\" x2=\"372\" y2=\"80\" stroke=\"var(--ink)\" stroke-width=\"2.5\"/><text x=\"290\" y=\"128\" font-size=\"15\" class=\"\">✗ dull click</text><text x=\"490\" y=\"18\" font-size=\"15\" class=\"\" font-weight=\"700\">One string only</text><rect x=\"408\" y=\"34\" width=\"164\" height=\"76\" fill=\"var(--neck)\"/><line x1=\"490\" y1=\"34\" x2=\"490\" y2=\"110\" stroke=\"var(--mel)\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><ellipse cx=\"490\" cy=\"52\" rx=\"17\" ry=\"17\" fill=\"var(--now)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><line x1=\"408\" y1=\"64\" x2=\"572\" y2=\"64\" stroke=\"var(--ink)\" stroke-width=\"2.5\"/><line x1=\"408\" y1=\"80\" x2=\"572\" y2=\"80\" stroke=\"var(--ink)\" stroke-width=\"2.5\"/><text x=\"490\" y=\"128\" font-size=\"15\" class=\"\">✗ dull and mixed</text></svg><p>Oud strings come in pairs. Lay the finger flat enough to touch <b>both strings of the pair</b>. The lowest string is often single.</p><h3>3. Touch, pluck, lift</h3><p><b>Touch:</b> rest the left finger on the spot.<br><b>Pluck:</b> play one firm downstroke, closer to the bridge than usual.<br><b>Lift:</b> take the left finger away straight after the pluck. If you lift too late, the note dies. If you lift too early, you hear the open string.</p><h3>4. Which notes you get</h3><table class=\"how\"><tr><th>String</th><th>Position 12</th><th>Position 7</th><th>Position 5</th></tr><tr><td>Sol</td><td>Sol</td><td>Re</td><td>Sol</td></tr><tr><td>Re</td><td>Re</td><td>La</td><td>Re</td></tr><tr><td>La</td><td>La</td><td>Mi</td><td>La</td></tr><tr><td>Mi</td><td>Mi</td><td>Si</td><td>Mi</td></tr><tr><td>Si</td><td>Si</td><td>Fa♯</td><td>Si</td></tr><tr><td>Fa♯</td><td>Fa♯</td><td>Do♯</td><td>Fa♯</td></tr></table><p>Position 12 sounds one octave above the open string. Position 7 sounds one octave above the note you normally press there. Position 5 sounds two octaves above the open string.</p><h3>5. If it does not ring</h3><p><b>A dull click:</b> move the finger a tiny bit left or right.<br><b>A normal note:</b> you are pressing. Touch more lightly.<br><b>The open string sounds too:</b> touch both strings, and lift a little later.<br><b>Very quiet:</b> pluck nearer the bridge. Old strings also ring badly.</p><h3>6. Five minutes a day</h3><p>Play each string four times at position 12, slowly. Do the same at position 7. Then go back and forth between 12 and 7 on the La string. Say “touch, pluck, lift” as you play.</p><h3>Now play Bells</h3><p><b>Diamond notes are harmonics</b>, and they sound one octave higher than they are written. Round notes are normal. There are four beats in a bar, and the home note is <b>Mi</b>. Start with the first two lines only.</p><p style=\"font-size:.85em\">An original tune written for this page. The fingerings are suggestions.</p>",
+S:[["Wake the bells, bars 1–2: position 12", "Touch each string at position 12, halfway between the nut and the bridge. Do not press. Lift the finger as soon as you pluck.", "E4h:4 A4h:4|D5h:4 G5h:4", "m", {"g": 0.9, "r": 6}],
+["Second bells, bars 3–4: position 7", "Now touch at position 7, one third of the string from the nut, about where the neck meets the body.", "B4h:4 E5h:4|A5h:4 E5h:4", "m", {"g": 0.9, "r": 6}],
+["Tune and answer, bars 5–8", "Play the round notes normally. The diamond notes answer like bells. Each tune bar ends on an open string, so your hand has time to move.", "E4:2 G4:2 B4:2 A4:2|B4h:4 E5h:4|B4:2 G4:2 Fs:2 E4:2|A4h:4 D5h:4", "m", {"g": 0.85, "r": 4}],
+["Tune and answer, bars 9–12", "Bar 10 is at position 7. Bar 12 starts at position 7 and ends at position 12.", "E4:2 Fs:2 G4:2 A4:2|E5h:2 B4h:2 E5h:4|B4:2 A4:2 Fs:2 E4:2|B4h:4 E4h:4", "m", {"g": 0.85, "r": 4}],
+["All bells, bars 13–16", "A tune made only of harmonics. Bars 13 and 14 are at position 12, bars 15 and 16 at position 7, except the last note.", "E4h:2 A4h:2 D5h:4|G5h:2 D5h:2 A4h:4|B4h:2 E5h:2 A5h:4|E5h:2 B4h:2 E4h:4", "m", {"g": 1, "r": 6}],
+["Goodbye, bars 17–20", "The tune once more, a last answer, and one long bell. Let it ring until it stops.", "E4:2 G4:2 B4:2 A4:2|E5h:2 A5h:2 E5h:4|B4:2 G4:2 Fs:2 E4:2|E4h:8", "m", {"g": 0.8, "r": 6}]]},
 lanterns:{name:'Lanterns',title:'Lanterns, an original piece for Turkish oud',bpm:84,num:3,keys:[['Written in Sol',LAN]],order:[0,1,2,3,2,3,4,5,6,7,6,7,8,9,10],
 intro:"<p>An original piece written for this page, in a slow, cinematic style. It is in <b>Nahawand</b> on Sol, close to a Western minor scale, and sounds in Re (D) on a Turkish oud. Everything is in first position.</p><p><b>It is about quiet and loud.</b> It starts almost silent, adds a pulse, then flowing notes, then a melody, and grows to one big peak before fading away. The page plays it that way too, so turn your sound up a little at the start. To play quietly, use less of the pick and move your hand less. Do not slow down when you get quieter.</p><p><b>Music to listen to</b> for this way of building up: “Time” from <i>Inception</i> and “Cornfield Chase” from <i>Interstellar</i>, both by Hans Zimmer. Lanterns does not use their melodies.</p>",
 S:[["1. First light, bars 1–4 (very quiet)", "Four low notes, one to a bar. Pluck softly and let each one ring.", "G3:6|Eb:6|C4:6|D4:6", "m", {"g": 0.3}],
@@ -685,7 +694,7 @@ function draw(){
     if(m)[.5,.25].forEach((v,l)=>{if(W>v*1.5)return;const z=e+(up?8:-8)*(l+1);if(nb&&(b[q+1].w||b[q+1].d)<=v*1.5)h+=ln(x+dx,z,x+w+dx,z,5);else if(!(m.includes(q-1)&&(b[q-1].w||b[q-1].d)<=v*1.5))h+=ln(x+dx,z,x+dx+(m.includes(q-1)?-9:9),z,5)});
     if(W<8)g+=ln(x+dx,y,x+dx,e,1.5);
     if((W===1||W===1.5)&&!m)g+=`<path d="M${x+dx} ${e}q9 ${up?7:-7} 6 ${up?17:-17}" fill="none" stroke="var(--ink)" stroke-width="1.8"/>`;
-    g+=`<ellipse class="hd" cx="${x}" cy="${y}" rx="7" ry="5.3" fill="${W>=4?'var(--card)':`var(${c})`}" stroke="var(${c})" stroke-width="2"/>`;
+    g+=(D[n.k][6]?`<path class="hd" d="${DIA(x,y,7.5)}" fill`:`<ellipse class="hd" cx="${x}" cy="${y}" rx="7" ry="5.3" fill`)+`="${W>=4?'var(--card)':`var(${c})`}" stroke="var(${c})" stroke-width="2"/>`;
     if(W%1.5===0||W===.75)g+=`<circle cx="${x+13}" cy="${y-(st%2?0:4)}" r="2.2" fill="var(--ink)"/>`;
     }
     if(n.t)g+=`<path d="M${px+8} ${y+8}Q${(px+x)/2} ${y+20} ${x-8} ${y+8}" fill="none" stroke="var(--ink)" stroke-width="1.3"/>`;
@@ -712,6 +721,7 @@ const R='--bass',dot2=v=>[3,5].map(k=>`<circle cx="${v}" cy="${Y(k)}" r="4" fill
 }
 
 // floating neck
+const DIA=(x,y,r)=>`M${x} ${y-r}L${x+r} ${y}L${x} ${y+r}L${x-r} ${y}Z`;
 const at=d=>d[3]+(d[5]||0)/100;
 const nx=f=>f?(song.frets?98+(f-.35)*530/song.frets:60+f*112):78,ny=r=>50+r*30;
 function drawNeck(){
@@ -726,10 +736,10 @@ function dots(){
  const e=E[cur];if(!e)return;const s=S[e.i],held=[];
  if(s.k==='x'&&e.j%2)held.push(cur-1);if(s.k==='e')for(let q=1;q<=e.j;q++)held.push(cur-q);
  const np=after(pos),nxt=np<0?-1:seq[np];let h='';
- if(nxt>=0&&E[nxt].k!==e.k){const d=D[E[nxt].k];h+=`<circle cx="${nx(at(d))}" cy="${ny(d[2])}" r="16" fill="none" stroke="var(${E[nxt].b?'--bass':'--mel'})" stroke-width="2.5" stroke-dasharray="5 4"/>`}
- held.concat(cur).forEach(q=>{const v=E[q],d=D[v.k],n=q===cur;h+=`<g opacity="${n?1:.6}"><circle cx="${nx(at(d))}" cy="${ny(d[2])}" r="${n?15:12}" fill="var(${v.b?'--bass':'--mel'})"/>${tx(nx(at(d)),ny(d[2]),d[4],n?17:14,'w')}${d[3]?song.frets?`<text x="${nx(at(d))}" y="${ny(d[2])+28}" font-size="17" font-weight="700" stroke="var(--neck)" stroke-width="5" paint-order="stroke">${d[0]}</text>`:tx(nx(at(d))+34,ny(d[2])-9,d[0],14):''}</g>`});
+ if(nxt>=0&&E[nxt].k!==e.k){const d=D[E[nxt].k];h+=(d[6]?`<path d="${DIA(nx(at(d)),ny(d[2]),19)}" `:`<circle cx="${nx(at(d))}" cy="${ny(d[2])}" r="16" `)+`fill="none" stroke="var(${E[nxt].b?'--bass':'--mel'})" stroke-width="2.5" stroke-dasharray="5 4"/>`}
+ held.concat(cur).forEach(q=>{const v=E[q],d=D[v.k],n=q===cur;h+=`<g opacity="${n?1:.6}">`+(d[6]?`<path d="${DIA(nx(at(d)),ny(d[2]),n?19:15)}" fill`:`<circle cx="${nx(at(d))}" cy="${ny(d[2])}" r="${n?15:12}" fill`)+`="var(${v.b?'--bass':'--mel'})"/>${tx(nx(at(d)),ny(d[2]),d[4],n?17:14,'w')}${d[3]?song.frets?`<text x="${nx(at(d))}" y="${ny(d[2])+28}" font-size="17" font-weight="700" stroke="var(--neck)" stroke-width="5" paint-order="stroke">${d[0]}</text>`:tx(nx(at(d))+34,ny(d[2])-9,d[0],14):''}</g>`});
  $('dots').innerHTML=h;const d=D[e.k];
- $('say').textContent=`${d[0]}: ${CN[d[2]]} string ${d[3]?`${d[3]}${low(d)?' ↓ slightly low':''}, ${FN[d[4]]} finger (${d[4]})`:'open'}`;
+ $('say').textContent=`${d[0]}: ${CN[d[2]]} string ${d[3]?`${d[3]}${low(d)?' ↓ slightly low':''}, ${FN[d[4]]} finger (${d[4]})${d[6]?', harmonic: touch, do not press':''}`:'open'}`;
 }
 
 // The play order: a list of note numbers, with repeats
@@ -737,6 +747,7 @@ function dots(){
 function setSeq(){const p=$('part').value,o=p==='all'?song.order:[p];seq=o.flatMap(v=>{const[i,b]=String(v).split(':'),[f,l=f]=b?b.split('-'):[0,99];return E.filter(e=>e.i===+i&&e.bar>=+f&&e.bar<=+l).map(e=>e.id)})}
 const after=p=>p<seq.length-1?p+1:$('loop').checked?0:-1;
 function show(p){
+ $('fl').classList.remove('wait');
  const n=seq[p],o=$('n'+cur);if(o)o.classList.remove('now');
  const line=cur<0?-1:E[cur].i;cur=n;pos=p;$('n'+n).classList.add('now');
  document.querySelectorAll('section').forEach((s,i)=>s.classList.toggle('on',i===E[n].i));
@@ -746,7 +757,7 @@ function show(p){
  if($('follow').checked)reveal(line!==E[n].i);
 }
 function load(id,key=0){
- stop();ended=false;song=SONGS[id];D=song.keys[key][1];KX=song.keys[key][2]||{};cur=pos=-1;
+ stop();ended=false;song=SONGS[id];$('fl').classList.toggle('wait',!!song.lesson);D=song.keys[key][1];KX=song.keys[key][2]||{};cur=pos=-1;
  $('title').textContent=song.title;$('intro').innerHTML=song.intro;$('song').value=id;
  $('key').replaceChildren(...song.keys.map((k,i)=>new Option(k[0],i)));$('key').value=key;$('keyl').hidden=song.keys.length<2;
  $('part').replaceChildren(new Option('Whole piece','all'),...song.S.map((s,i)=>new Option(s[0].split(/: | \(/)[0],i)));
@@ -775,8 +786,8 @@ function bt(e,q){if(!song.mix)return q/2%(song.num||4);let b=q/2;for(const x of 
 const vol=e=>S[e.i].m.g||1;
 let ac=null,out=null,timer=0,queue=[],beatQ=[],nextI=-1,nextT=0,fresh=true;
 function pluck(e,t){
- const d=D[e.k],len=e.ring*30/+$('bpm').value,hz=440*2**((OPEN[d[2]]+d[3]+(d[5]||0)/100-69)/12),sr=ac.sampleRate,P=sr/hz-.5,N=Math.floor(P),fr=P-N,n=Math.floor(sr*(len+.4)),b=ac.createBuffer(1,n,sr),a=b.getChannelData(0);
- for(let i=0;i<n;i++){if(i<=N+1)a[i]=Math.random()*2-1;else{const p=(1-fr)*a[i-N]+fr*a[i-N-1],q=(1-fr)*a[i-N-1]+fr*(a[i-N-2]||0);a[i]=.498*(p+q)}}
+ const d=D[e.k],len=e.ring*30/+$('bpm').value,hz=440*2**((OPEN[d[2]]+(d[6]||d[3])+(d[5]||0)/100-69)/12),sr=ac.sampleRate,P=sr/hz-.5,N=Math.floor(P),fr=P-N,n=Math.floor(sr*(len+.4)),b=ac.createBuffer(1,n,sr),a=b.getChannelData(0);
+ for(let i=0;i<n;i++){if(i<=N+1)a[i]=d[6]?.85*Math.sin(2*Math.PI*i/(P+.5)):Math.random()*2-1;else{const p=(1-fr)*a[i-N]+fr*a[i-N-1],q=(1-fr)*a[i-N-1]+fr*(a[i-N-2]||0);a[i]=(d[6]?.4995:.498)*(p+q)}}
  const s=ac.createBufferSource(),g=ac.createGain(),v=(e.b?.3:.4)*vol(e);s.buffer=b;g.gain.setValueAtTime(v,t);g.gain.setValueAtTime(v,t+len);g.gain.linearRampToValueAtTime(0,t+len+.35);s.connect(g).connect(out);s.start(t);
 }
 // iPhone and iPad mute or block Web Audio in several situations, so there the tune is rendered to an
@@ -784,9 +795,9 @@ function pluck(e,t){
 let RATE=44100;const useMedia=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)||/[?&]media/.test(location.search);
 let el=null,elUrl='',line=[],lights=[],endT=0;
 function mixInto(o,e,t){
- const d=D[e.k],len=e.ring*30/+$('bpm').value,hz=440*2**((OPEN[d[2]]+d[3]+(d[5]||0)/100-69)/12),P=RATE/hz-.5,N=Math.floor(P),fr=P-N,n=Math.floor(RATE*(len+.35)),a=new Float32Array(n),v=(e.b?.5:.65)*32767*vol(e),at=Math.round(t*RATE),hold=len*RATE,fade=.35*RATE;
+ const d=D[e.k],len=e.ring*30/+$('bpm').value,hz=440*2**((OPEN[d[2]]+(d[6]||d[3])+(d[5]||0)/100-69)/12),P=RATE/hz-.5,N=Math.floor(P),fr=P-N,n=Math.floor(RATE*(len+.35)),a=new Float32Array(n),v=(e.b?.5:.65)*32767*vol(e),at=Math.round(t*RATE),hold=len*RATE,fade=.35*RATE;
  for(let i=0;i<n;i++){
-  if(i<=N+1)a[i]=Math.random()*2-1;else{const p=(1-fr)*a[i-N]+fr*a[i-N-1],q=(1-fr)*a[i-N-1]+fr*(a[i-N-2]||0);a[i]=.498*(p+q)}
+  if(i<=N+1)a[i]=d[6]?.85*Math.sin(2*Math.PI*i/(P+.5)):Math.random()*2-1;else{const p=(1-fr)*a[i-N]+fr*a[i-N-1],q=(1-fr)*a[i-N-1]+fr*(a[i-N-2]||0);a[i]=(d[6]?.4995:.498)*(p+q)}
   const k=at+i;if(k>=o.length)break;const g=i<hold?1:1-(i-hold)/fade;o[k]=Math.max(-32767,Math.min(32767,o[k]+a[i]*v*g))}
 }
 function playMix(notes,total){
@@ -870,7 +881,7 @@ for(const[t,d]of[['Pieces',0],['Speed drills',1]]){const g=document.createElemen
 const route=()=>{const id=location.hash.slice(1),k=SONGS[id]?id:'canon';if(SONGS[k]===song)return;load(k);$('bpm').value=song.bpm;$('bpm').oninput();scrollTo(0,0)};
 addEventListener('hashchange',route);route();
 // open the newest version if this copy is an old saved one; never once something has been played
-const VER='37';
+const VER='38';
 if(/(^|\.)github\.io$|^127\.0\.0\.1$/.test(location.hostname)){
  const fresh=()=>{if(cur<0&&!timer)fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(/^\d+$/.test(t)&&+t>+VER&&cur<0&&!timer&&!location.search.includes('v='+t))location.replace('?v='+t+location.hash)}).catch(()=>{})};
  fresh();document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresh()});
