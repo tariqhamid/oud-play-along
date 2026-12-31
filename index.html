@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Turkish oud play-along</title>
-<meta name="claude:search" content="Play-along music for one Turkish oud with Canon in D, Misirlou, Üsküdar’a gider iken (Katibim), Yine Bir Gülnihal, Lamma Bada Yatathanna, La Bamba, Ode to Joy, Für Elise, Silent Night, Hava Nagila, an original surf-style exercise in Hicaz and a scale speed drill, plus a speed drill for each tune. A flashing beacon counts the beats in each bar. Sheet music scrolls and highlights each note as it plays, with note names, finger numbers and string positions. A draggable floating fretboard shows where to put each finger. Includes piece, part, key, tempo and loop controls, like a guitar tab player.">
+<meta name="claude:search" content="Play-along music for one Turkish oud with Canon in D, Misirlou, Üsküdar’a gider iken (Katibim), Yine Bir Gülnihal, Lamma Bada Yatathanna, La Bamba, Ode to Joy, Für Elise, Silent Night, Hava Nagila, Lanterns, an original surf-style exercise in Hicaz and a scale speed drill, plus a speed drill for each tune. A flashing beacon counts the beats in each bar. Sheet music scrolls and highlights each note as it plays, with note names, finger numbers and string positions. A draggable floating fretboard shows where to put each finger. Includes piece, part, key, tempo and loop controls, like a guitar tab player.">
 <meta name="description" content="Play along on one Turkish oud: scrolling music, a floating fretboard with finger positions, and a flashing beat. Canon in D, Misirlou, Üsküdar’a gider iken and speed drills.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Turkish oud play-along">
@@ -145,6 +145,7 @@ const RAST={D4:['Re',-1,4,3,3],E4:['Mi',0,3,0,0],F4:['Fa♯',1,3,2,2,-13],G4:['S
 // Everyday notes, all in first position
 const FIRST={C4:['Do',-2,4,1,1],D4:['Re',-1,4,3,3],Eb:['Mi♭',0,4,4,4],E4:['Mi',0,3,0,0],F4:['Fa',1,3,1,1],Fs:['Fa♯',1,3,2,2],G4:['Sol',2,3,3,3],Gs:['Sol♯',2,3,4,4],A4:['La',3,2,0,0],Bb:['Si♭',4,2,1,1],B4:['Si',4,2,2,2],C5:['Do',5,2,3,3],D5:['Re',6,1,0,0],Ds:['Re♯',6,1,1,1],e5:['Mi♭',7,1,1,1],E5:['Mi',7,1,2,2],F5:['Fa',8,1,3,3],G5:['Sol',9,0,0,0]};
 const HIC={E4:['Mi',0,3,0,0],G4:['Sol',2,3,3,3],A4:['La',3,2,0,0],Bb:['Si♭',4,2,1,1],Cs:['Do♯',5,2,4,4],D5:['Re',6,1,0,0],E5:['Mi',7,1,2,2],F5:['Fa',8,1,3,3],G5:['Sol',9,0,0,0],A5:['La',10,0,2,2]};
+const LAN={...FIRST,G3:['Sol',-5,5,1,1],F5s:['Fa♯',8,1,4,4],A5:['La',10,0,2,2],B5b:['Si♭',11,0,3,3]};
 const SONGS={
 canon:{name:'Canon in D',title:'Canon in D for one Turkish oud',bpm:40,sharp:1,keys:[['Sounds in D',CANON]],order:[0,1,2,3,4],
 intro:'<p>The main themes of Pachelbel’s Canon. The music is written in Sol, which sounds in Re (D) on a Turkish oud. <b style="color:var(--bass)">Orange</b> is the bass, <b style="color:var(--mel)">green</b> is the melody.</p>',
@@ -319,6 +320,19 @@ S:[["Part A, bars 1–2", "Two long notes on open La, then a turn. Bar 2 has the
 ["Part C, bars 13–14", "The dance starts. Both bars are the same.", "D5:1 D5:1 F5:1.5 E5:.5 D5:1 F5:1 E5:1 D5:1|D5:1 D5:1 F5:1.5 E5:.5 D5:1 F5:1 E5:1 D5:1"],
 ["Part C, bars 15–16", "The same pattern, one step higher.", "E5:1 E5:1 G5:1.5 F5:.5 E5:1 G5:1 F5:1 E5:1|E5:1 E5:1 G5:1.5 F5:.5 E5:1 G5:1 F5:1 E5:1"],
 ["Part C, bars 17–18", "Jump up to La on the Sol string, then run down and finish on open Re. Many players slow down for the last bar.", "E5:1 E5:1 A5:2 E5:1 E5:1 A5:1.5 A4:.5|A4:1 A4:1 F5:.5 E5:.5 D5:.5 Cs:.5 D5:4"]]},
+lanterns:{name:'Lanterns',title:'Lanterns, an original piece for Turkish oud',bpm:84,num:3,keys:[['Written in Sol',LAN]],order:[0,1,2,3,2,3,4,5,6,7,6,7,8,9,10],
+intro:"<p>An original piece written for this page, in a slow, cinematic style. It is in <b>Nahawand</b> on Sol, close to a Western minor scale, and sounds in Re (D) on a Turkish oud. Everything is in first position.</p><p><b>It is about quiet and loud.</b> It starts almost silent, adds a pulse, then flowing notes, then a melody, and grows to one big peak before fading away. The page plays it that way too, so turn your sound up a little at the start. To play quietly, use less of the pick and move your hand less. Do not slow down when you get quieter.</p><p><b>Music to listen to</b> for this way of building up: “Time” from <i>Inception</i> and “Cornfield Chase” from <i>Interstellar</i>, both by Hans Zimmer. Lanterns does not use their melodies.</p>",
+S:[["1. First light, bars 1–4 (very quiet)", "Four low notes, one to a bar. Pluck softly and let each one ring.", "G3:6|Eb:6|C4:6|D4:6", "m", {"g": 0.3}],
+["2. The pulse, bars 5–8 (quiet)", "Low note on beat 1, then two soft, even notes. Keep beat 1 a little stronger.", "G3:2 D4:2 D4:2|Eb:2 G4:2 G4:2|C4:2 G4:2 G4:2|D4:2 A4:2 A4:2", "m", {"g": 0.4}],
+["3. The current, bars 9–10", "Now it flows. Leave each finger down as long as you can, so the notes run together.", "G3:1 D4:1 G4:1 Bb:1 A4:1 G4:1|Eb:1 G4:1 Bb:1 D5:1 Bb:1 G4:1", "m", {"g": 0.5, "s": 1}],
+["3. The current, bars 11–12 (repeat dots: go back to bar 9)", "The same movement over the next two chords.", "C4:1 G4:1 C5:1 D5:1 C5:1 G4:1|D4:1 Fs:1 A4:1 C5:1 A4:1 Fs:1", "m", {"g": 0.55, "e": [1]}],
+["4. The song, bars 13–16 (medium)", "The melody comes in. Play the long notes as a soft tremolo that grows.", "D5:4 e5:2|D5:2 C5:2 Bb:2|C5:4 D5:2|A4:6", "m", {"g": 0.65}],
+["4. The song, bars 17–20", "The answer. Fa♯ pulls you home to Sol.", "Bb:4 C5:2|A4:2 G4:2 Fs:2|G4:6|D4:6", "m", {"g": 0.7}],
+["5. Rising, bars 21–22 (loud)", "High broken chords from the open Sol string. Let the open strings ring.", "G5:1 D5:1 Bb:1 D5:1 G5:1 D5:1|G5:1 e5:1 Bb:1 e5:1 G5:1 e5:1", "m", {"g": 0.85, "s": 1}],
+["5. Rising, bars 23–24 (repeat dots: go back to bar 21)", "The same shape, one step higher at the top.", "A5:1 e5:1 C5:1 e5:1 A5:1 e5:1|A5:1 D5:1 C5:1 D5:1 F5s:1 D5:1", "m", {"g": 0.92, "e": [1]}],
+["6. The peak, bars 25–28 (as loud as you like)", "The highest notes. Full tremolo, then come down to open Re.", "B5b:4 A5:2|G5:4 F5s:2|G5:2 e5:2 C5:2|D5:6", "m", {"g": 1}],
+["7. Fading, bars 29–30 (quiet again)", "Drop suddenly to a quiet sound. This contrast is the hard part.", "G3:1 D4:1 G4:1 Bb:1 A4:1 G4:1|Eb:1 G4:1 Bb:1 D5:1 Bb:1 G4:1", "m", {"g": 0.45}],
+["7. Fading, bars 31–34 (very quiet)", "Slow down. Let the last low Sol ring until it disappears.", "C4:2 D4:2 Fs:2|G4:6|G3:6|~G3:6", "m", {"g": 0.3}]]},
 exercise53:{name:'Exercise 53: speed drill',drill:1,title:'Exercise 53: scale speed drill',bpm:50,sharp:1,keys:[['Written in Sol',EX53]],order:[0,0,1,1,2,3,2,3,4,5,4,5],
 intro:'<p>Exercise 53 by Baha Yetkin, from <i>Turkish Oud Method, Volume I</i> (© Baha Yetkin 2022, <a href="https://www.bahayetkin.com" style="color:inherit">www.bahayetkin.com</a>). A run up and down the scale of Sol, which sounds in Re (D) on a Turkish oud. Raise the tempo a little at a time, and only when every note is clear and even.</p>',
 S:[['Bar 1 (play twice)','Up five notes and back. Strike down, up, down, up throughout.',even('G4 A4 B4 C5 D5 C5 B4 A4 G4 A4 B4 C5 D5 C5 B4 A4',.5),'m',{s:1,e:[0]}],
@@ -479,18 +493,19 @@ function reveal(force){
 }
 
 // sound
+const vol=e=>S[e.i].m.g||1;
 let ac=null,out=null,timer=0,queue=[],beatQ=[],nextI=-1,nextT=0;
 function pluck(e,t){
  const d=D[e.k],len=e.ring*30/+$('bpm').value,hz=440*2**((OPEN[d[2]]+d[3]+(d[5]||0)/100-69)/12),sr=ac.sampleRate,P=sr/hz-.5,N=Math.floor(P),fr=P-N,n=Math.floor(sr*(len+.4)),b=ac.createBuffer(1,n,sr),a=b.getChannelData(0);
  for(let i=0;i<n;i++){if(i<=N+1)a[i]=Math.random()*2-1;else{const p=(1-fr)*a[i-N]+fr*a[i-N-1],q=(1-fr)*a[i-N-1]+fr*(a[i-N-2]||0);a[i]=.498*(p+q)}}
- const s=ac.createBufferSource(),g=ac.createGain(),v=e.b?.3:.4;s.buffer=b;g.gain.setValueAtTime(v,t);g.gain.setValueAtTime(v,t+len);g.gain.linearRampToValueAtTime(0,t+len+.35);s.connect(g).connect(out);s.start(t);
+ const s=ac.createBufferSource(),g=ac.createGain(),v=(e.b?.3:.4)*vol(e);s.buffer=b;g.gain.setValueAtTime(v,t);g.gain.setValueAtTime(v,t+len);g.gain.linearRampToValueAtTime(0,t+len+.35);s.connect(g).connect(out);s.start(t);
 }
 // iPhone and iPad mute or block Web Audio in several situations, so there the tune is rendered to an
 // ordinary recording and played by a media element. Add ?media to the address to use this anywhere.
 let RATE=44100;const useMedia=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)||/[?&]media/.test(location.search);
 let el=null,elUrl='',line=[],lights=[],endT=0;
 function mixInto(o,e,t){
- const d=D[e.k],len=e.ring*30/+$('bpm').value,hz=440*2**((OPEN[d[2]]+d[3]+(d[5]||0)/100-69)/12),P=RATE/hz-.5,N=Math.floor(P),fr=P-N,n=Math.floor(RATE*(len+.35)),a=new Float32Array(n),v=(e.b?.5:.65)*32767,at=Math.round(t*RATE),hold=len*RATE,fade=.35*RATE;
+ const d=D[e.k],len=e.ring*30/+$('bpm').value,hz=440*2**((OPEN[d[2]]+d[3]+(d[5]||0)/100-69)/12),P=RATE/hz-.5,N=Math.floor(P),fr=P-N,n=Math.floor(RATE*(len+.35)),a=new Float32Array(n),v=(e.b?.5:.65)*32767*vol(e),at=Math.round(t*RATE),hold=len*RATE,fade=.35*RATE;
  for(let i=0;i<n;i++){
   if(i<=N+1)a[i]=Math.random()*2-1;else{const p=(1-fr)*a[i-N]+fr*a[i-N-1],q=(1-fr)*a[i-N-1]+fr*(a[i-N-2]||0);a[i]=.498*(p+q)}
   const k=at+i;if(k>=o.length)break;const g=i<hold?1:1-(i-hold)/fade;o[k]=Math.max(-32767,Math.min(32767,o[k]+a[i]*v*g))}
