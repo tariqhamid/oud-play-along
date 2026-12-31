@@ -39,7 +39,7 @@ button:focus-visible,select:focus-visible,.nt:focus-visible{outline:3px solid #4
 label{display:flex;gap:6px;align-items:center}
 section{margin:14px 0;padding:10px 8px;background:var(--card);border:1px solid var(--line);border-radius:12px}
 section.on{border-color:var(--mel)}
-h2{font-size:16px;margin:0}#snd{font-size:13px;color:var(--soft)}.pass{margin-left:12px;color:var(--mel);font-weight:600}.hint{font-size:14px;margin:0}
+h2{font-size:16px;margin:0}.pass{margin-left:12px;color:var(--mel);font-weight:600}.hint{font-size:14px;margin:0}
 .sc{overflow-x:auto}.sc svg{display:block;width:100%;min-width:600px}
 svg text{fill:var(--ink);font-family:system-ui,sans-serif;text-anchor:middle;dominant-baseline:central}
 select{max-width:190px}svg text.s{fill:var(--soft)}svg text.w{fill:#fff;font-weight:700}
@@ -69,14 +69,13 @@ select{max-width:190px}svg text.s{fill:var(--soft)}svg text.w{fill:#fff;font-wei
  #bar select{font-size:16px;min-height:44px}
  #songl{flex:1 1 90px;min-width:0;font-size:0}#songl select{width:100%;max-width:none;min-width:0}
  #bar:not(.open) .opt{display:none}
- #snd{flex:1 0 100%;font-size:11px;line-height:1.1}
  #big{gap:6px}#big i{height:22px;font-size:14px;line-height:18px}
  main{padding:12px 8px 70vh}section{margin:10px 0;padding:8px 4px}
  #fl{left:0;right:0;bottom:0;transform:none;width:100%;max-width:none;min-width:0;resize:none;border-radius:12px 12px 0 0;padding-bottom:env(safe-area-inset-bottom)}
  #hd{cursor:default;touch-action:auto;padding:4px 6px 4px 10px;height:46px}#say{font-size:14px;min-height:0;max-height:36px;overflow:hidden}
 }
 @media (max-height:500px) and (orientation:landscape){
- #big{display:none}#snd{flex:0 1 auto}
+ #big{display:none}
  body:not(.nomin) main{margin:0;max-width:none;padding-right:calc(46vw + 12px)}
  #fl{left:auto;width:46vw;border-radius:12px 0 0 0}
  #fl svg{max-height:calc(100vh - 120px)}
@@ -94,7 +93,6 @@ select{max-width:190px}svg text.s{fill:var(--soft)}svg text.w{fill:#fff;font-wei
 <label class="opt"><input id="loop" type="checkbox">Loop</label>
 <label class="opt" id="rampl"><input id="ramp" type="checkbox">+5 each run</label>
 <label class="opt"><input id="follow" type="checkbox" checked>Follow</label>
-<span id="snd" hidden></span>
 <div id="big" role="img" aria-label="Beat beacon: one box for each beat in the bar"></div>
 </div>
 <main>
@@ -112,7 +110,6 @@ select{max-width:190px}svg text.s{fill:var(--soft)}svg text.w{fill:#fff;font-wei
 <p>Printed sheets often leave out the number 1 and fit a different number of bars on each line. To compare a sheet with this page, match the bar numbers, not the lines.</p>
 </div>
 <div id="music"></div>
-<p>Version 7</p>
 </main>
 <div id="fl" role="region" aria-label="Floating fretboard">
 <div id="hd"><span id="say">Press Play, or click a note</span><span id="beats" role="img" aria-label="Beat lights"></span><button id="min" aria-expanded="true" aria-label="Hide neck">Hide</button></div>
@@ -313,7 +310,7 @@ function pluck(e,t){
 }
 // iPhone and iPad mute or block Web Audio in several situations, so there the tune is rendered to an
 // ordinary recording and played by a media element. Add ?media to the address to use this anywhere.
-const VERSION='Version 7';let RATE=44100;const useMedia=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)||/[?&]media/.test(location.search);
+let RATE=44100;const useMedia=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)||/[?&]media/.test(location.search);
 let el=null,elUrl='',line=[],lights=[],endT=0;
 function mixInto(o,e,t){
  const d=D[e.k],len=e.ring*30/+$('bpm').value,hz=440*2**((OPEN[d[2]]+d[3]-69)/12),P=RATE/hz-.5,N=Math.floor(P),fr=P-N,n=Math.floor(RATE*(len+.35)),a=new Float32Array(n),v=(e.b?.5:.65)*32767,at=Math.round(t*RATE),hold=len*RATE,fade=.35*RATE;
@@ -328,7 +325,7 @@ function playMix(notes,total){
  const o=new Int16Array(buf,44);for(const[e,t]of notes)mixInto(o,e,t);
  let top=1;for(const x of o)top=Math.max(top,Math.abs(x));const up=31000/top;for(let i=0;i<o.length;i++)o[i]*=up; // as loud as it can go
  const old=elUrl;elUrl=URL.createObjectURL(new Blob([buf],{type:'audio/wav'}));
- if(!el){el=new Audio(elUrl);for(const n of['play','playing','timeupdate','pause','ended','error','stalled'])el.addEventListener(n,()=>{$('snd').textContent=`${VERSION} · sound ${el.error?'error '+el.error.code:el.ended?'finished':el.paused?'stopped':'playing'} ${el.currentTime.toFixed(1)} s`})}
+ if(!el)el=new Audio(elUrl);
  else{el.pause();el.src=elUrl}
  if(old)URL.revokeObjectURL(old);
  const fail=x=>{if(x&&x.name==='AbortError')return;stop();$('say').textContent='Sound could not start: '+(x&&x.name||'media error '+(el.error&&el.error.code))};
@@ -400,7 +397,6 @@ $('min').onclick=()=>{const m=fl.classList.toggle('min');$('min').textContent=m?
 $('more').onclick=()=>{const o=$('bar').classList.toggle('open');$('more').textContent=o?'Less':'More';$('more').setAttribute('aria-expanded',o);if(cur>=0&&$('follow').checked)reveal(true)};
 for(const[t,d]of[['Pieces',0],['Speed drills',1]]){const g=document.createElement('optgroup');g.label=t;for(const k in SONGS)if((SONGS[k].drill||0)===d)g.append(new Option(SONGS[k].name,k));$('song').append(g)}
 const route=()=>{const id=location.hash.slice(1),k=SONGS[id]?id:'canon';if(SONGS[k]===song)return;load(k);$('bpm').value=song.bpm;$('bpm').oninput();scrollTo(0,0)};
-if(useMedia){$('snd').hidden=false;$('snd').textContent=VERSION+' · sound ready'}
 addEventListener('hashchange',route);route();
 addEventListener('resize',()=>{if(docked.matches)fl.removeAttribute('style');else if(fl.style.top)put(fl.offsetLeft,fl.offsetTop);if(docked.matches&&cur>=0&&$('follow').checked)reveal()});
 </script>
