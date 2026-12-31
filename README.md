@@ -4,7 +4,7 @@ A single web page for practising on one Turkish oud:
 
 - **Canon in D**: the main themes of Pachelbel's Canon, bass and melody together
 - **Misirlou**: the melody credited to N. Roubanis (1934), in two keys
-- **Misirlou on one string**: the same melody on the Re string, up to position 13
+- **Misirlou on one string**: the same melody on the Sol string (sounds in D) or the Re string (sounds in A), up to position 13
 - **Üsküdar’a gider iken** (Katibim): a traditional Istanbul song, following Exercise 52 in Baha Yetkin’s *Turkish Oud Method, Volume I* (2022)
 - **Exercise 53**: a scale speed drill by Baha Yetkin, from *Turkish Oud Method, Volume I* (© Baha Yetkin 2022, www.bahayetkin.com)
 - **Speed drills** for Canon in D, Misirlou and Üsküdar’a, written for this page, with an option to raise the tempo by 5 after every run
