@@ -9,6 +9,11 @@ A single web page for practising on one Turkish oud:
 - **Misirlou on one string**: the same melody on the 4th string, Mi (sounds in B), up to position 13, with a choice of the Re, Sol or La string
 - **Üsküdar’a gider iken** (Katibim): a traditional Istanbul song, following Exercise 52 in Baha Yetkin’s *Turkish Oud Method, Volume I* (2022)
 - **Yine Bir Gülnihal**: a song in makam Rast by Hammâmîzâde İsmail Dede Efendi, with an interlude by Udi Nevres Bey, played at its Turkish pitches. Notes and tuning adapted from [SymbTr](https://github.com/MTG/SymbTr) (M. Kemal Karaosmanoğlu, 2012), [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); this arrangement of the tune is shared under the same licence
+- **Lamma Bada Yatathanna**: a traditional muwashshah in maqam Nahawand with ten beats to the bar, put together after comparing transcriptions by [Tous aux Balkans](http://www.tousauxbalkans.net/Lamma_bada_yatathanna) and Jack Campin
+- **La Bamba**: the traditional son jarocho from Veracruz, in a simple setting written for this page
+- **Ode to Joy**: Beethoven, from the public-domain [Mutopia Project edition](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=528) by Peter Chubb
+- **Für Elise**: the main theme of Beethoven’s piano piece, adapted for one oud from the public-domain [Mutopia Project edition](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=931) by Stelios Samelis
+- **Silent Night**: Franz Xaver Gruber, from the public-domain [Mutopia Project edition](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1295) by Steve Dunlop
 - **Exercise 53**: a scale speed drill by Baha Yetkin, from *Turkish Oud Method, Volume I* (© Baha Yetkin 2022, www.bahayetkin.com)
 - **Speed drills** for Canon in D, Misirlou and Üsküdar’a, written for this page, with an option to raise the tempo by 5 after every run
 
@@ -16,8 +21,8 @@ The music scrolls and highlights each note as it plays. A floating fretboard sho
 
 Play it online: https://tariqhamid.github.io/oud-play-along/
 
-Or open `index.html` in any browser. It needs no internet connection or installation. Add `#canon`, `#canon-violin`, `#misirlou`, `#misirlou-1941`, `#misirlou-one`, `#uskudar`, `#gulnihal`, `#exercise53`, `#canon-drill`, `#misirlou-drill` or `#uskudar-drill` to the address to open a piece directly.
+Or open `index.html` in any browser. It needs no internet connection or installation. Add `#canon`, `#canon-violin`, `#misirlou`, `#misirlou-1941`, `#misirlou-one`, `#uskudar`, `#gulnihal`, `#lamma`, `#bamba`, `#ode`, `#elise`, `#silent`, `#exercise53`, `#canon-drill`, `#misirlou-drill` or `#uskudar-drill` to the address to open a piece directly.
 
-To share a tune with a picture preview, use its own address: [Canon in D](https://tariqhamid.github.io/oud-play-along/canon/), [Canon in D: full melody](https://tariqhamid.github.io/oud-play-along/canon-violin/), [Misirlou](https://tariqhamid.github.io/oud-play-along/misirlou/), [Misirlou: 1941 score](https://tariqhamid.github.io/oud-play-along/misirlou-1941/), [Misirlou on one string](https://tariqhamid.github.io/oud-play-along/misirlou-one/), [Üsküdar’a gider iken](https://tariqhamid.github.io/oud-play-along/uskudar/), [Yine Bir Gülnihal](https://tariqhamid.github.io/oud-play-along/gulnihal/).
+To share a tune with a picture preview, use its own address: [Canon in D](https://tariqhamid.github.io/oud-play-along/canon/), [Canon in D: full melody](https://tariqhamid.github.io/oud-play-along/canon-violin/), [Misirlou](https://tariqhamid.github.io/oud-play-along/misirlou/), [Misirlou: 1941 score](https://tariqhamid.github.io/oud-play-along/misirlou-1941/), [Misirlou on one string](https://tariqhamid.github.io/oud-play-along/misirlou-one/), [Üsküdar’a gider iken](https://tariqhamid.github.io/oud-play-along/uskudar/), [Yine Bir Gülnihal](https://tariqhamid.github.io/oud-play-along/gulnihal/), [Lamma Bada Yatathanna](https://tariqhamid.github.io/oud-play-along/lamma/), [La Bamba](https://tariqhamid.github.io/oud-play-along/bamba/), [Ode to Joy](https://tariqhamid.github.io/oud-play-along/ode/), [Für Elise](https://tariqhamid.github.io/oud-play-along/elise/), [Silent Night](https://tariqhamid.github.io/oud-play-along/silent/).
 
 The fingerings are suggestions.

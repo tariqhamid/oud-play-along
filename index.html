@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Turkish oud play-along</title>
-<meta name="claude:search" content="Play-along music for one Turkish oud with four pieces: Canon in D, Misirlou, Üsküdar’a gider iken (Katibim) and a scale speed drill, plus a speed drill for each tune. A flashing beacon counts the beats in each bar. Sheet music scrolls and highlights each note as it plays, with note names, finger numbers and string positions. A draggable floating fretboard shows where to put each finger. Includes piece, part, key, tempo and loop controls, like a guitar tab player.">
+<meta name="claude:search" content="Play-along music for one Turkish oud with Canon in D, Misirlou, Üsküdar’a gider iken (Katibim), Yine Bir Gülnihal, Lamma Bada Yatathanna, La Bamba, Ode to Joy, Für Elise, Silent Night and a scale speed drill, plus a speed drill for each tune. A flashing beacon counts the beats in each bar. Sheet music scrolls and highlights each note as it plays, with note names, finger numbers and string positions. A draggable floating fretboard shows where to put each finger. Includes piece, part, key, tempo and loop controls, like a guitar tab player.">
 <meta name="description" content="Play along on one Turkish oud: scrolling music, a floating fretboard with finger positions, and a flashing beat. Canon in D, Misirlou, Üsküdar’a gider iken and speed drills.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Turkish oud play-along">
@@ -57,6 +57,7 @@ select{max-width:190px}svg text.s{fill:var(--soft)}svg text.w{fill:#fff;font-wei
 #beats{display:flex;gap:5px;align-items:center}
 #beats i{--b:var(--mel);width:24px;height:24px;border-radius:50%;border:2px solid var(--b);color:var(--soft);font:600 13px/20px system-ui,sans-serif;text-align:center}
 #beats i:first-child{--b:var(--bass);width:30px;height:30px;font-size:15px;line-height:26px}
+#beats.many{display:grid;grid-template-columns:repeat(5,14px);gap:1px}#beats.many i,#mini #beats.many i:first-child{width:13px;height:13px;font-size:0;margin-right:1px}
 #beats i.on{background:var(--b);color:#fff;animation:beat .3s ease-out}
 @keyframes beat{from{box-shadow:0 0 0 7px var(--b);filter:brightness(1.7)}to{box-shadow:0 0 0 0 transparent;filter:none}}
 @media(prefers-reduced-motion:reduce){#beats i.on,#big i.on{animation:none}}
@@ -141,6 +142,8 @@ const run=t=>t.split('|').map(b=>b.split(' ').map(n=>n.includes(':')?n:n+':.5').
 const CANON_V={B5:['Si',11,0,4,4],A5:['La',10,0,2,2],G5:['Sol',9,0,0,0],F5:['Fa♯',8,1,4,4],E5:['Mi',7,1,2,2],D5:['Re',6,1,0,0],C5:['Do',5,2,3,3],B4:['Si',4,2,2,2],A4:['La',3,2,0,0],G4:['Sol',2,3,3,3],E4:['Mi',0,3,0,0],D6b:['Re',13,0,7,3],F4:['Fa♯',1,3,2,2],D6c:['Re',13,0,7,1],E6a:['Mi',14,0,9,3],C6:['Do',12,0,5,4],B5a:['Si',11,0,4,3],A5a:['La',10,0,2,1],E6:['Mi',14,0,9,4],D6:['Re',13,0,7,2],F6a:['Fa♯',15,0,11,3],G6:['Sol',16,0,12,4],D6a:['Re',13,0,7,4],B5b:['Si',11,0,4,1],C6a:['Do',12,0,5,2],E5a:['Mi',7,1,2,1],F5a:['Fa♯',8,1,4,3],D4:['Re',-1,4,3,3],C4:['Do',-2,4,1,1],B4a:['Si',4,2,2,1],E6b:['Mi',14,0,9,2],F6:['Fa♯',15,0,11,4],F5n:['Fa♮',8,1,3,3],F6n:['Fa♮',15,0,10,2],E6c:['Mi',14,0,9,1]};
 // Makam Rast. The sixth value is how many cents above or below the piano pitch the note sits (53-comma theory, from SymbTr).
 const RAST={D4:['Re',-1,4,3,3],E4:['Mi',0,3,0,0],F4:['Fa♯',1,3,2,2,-13],G4:['Sol',2,3,3,3],A4:['La',3,2,0,0],As:['La♯',3,2,1,1,-6],B4:['Si',4,2,2,2,-15],C5:['Do',5,2,3,3],Cs:['Do♯',5,2,4,4,-11],D5:['Re',6,1,0,0],Ds:['Re♯',6,1,1,1,-8],E5:['Mi',7,1,2,2,6],Fn:['Fa♮',8,1,3,3],F5:['Fa♯',8,1,4,4,-13],G5:['Sol',9,0,0,0],A5:['La',10,0,2,2],B5:['Si',11,0,4,4,-15]};
+// Everyday notes, all in first position
+const FIRST={C4:['Do',-2,4,1,1],D4:['Re',-1,4,3,3],Eb:['Mi♭',0,4,4,4],E4:['Mi',0,3,0,0],F4:['Fa',1,3,1,1],Fs:['Fa♯',1,3,2,2],G4:['Sol',2,3,3,3],Gs:['Sol♯',2,3,4,4],A4:['La',3,2,0,0],Bb:['Si♭',4,2,1,1],B4:['Si',4,2,2,2],C5:['Do',5,2,3,3],D5:['Re',6,1,0,0],Ds:['Re♯',6,1,1,1],e5:['Mi♭',7,1,1,1],E5:['Mi',7,1,2,2],F5:['Fa',8,1,3,3],G5:['Sol',9,0,0,0]};
 const SONGS={
 canon:{name:'Canon in D',title:'Canon in D for one Turkish oud',bpm:40,sharp:1,keys:[['Sounds in D',CANON]],order:[0,1,2,3,4],
 intro:'<p>The main themes of Pachelbel’s Canon. The music is written in Sol, which sounds in Re (D) on a Turkish oud. <b style="color:var(--bass)">Orange</b> is the bass, <b style="color:var(--mel)">green</b> is the melody.</p>',
@@ -251,6 +254,60 @@ S:[["Interlude, bars 1–4", "The interlude is for instruments only. Think “ON
 ["Song line 3, bars 55–60 (endings 1 and 2)", "“yaktı bu gönlümü”. Ending 1 has the highest note of the song, Si at position 4.", "G5:2 F5:2 E5:2|G5:2 F5:2 E5:2|B5:4 B5:2|B5:4 r:2|Ds:2 E5:2 F5:2|E5:4 r:2", "m", {"e": [3], "v": [[2, 3, "1."], [4, 5, "2."]]}],
 ["Song line 4, bars 61–64", "“Pür eda, pür cefa”. Like line 2, with a quick turn at the end of bar 62.", "C5:4 E5:2|D5:4 C5:1 B4:1|A4:2 B4:2 C5:2|B4:4 r:2", "m", {"s": 1}],
 ["Song line 4, bars 65–68 (repeat dots: go back to bar 61)", "“pek küçük, pek güzel”. End on Sol, the home note.", "G4:4 B4:2|A4:6|D4:2 E4:2 F4:2|G4:4 r:2", "m", {"e": [3]}]]},
+lamma:{name:"Lamma Bada Yatathanna",title:"Lamma Bada Yatathanna for Turkish oud",bpm:70,num:10,keys:[['First position',FIRST]],order:[0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+intro:"<p>A traditional Arabic song from the old Andalusian style called <b>muwashshah</b>. Nobody knows for certain who wrote it. The maqam is <b>Nahawand</b>, close to a Western minor scale. It is written in Sol, which sounds in Re (D) on a Turkish oud, and it stays in first position.</p><p><b>The rhythm has ten beats</b>, called samai thaqil. Feel it as 3 + 2 + 2 + 3. A drummer plays the deep “dum” on beats <b>1, 6 and 7</b> and the sharp “tek” on beats <b>4 and 8</b>. Clap that while you watch the lights, before you play.</p><p style=\"font-size:.85em\">This version was put together for this page after comparing transcriptions by <a href=\"http://www.tousauxbalkans.net/Lamma_bada_yatathanna\">Tous aux Balkans</a> and Jack Campin (2001). They differ in small details, and so do singers. The score is often written in 10/8; here each beat is a quarter note, which sounds the same. The fingerings are suggestions.</p>",
+S:[["Part 1, bar 1", "Count ten steady beats. The long notes land on beats 1 and 8.", "G4:4 A4:1 Bb:1 C5:1 Bb:1 Bb:1 A4:1 A4:1 G4:1 G4:1 Fs:1 G4:4 D4:2", "m", {"s": 1}],
+["Part 1, bar 2", "The same again, but the last two notes lead up to Do.", "G4:4 A4:1 Bb:1 C5:1 Bb:1 Bb:1 A4:1 A4:1 G4:1 G4:1 Fs:1 G4:4 A4:1 Bb:1"],
+["Part 1, bar 3", "Higher up. Re is the open string.", "C5:4 D5:2 Bb:3 A4:1 A4:1 G4:1 G4:1 Fs:1 G4:4 A4:1 G4:1"],
+["Part 1, bar 4", "The lowest bar. Your little finger plays the low Mi♭. The last two notes jump up high.", "Fs:4 G4:2 Eb:3 D4:1 Eb:1 D4:1 Eb:1 Fs:1 D4:4 e5:1 D5:1"],
+["Part 1, bar 5 (repeat dots: go back to bar 1)", "Back home to Sol.", "C5:4 D5:2 Bb:3 A4:1 A4:1 G4:1 G4:1 Fs:1 G4:4 D4:2", "m", {"e": [0]}],
+["Part 2, bar 6", "The opening once more.", "G4:4 A4:1 Bb:1 C5:1 Bb:1 Bb:1 A4:1 A4:1 G4:1 G4:1 Fs:1 G4:4 D4:2"],
+["Part 2, bar 7", "The last note leads into the new part.", "G4:4 A4:1 Bb:1 C5:1 Bb:1 Bb:1 A4:1 A4:1 G4:1 G4:1 Fs:1 G4:4 Bb:2"],
+["Part 2, bar 8", "The middle part starts here, resting on Si♭. Tremolo the long notes.", "Bb:4 Bb:2 Bb:4 Bb:2 A4:1 C5:1 Bb:4 Bb:2"],
+["Part 2, bar 9", "The highest bar. The last note is Fa natural, not Fa♯: use your index finger.", "D5:4 C5:2 D5:1 C5:1 Bb:1 A4:1 Bb:1 A4:1 G4:1 Bb:1 A4:4 F4:2"],
+["Part 2, bar 10", "Climb back to Si♭.", "G4:4 A4:2 Bb:4 Bb:2 A4:1 C5:1 Bb:4 A4:1 Bb:1"],
+["Part 2, bar 11", "The same as bar 3.", "C5:4 D5:2 Bb:3 A4:1 A4:1 G4:1 G4:1 Fs:1 G4:4 A4:1 G4:1"],
+["Part 2, bar 12", "The same as bar 4.", "Fs:4 G4:2 Eb:3 D4:1 Eb:1 D4:1 Eb:1 Fs:1 D4:4 e5:1 D5:1"],
+["Part 2, bar 13", "Slow down and let the last Sol ring.", "C5:4 D5:2 Bb:3 A4:1 A4:1 G4:1 G4:1 Fs:1 G4:6"]]},
+bamba:{name:"La Bamba",title:"La Bamba, traditional, for Turkish oud",bpm:90,rests:1,sharp:1,keys:[['First position',FIRST]],order:[0, 0, 1, 1, 2, 3, 4, 5, 6, 7, 8],
+intro:"<p>A folk song from Veracruz, Mexico, in the style called <b>son jarocho</b>. It is written in Sol, which sounds in Re (D) on a Turkish oud, and it stays in first position.</p><p>The whole song goes round three chords: Sol and Do share one bar, then Re fills the next. The two warm-ups teach your fingers that pattern. A friend can keep playing Warm-up 2 while you play the tune.</p><p style=\"font-size:.85em\">A simple setting written for this page. Singers change the tune and rhythm freely, so yours can differ too. It does not use the guitar riff from the 1958 rock version. The fingerings are suggestions.</p>",
+S:[["Warm-up 1, bars 1–2 (repeat dots: go back to bar 1)", "The three chords of the song, one note at a time: Sol, Do, then Re for a whole bar.", "G4:2 B4:2 C5:2 E5:2|D5:2 C5:2 A4:2 Fs:2", "m", {"s": 1, "e": [1]}],
+["Warm-up 2, bars 3–4 (repeat dots: go back to bar 3)", "The same chords, twice as fast. Strike down, up, down, up.", "G4:1 B4:1 D5:1 B4:1 C4:1 E4:1 G4:1 E4:1|D4:1 Fs:1 A4:1 C5:1 A4:1 Fs:1 D4:2", "m", {"s": 1, "e": [1]}],
+["Verse, bars 5–6", "Pluck open La on beat 1, then come in with Do on the “and”. Hold the long Sol.", "A4:1 C5:1 C5:1 C5:1 C5:2 C5:1 B4:1|G4:6 r:2"],
+["Verse, bars 7–8", "The same start, but this time walk straight on.", "A4:1 C5:1 C5:1 C5:1 C5:2 C5:1 B4:1|G4:2 G4:2 G4:2 G4:2"],
+["Verse, bars 9–10", "The answer. It ends on Sol, the home note.", "A4:2 Fs:1 A4:1 C5:2 B4:1 A4:1|B4:2 G4:4 r:2"],
+["Verse, bars 11–12", "Repeat the question.", "A4:1 C5:1 C5:1 C5:1 C5:2 C5:1 B4:1|G4:2 G4:2 G4:2 G4:2"],
+["Verse, bars 13–14", "Repeat the answer.", "A4:2 Fs:1 A4:1 C5:2 B4:1 A4:1|B4:2 G4:4 r:2"],
+["Chorus, bars 15–16", "Even beats, walking down.", "A4:2 Fs:2 A4:2 C5:2|B4:2 B4:2 G4:2 E4:2"],
+["Ending, bars 17–18", "Climb up the Re chord and finish on Sol.", "D4:4 Fs:2 A4:2|G4:6 r:2"]]},
+ode:{name:"Ode to Joy",title:"Ode to Joy for Turkish oud",bpm:80,sharp:1,keys:[['First position',FIRST]],order:[0, 1, 2, 3],
+intro:"<p>The great tune from the last movement of Beethoven’s Ninth Symphony (1824), and a very good first piece: mostly steps, one note to a beat. It is written in Sol, which sounds in Re (D) on a Turkish oud. That is the same key as in the symphony.</p><p style=\"font-size:.85em\">Notes from the public-domain Mutopia Project edition typeset by Peter Chubb (<a href=\"https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=528\">see the edition</a>). This is the hymn version. The fingerings are suggestions.</p>",
+S:[["Line 1, bars 1–4", "One note to a beat. The last bar is long, short, long.", "B4:2 B4:2 C5:2 D5:2|D5:2 C5:2 B4:2 A4:2|G4:2 G4:2 A4:2 B4:2|B4:3 A4:1 A4:4"],
+["Line 2, bars 5–8", "The same tune, but it ends on Sol, the home note.", "B4:2 B4:2 C5:2 D5:2|D5:2 C5:2 B4:2 A4:2|G4:2 G4:2 A4:2 B4:2|A4:3 G4:1 G4:4"],
+["Line 3, bars 9–12", "The middle part. Watch for the two quick notes, and the low Re at the end.", "A4:2 A4:2 B4:2 G4:2|A4:2 B4:1 C5:1 B4:2 G4:2|A4:2 B4:1 C5:1 B4:2 A4:2|G4:2 A4:2 D4:4"],
+["Line 4, bars 13–16", "The same as line 2.", "B4:2 B4:2 C5:2 D5:2|D5:2 C5:2 B4:2 A4:2|G4:2 G4:2 A4:2 B4:2|A4:3 G4:1 G4:4"]]},
+elise:{name:"Für Elise",title:"Für Elise for Turkish oud",bpm:100,num:3,rests:1,keys:[['First position',FIRST]],order:[0, 1, 2, 3, "4:0-1", 1, 2, 3, "4:0", "4:2", 5, 6, 7, 8, 9, 10, "11:0-1", 5, 6, 7, 8, 9, 10, "11:0", "11:2"],
+intro:"<p>The famous main theme of Beethoven’s piano piece (1810), for one oud. It is written in La, as in the piano score, which sounds in Mi (E) on a Turkish oud. Everything is in first position. The two faster middle sections are left out.</p><p>Let the long notes ring while you play the next ones. The Re string does most of the work: 2 is Mi and 1 is Re♯.</p><p style=\"font-size:.85em\">Notes from the public-domain Mutopia Project edition typeset by Stelios Samelis (<a href=\"https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=931\">see the edition</a>). Changed here: the note lengths are written twice as long, in 3/4 instead of 3/8, to make them easier to read; two high notes in bar 15 are played lower; and a few left-hand notes fill the gaps in bars 14 to 16. The fingerings are suggestions.</p>",
+S:[["Lead-in, bar 1", "Wait for two beats, then start with two quick notes: middle finger, index finger.", "r:4 E5:1 Ds:1"],
+["Part A, bars 2–3", "The famous turn. Middle, index, middle on the Re string. Then let La ring.", "E5:1 Ds:1 E5:1 B4:1 D5:1 C5:1|A4:3 C4:1 E4:1 A4:1", "m", {"s": 1}],
+["Part A, bars 4–5", "Hold each long note while your next finger gets ready.", "B4:3 E4:1 Gs:1 B4:1|C5:3 E4:1 E5:1 Ds:1"],
+["Part A, bars 6–7", "The same as bars 2–3.", "E5:1 Ds:1 E5:1 B4:1 D5:1 C5:1|A4:3 C4:1 E4:1 A4:1"],
+["Part A, bars 8–10 (endings 1 and 2)", "First time: play ending 1 and go back to bar 2. Second time: skip to ending 2, which leads into Part B.", "B4:3 E4:1 C5:1 B4:1|A4:4 E5:1 Ds:1|A4:3 B4:1 C5:1 D5:1", "m", {"e": [1], "v": [[1, 1, "1."], [2, 2, "2."]]}],
+["Part B, bars 11–12", "A brighter part. Each bar is one step lower than the last.", "E5:3 G4:1 F5:1 E5:1|D5:3 F4:1 E5:1 D5:1", "m", {"s": 1}],
+["Part B, bars 13–14", "One more step down, then octave jumps on open Mi.", "C5:3 E4:1 D5:1 C5:1|B4:3 E4:1 E5:1 E4:1"],
+["Part B, bars 15–16", "Rock between Mi and Re♯. Slow down a little here if you like.", "E5:1 E4:1 E5:1 Ds:1 E5:1 Ds:1|E5:1 Ds:1 E5:1 Ds:1 E5:1 Ds:1"],
+["Part B, bars 17–18", "The famous turn comes back.", "E5:1 Ds:1 E5:1 B4:1 D5:1 C5:1|A4:3 C4:1 E4:1 A4:1"],
+["Part B, bars 19–20", "The same as bars 4–5.", "B4:3 E4:1 Gs:1 B4:1|C5:3 E4:1 E5:1 Ds:1"],
+["Part B, bars 21–22", "The same as bars 2–3.", "E5:1 Ds:1 E5:1 B4:1 D5:1 C5:1|A4:3 C4:1 E4:1 A4:1"],
+["Part B, bars 23–25 (endings 1 and 2)", "First time: play ending 1 and go back to bar 11. Second time: skip to ending 2 and finish on open La.", "B4:3 E4:1 C5:1 B4:1|A4:3 B4:1 C5:1 D5:1|A4:6", "m", {"e": [1], "v": [[1, 1, "1."], [2, 2, "2."]]}]]},
+silent:{name:"Silent Night",title:"Silent Night for Turkish oud",bpm:80,num:3,keys:[['First position',FIRST]],order:[0, 1, 2, 3, 4, 5],
+intro:"<p><b>Stille Nacht</b>, music by Franz Xaver Gruber, first sung in Oberndorf, Austria, on Christmas Eve 1818. It is written in Do, which sounds in Sol (G) on a Turkish oud. There are no sharps or flats, and everything is in first position.</p><p>Pluck the long notes as a soft, even tremolo so they keep sounding.</p><p style=\"font-size:.85em\">Notes from the public-domain Mutopia Project edition typeset by Steve Dunlop (<a href=\"https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1295\">see the edition</a>). It is written in 3/4 here instead of 6/8, which sounds the same. This is the version usually sung today. The fingerings are suggestions.</p>",
+S:[["Line 1, bars 1–4", "Slow and gentle, in three. The same two bars, twice.", "G4:3 A4:1 G4:2|E4:6|G4:3 A4:1 G4:2|E4:6"],
+["Line 2, bars 5–8", "Start on the open Re string.", "D5:4 D5:2|B4:6|C5:4 C5:2|G4:6"],
+["Line 3, bars 9–12", "Two open La notes, then up and back.", "A4:4 A4:2|C5:3 B4:1 A4:2|G4:3 A4:1 G4:2|E4:6"],
+["Line 4, bars 13–16", "The same as line 3.", "A4:4 A4:2|C5:3 B4:1 A4:2|G4:3 A4:1 G4:2|E4:6"],
+["Line 5, bars 17–20", "The highest line. Fa is your ring finger on the Re string. Tremolo the long Mi.", "D5:4 D5:2|F5:3 D5:1 B4:2|C5:6|E5:6"],
+["Line 6, bars 21–24", "Walk all the way down to low Do and let it ring.", "C5:3 G4:1 E4:2|G4:3 F4:1 D4:2|C4:6|~C4:6"]]},
 exercise53:{name:'Exercise 53: speed drill',drill:1,title:'Exercise 53: scale speed drill',bpm:50,sharp:1,keys:[['Written in Sol',EX53]],order:[0,0,1,1,2,3,2,3,4,5,4,5],
 intro:'<p>Exercise 53 by Baha Yetkin, from <i>Turkish Oud Method, Volume I</i> (© Baha Yetkin 2022, <a href="https://www.bahayetkin.com" style="color:inherit">www.bahayetkin.com</a>). A run up and down the scale of Sol, which sounds in Re (D) on a Turkish oud. Raise the tempo a little at a time, and only when every note is clear and even.</p>',
 S:[['Bar 1 (play twice)','Up five notes and back. Strike down, up, down, up throughout.',even('G4 A4 B4 C5 D5 C5 B4 A4 G4 A4 B4 C5 D5 C5 B4 A4',.5),'m',{s:1,e:[0]}],
@@ -331,7 +388,7 @@ function draw(){
   });
   flush();const end=bars.at(-1);let top='';
   for(let k=0;k<5;k++)top+=ln(12,Y(k*2),end,Y(k*2),1,'--soft');
-  top+=`<path transform="translate(8 -7) scale(1.2)" d="M30 90C30 85 37 85 37 91C37 99 22 100 21 89C20 78 37 72 37 57C37 45 29 47 29 58L34 108C35 117 25 117 25 110" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>`+(song.rast?`<path d="M61 ${Y(4)-17}V${Y(4)+7}C50 ${Y(4)+1} 51 ${Y(4)-8} 61 ${Y(4)-4}" fill="none" stroke="var(--ink)" stroke-width="2"/>`:'')+(song.sharp?tx(song.rast?71:66,Y(8),'♯',22):'')+tx(84,Y(6),song.num||4,22)+tx(84,Y(2),'4',22);
+  top+=`<path transform="translate(8 -7) scale(1.2)" d="M30 90C30 85 37 85 37 91C37 99 22 100 21 89C20 78 37 72 37 57C37 45 29 47 29 58L34 108C35 117 25 117 25 110" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>`+(song.rast?`<path d="M61 ${Y(4)-17}V${Y(4)+7}C50 ${Y(4)+1} 51 ${Y(4)-8} 61 ${Y(4)-4}" fill="none" stroke="var(--ink)" stroke-width="2"/>`:'')+(song.sharp?tx(song.rast?71:66,Y(8),'♯',22):'')+tx(song.num>9?81:84,Y(6),song.num||4,song.num>9?19:22)+tx(84,Y(2),'4',22);
 const R='--bass',dot2=v=>[3,5].map(k=>`<circle cx="${v}" cy="${Y(k)}" r="4" fill="var(${R})"/>`).join('');
   bars.forEach((v,q)=>{const e=s.m.e&&s.m.e.includes(q);top+=e?ln(v,Y(8)-1,v,Y(0)+1,7,R)+ln(v-8,Y(8),v-8,Y(0),2,R)+dot2(v-16):ln(v,Y(8),v,Y(0),v===end?2.5:1)});
   if(s.m.s)top+=ln(98,Y(8)-1,98,Y(0)+1,7,R)+ln(105,Y(8),105,Y(0),2,R)+dot2(113);
@@ -385,6 +442,7 @@ function load(id,key=0){
  $('key').replaceChildren(...song.keys.map((k,i)=>new Option(k[0],i)));$('key').value=key;$('keyl').hidden=song.keys.length<2;
  $('part').replaceChildren(new Option('Whole piece','all'),...song.S.map((s,i)=>new Option(s[0].split(/: | \(/)[0],i)));
  $('big').innerHTML=$('beats').innerHTML=Array.from({length:song.num||4},(_,i)=>`<i>${i+1}</i>`).join('');
+ $('beats').classList.toggle('many',song.num>6);
  $('rampl').hidden=!song.drill;$('ramp').checked=false;
  $('key-top').hidden=!song.chords;$('rep').hidden=!song.S.some(a=>a[4]);
  drawNeck();draw();setSeq();$('dots').innerHTML='';$('say').textContent='Press Play, or click a note';
