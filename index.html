@@ -48,7 +48,8 @@ select{max-width:190px}svg text.s{fill:var(--soft)}svg text.w{fill:#fff;font-wei
 #fl{position:fixed;z-index:10;left:50%;bottom:12px;transform:translateX(-50%);width:max(300px,min(620px,calc(100vw - 16px),72vh));background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 30px #0005;overflow:hidden;resize:horizontal;min-width:290px;max-width:calc(100vw - 8px)}
 #hd{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 12px;cursor:move;touch-action:none;user-select:none;border-bottom:1px solid var(--line)}
 #say{flex:1;line-height:1.2;font-weight:600;font-size:15px;min-height:36px;display:flex;align-items:center}
-#big{flex:1 0 100%;display:flex;gap:8px;max-width:1028px}
+#metro{flex:1 0 100%;display:flex;gap:10px;align-items:center;max-width:1028px;font-weight:600}#big{flex:1;display:flex;gap:8px}
+#mini{display:flex;flex-direction:column;align-items:center;gap:2px}#mini>span:first-child{font-size:11px;line-height:1;color:var(--soft)}
 #big i{--b:var(--mel);flex:1;height:30px;border:2px solid var(--b);border-radius:8px;color:var(--ink);font:700 17px/26px system-ui,sans-serif;text-align:center}
 #big i:first-child{--b:var(--bass)}
 #big i.on{background:var(--b);color:#fff;animation:flash .28s ease-out}
@@ -69,13 +70,13 @@ select{max-width:190px}svg text.s{fill:var(--soft)}svg text.w{fill:#fff;font-wei
  #bar select{font-size:16px;min-height:44px}
  #songl{flex:1 1 90px;min-width:0;font-size:0}#songl select{width:100%;max-width:none;min-width:0}
  #bar:not(.open) .opt{display:none}
- #big{gap:6px}#big i{height:22px;font-size:14px;line-height:18px}
+ #metro{gap:8px;font-size:12px}#mini{gap:1px}#mini #beats i:first-child{width:26px;height:26px;font-size:14px;line-height:22px}#big{gap:6px}#big i{height:22px;font-size:14px;line-height:18px}
  main{padding:12px 8px 70vh}section{margin:10px 0;padding:8px 4px}
  #fl{left:0;right:0;bottom:0;transform:none;width:100%;max-width:none;min-width:0;resize:none;border-radius:12px 12px 0 0;padding-bottom:env(safe-area-inset-bottom)}
  #hd{cursor:default;touch-action:auto;padding:4px 6px 4px 10px;height:46px}#say{font-size:14px;min-height:0;max-height:36px;overflow:hidden}
 }
 @media (max-height:500px) and (orientation:landscape){
- #big{display:none}
+ #metro{display:none}
  body:not(.nomin) main{margin:0;max-width:none;padding-right:calc(46vw + 12px)}
  #fl{left:auto;width:46vw;border-radius:12px 0 0 0}
  #fl svg{max-height:calc(100vh - 120px)}
@@ -93,7 +94,7 @@ select{max-width:190px}svg text.s{fill:var(--soft)}svg text.w{fill:#fff;font-wei
 <label class="opt"><input id="loop" type="checkbox">Loop</label>
 <label class="opt" id="rampl"><input id="ramp" type="checkbox">+5 each run</label>
 <label class="opt"><input id="follow" type="checkbox" checked>Follow</label>
-<div id="big" role="img" aria-label="Beat beacon: one box for each beat in the bar"></div>
+<div id="metro"><span>Metronome</span><div id="big" role="img" aria-label="Metronome: one box for each beat in the bar"></div></div>
 </div>
 <main>
 <h1 id="title"></h1>
@@ -112,7 +113,7 @@ select{max-width:190px}svg text.s{fill:var(--soft)}svg text.w{fill:#fff;font-wei
 <div id="music"></div>
 </main>
 <div id="fl" role="region" aria-label="Floating fretboard">
-<div id="hd"><span id="say">Press Play, or click a note</span><span id="beats" role="img" aria-label="Beat lights"></span><button id="min" aria-expanded="true" aria-label="Hide neck">Hide</button></div>
+<div id="hd"><span id="say">Press Play, or click a note</span><span id="mini"><span>Metronome</span><span id="beats" role="img" aria-label="Metronome beat lights"></span></span><button id="min" aria-expanded="true" aria-label="Hide neck">Hide</button></div>
 <svg id="neck" viewBox="0 0 640 236" role="img" aria-label="Oud neck showing the current and next note"></svg>
 </div>
 <script>
