@@ -103,7 +103,7 @@ select{max-width:190px}svg text.s{fill:var(--soft)}svg text.w{fill:#fff;font-wei
 <div id="key-top" class="box" hidden>
 <h2>What the top row means: D 1 2 3 4 5</h2>
 <dl>
-<dt>D</dt><dd>A <b>chord</b>, for someone accompanying you on guitar or piano. It lasts until the next letter, such as Gm at bar 9. You play the melody, so you can ignore it. The letters fit when the key above says it sounds “in D”. In a key marked “in A”, the other player must move every chord down a fourth: D becomes A, Gm becomes Dm, Cm becomes Gm, F becomes C and A becomes E.</dd>
+<dt>D</dt><dd>A <b>chord</b>, for someone accompanying you on guitar or piano. It lasts until the next letter, such as Gm at bar 9. You play the melody, so you can ignore it. In “Misirlou on one string” the letters change with the key, so they always fit. In “Misirlou”, they fit the key “In D”. In the key “As sheet (in A)”, the other player must move every chord down a fourth: D becomes A, Gm becomes Dm, Cm becomes Gm, F becomes C and A becomes E.</dd>
 <dt><i>1 2 3 4 5</i></dt><dd><b>Bar numbers.</b> They count the bars from the start, so you can find your place. Each number sits at the start of its bar. They are not fingers or neck positions.</dd>
 <dt><span class="dot">3</span></dt><dd><b>Finger numbers</b> are in the coloured circles under the notes: 1 index, 2 middle, 3 ring, 4 little, 0 open string.</dd>
 </dl>
@@ -125,6 +125,9 @@ const MIS_D={D:['Sol',2,3,3,3],E:['La♭',3,3,4,4],F:['Si',4,2,2,2],G:['Do',5,2,
 const MIS_1={D:['Re',-1,1,0,0],E:['Mi♭',0,1,1,1],F:['Fa♯',1,1,4,4],f:['Fa♯',1,1,4,1],G:['Sol',2,1,5,1],g:['Sol',2,1,5,2],A:['La',3,1,7,3],a:['La',3,1,7,1],q:['La',3,1,7,4],B:['Si♭',4,1,8,4],b:['Si♭',4,1,8,2],C:['Do',5,1,10,1],c:['Do',5,1,10,4],k:['Do♯',5,1,11,4],d:['Re',6,1,12,3],e:['Mi♭',7,1,13,4]};
 // The same positions and fingers on the Sol string, transposed for Turkish tuning: written in Sol, sounds in D like the sheet
 const MIS_1D=Object.fromEntries(Object.entries(MIS_1).map(([k,[,,,p,f]])=>{const[n,st]=MIS_D[{f:'F',g:'G',a:'A',q:'A',b:'B',c:'C',k:'K'}[k]||k];return[k,[n,st,0,p,f]]}));
+// Home note La, as Hicaz is written in Turkish music: open La string, sounds in E
+const LA={D:['La',3],E:['Si♭',4],F:['Do♯',5],G:['Re',6],A:['Mi',7],B:['Fa',8],C:['Sol',9],K:['Sol♯',9],d:['La',10],e:['Si♭',11]};
+const MIS_1L=Object.fromEntries(Object.entries(MIS_1).map(([k,[,,,p,f]])=>[k,[...LA[{f:'F',g:'G',a:'A',q:'A',b:'B',c:'C',k:'K'}[k]||k],2,p,f]]));
 const OPEN=[62,57,52,47,42,37],CN=['Sol','Re','La','Mi','Si','Fa♯'],FN=['open','index','middle','ring','little'];
 const USK={a:['La',3,2,0,0],b:['Si',4,2,2,2],c:['Do',5,2,3,3],d:['Re',6,1,0,0],e:['Mi',7,1,2,2],f:['Fa',8,1,3,3],g:['Sol',9,0,0,0],s:['Sol♯',2,3,4,3]};
 const EX53={...CANON,F4:['Fa♯',1,3,2,2]};
@@ -150,8 +153,8 @@ S:[['Section 1, bars 1–4','Strike down on every note, except up on the last La
 ['Section 2, bars 25–28','The ring finger plays the lower note here, not the little finger.','e:1 d:2 e:1 d:2 C:2|d:1 C:2 d:1 C:2 B:2|A:8|~A:8'],
 ['Section 2, bars 29–32 (repeat dots: go back to bar 17)','Back down to the home note.','C:1 B:2 C:1 B:2 A:2|A:1 G:2 A:1 F:2 E:2|D:8|~D:8','m',{e:[3]}],
 ['Coda, bars 33–38','Play once, at the very end. Hold the last note until just after bar 38 begins.','B:6 A:1 B:1|K:6 B:1 K:1|d:8|~d:8|~d:8|~d:1 r:7']]},
-'misirlou-one':{name:'Misirlou on one string',title:'Misirlou on one string',bpm:60,frets:13,ott:1,chords:{1:'D',9:'Gm',11:'D',13:'Cm',15:'D',17:'Gm',19:'F',21:'Bm',22:'A',23:'D',25:'Cm',27:'D',29:'Cm',31:'D',33:'Gm',34:'A',35:'D'},keys:[['Sol string (sounds in D)',MIS_1D],['Re string (sounds in A)',MIS_1]],order:[0,1,2,3,0,1,2,3,4,5,6,7,4,5,6,7,8],
-intro:'<p>The whole tune on one string, from the open string up to position 13. It is transposed for a Turkish oud: you play and read it from open Sol, and it sounds in D, the same pitch as the printed sheet. <b>8va</b> means it is written an octave lower than usual, to keep it on the staff. Under Key you can choose the Re string instead: that uses the note names printed on the sheet, but sounds in A. The positions and fingers are the same on both strings.</p><p>Your hand slides along the string, and each line says where it moves. On most Turkish ouds positions 8 to 13 are over the body, so find them by ear: 12 is exactly halfway along the string. The neck picture spaces the positions evenly, but on your oud they get closer together as you go up.</p>',
+'misirlou-one':{name:'Misirlou on one string',title:'Misirlou on one string',bpm:60,frets:13,chords:{1:'D',9:'Gm',11:'D',13:'Cm',15:'D',17:'Gm',19:'F',21:'Bm',22:'A',23:'D',25:'Cm',27:'D',29:'Cm',31:'D',33:'Gm',34:'A',35:'D'},keys:[['Re string (in A)',MIS_1,{ott:1,up:7}],['Sol string (in D)',MIS_1D,{ott:1,up:0}],['La string (in E)',MIS_1L,{up:2}]],order:[0,1,2,3,0,1,2,3,4,5,6,7,4,5,6,7,8],
+intro:'<p>The whole tune on one string, from the open string up to position 13. It uses the same note names and key as “Misirlou” on this page: it starts on Re and sounds in A. It is played from the open Re string, so it sounds an octave higher than that version. <b>8va</b> means it is written an octave lower than usual, to keep it on the staff. Under Key you can move it to the Sol string, which sounds in D, or the La string, which sounds in E. The positions and fingers are the same on all three strings.</p><p>Your hand slides along the string, and each line says where it moves. On most Turkish ouds positions 8 to 13 are over the body, so find them by ear: 12 is exactly halfway along the string. The neck picture spaces the positions evenly, but on your oud they get closer together as you go up.</p>',
 S:[['Section 1, bars 1–4','Slide up after position 4, so your index finger plays 5. Slide again so your index plays 7. Your little finger then reaches 11.','D:3 E:1 F:2 G:2|a:3 b:1 k:2 b:1 a:1|a:8|~a:8','m',{s:1}],
 ['Section 1, bars 5–8','The same notes as bars 1–4.','D:3 E:1 F:2 G:2|a:3 b:1 k:2 b:1 a:1|a:8|~a:8'],
 ['Section 1, bars 9–12','Index on 5, ring on 7, little finger on 8. Slide your index back to 4 for the last note.','B:1 A:2 B:1 A:2 G:2|A:1 G:2 A:1 G:2 f:2|f:8|~f:8'],
@@ -206,7 +209,8 @@ S:[['Drill 1: the whole scale','Up to the open Sol string, then down to Sol♯ a
 ['Drill 5: the high turn','The quick turn from part 2, then a run down.',run('f e f g f e f g|e f e d c b a s'),'m',{s:1,e:[1]}],
 ['Finish','Climb by skipping notes, then run home to La.',run('a c b d c e d f|e d c b a:2')]]}
 };
-let song,D,S=[],E=[];
+let song,D,KX={},S=[],E=[];
+const CH=['C','C♯','D','E♭','E','F','F♯','G','G♯','A','B♭','B'],chord=c=>c.replace(/^[A-G]/,v=>CH[(CH.indexOf(v)+(KX.up||0))%12]);
 const OPENPLACE='open',place=k=>CN[D[k][2]]+' '+(D[k][3]||OPENPLACE);
 const ln=(a,b,c,d,w=1,k='--ink')=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="var(${k})" stroke-width="${w}"/>`;
 const tx=(x,y,s,z=14,c='')=>`<text x="${x}" y="${y}" font-size="${z}" class="${c}">${s}</text>`;
@@ -253,8 +257,8 @@ function draw(){
 const R='--bass',dot2=v=>[3,5].map(k=>`<circle cx="${v}" cy="${Y(k)}" r="4" fill="var(${R})"/>`).join('');
   bars.forEach((v,q)=>{const e=s.m.e&&s.m.e.includes(q);top+=e?ln(v,Y(8)-1,v,Y(0)+1,7,R)+ln(v-8,Y(8),v-8,Y(0),2,R)+dot2(v-16):ln(v,Y(8),v,Y(0),v===end?2.5:1)});
   if(s.m.s)top+=ln(98,Y(8)-1,98,Y(0)+1,7,R)+ln(105,Y(8),105,Y(0),2,R)+dot2(113);
-  top+=tx(74,50,'Bar',13,'s');if(song.ott)top+=tx(28,28,'<tspan font-weight="700" font-style="italic">8va</tspan>',18);if(song.chords)top+=tx(72,26,'Chord',13,'s');
-  s.bars.forEach((_,q)=>{const c=song.chords&&song.chords[no+q];if(c)top+=`<text x="${(q?bars[q-1]:104)+8}" y="26" font-size="19" font-weight="700" style="text-anchor:start">${c}</text>`});
+  top+=tx(74,50,'Bar',13,'s');if(KX.ott)top+=tx(28,28,'<tspan font-weight="700" font-style="italic">8va</tspan>',18);if(song.chords)top+=tx(72,26,'Chord',13,'s');
+  s.bars.forEach((_,q)=>{const c=song.chords&&song.chords[no+q];if(c)top+=`<text x="${(q?bars[q-1]:104)+8}" y="26" font-size="19" font-weight="700" style="text-anchor:start">${chord(c)}</text>`});
   s.bars.forEach((_,q)=>top+=`<text x="${q?bars[q-1]:s.m.s?98:104}" y="50" font-size="17" font-style="italic" font-weight="600">${no+q}</text>`);
   (s.m.v||[]).forEach(([a,b,t])=>{const p=a?bars[a-1]+7:102,q=bars[b]-1;top+=ln(p,12,q,12,3,R)+ln(p,12,p,38,3,R)+ln(q,12,q,38,3,R)+`<text x="${p+9}" y="29" font-size="26" font-weight="800" style="text-anchor:start;fill:var(${R})">${t}</text>`});
   top+=tx(40,176,'Note',13,'s')+tx(40,205,'Finger',13,'s')+tx(40,233,'String',13,'s')+tx(40,249,'Position',13,'s');
@@ -297,7 +301,7 @@ function show(p){
  if($('follow').checked)reveal(line!==E[n].i);
 }
 function load(id,key=0){
- stop();ended=false;song=SONGS[id];D=song.keys[key][1];cur=pos=-1;
+ stop();ended=false;song=SONGS[id];D=song.keys[key][1];KX=song.keys[key][2]||{};cur=pos=-1;
  $('title').textContent=song.title;$('intro').innerHTML=song.intro;$('song').value=id;
  $('key').replaceChildren(...song.keys.map((k,i)=>new Option(k[0],i)));$('key').value=key;$('keyl').hidden=song.keys.length<2;
  $('part').replaceChildren(new Option('Whole piece','all'),...song.S.map((s,i)=>new Option(s[0].split(/: | \(/)[0],i)));
