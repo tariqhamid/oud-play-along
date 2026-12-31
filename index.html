@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Turkish oud play-along</title>
-<meta name="claude:search" content="Play-along music for one Turkish oud with Canon in D, Misirlou, Üsküdar’a gider iken (Katibim), Yine Bir Gülnihal, Lamma Bada Yatathanna, La Bamba, Ode to Joy, Für Elise, Silent Night, Greensleeves, Hava Nagila, Lanterns, Six open strings, First string climb, an original surf-style exercise in Hicaz, a scale speed drill, a same-note and octave drill for the whole neck, plus a speed drill for each tune. A flashing beacon counts the beats in each bar. Sheet music scrolls and highlights each note as it plays, with note names, finger numbers and string positions. A draggable floating fretboard shows where to put each finger. Includes piece, part, key, tempo and loop controls, like a guitar tab player.">
+<meta name="claude:search" content="Play-along music for one Turkish oud with Canon in D, Misirlou, Üsküdar’a gider iken (Katibim), Yine Bir Gülnihal, Lamma Bada Yatathanna, La Bamba, Ode to Joy, Für Elise, Silent Night, Greensleeves, Promenade from Pictures at an Exhibition, Hava Nagila, Lanterns, Six open strings, First string climb, an original surf-style exercise in Hicaz, a scale speed drill, a same-note and octave drill for the whole neck, plus a speed drill for each tune. A flashing beacon counts the beats in each bar. Sheet music scrolls and highlights each note as it plays, with note names, finger numbers and string positions. A draggable floating fretboard shows where to put each finger. Includes piece, part, key, tempo and loop controls, like a guitar tab player.">
 <meta name="description" content="Play along on one Turkish oud: scrolling music, a floating fretboard with finger positions, and a flashing beat. Canon in D, Misirlou, Üsküdar’a gider iken and speed drills.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Turkish oud play-along">
@@ -58,6 +58,7 @@ select{max-width:190px}svg text.s{fill:var(--soft)}svg text.w{fill:#fff;font-wei
 #beats i{--b:var(--mel);width:24px;height:24px;border-radius:50%;border:2px solid var(--b);color:var(--soft);font:600 13px/20px system-ui,sans-serif;text-align:center}
 #beats i:first-child{--b:var(--bass);width:30px;height:30px;font-size:15px;line-height:26px}
 #beats.many{display:grid;grid-template-columns:repeat(5,14px);gap:1px}#beats.many i,#mini #beats.many i:first-child{width:13px;height:13px;font-size:0;margin-right:1px}
+#beats i.out,#big i.out{opacity:.2}
 #beats i.on{background:var(--b);color:#fff;animation:beat .3s ease-out}
 @keyframes beat{from{box-shadow:0 0 0 7px var(--b);filter:brightness(1.7)}to{box-shadow:0 0 0 0 transparent;filter:none}}
 @media(prefers-reduced-motion:reduce){#beats i.on,#big i.on{animation:none}}
@@ -150,6 +151,7 @@ const OPN={F:['Fa♯',-6,5,0,0],B:['Si',-3,4,0,0],E:['Mi',0,3,0,0],A:['La',3,2,0
 const FST={...OPN,Gn:['Sol♮',9,0,0,0],s1:['Sol♯',9,0,1,1],s2:['La',10,0,2,2],s3:['Si♭',11,0,3,3],s4:['Si',11,0,4,4],s5:['Do',12,0,5,1],s5n:['Do♮',12,0,5,1],s6:['Do♯',12,0,6,2],s7:['Re',13,0,7,3],s8:['Mi♭',14,0,8,4],s9:['Mi',14,0,9,1],s10:['Fa',15,0,10,2],s10n:['Fa♮',15,0,10,2],s11:['Fa♯',15,0,11,3],s12:['Sol',16,0,12,4]};
 const PLC={"A0": ["La", 3, 2, 0, 0], "A10": ["Sol", 9, 2, 10, 1], "A2": ["Si", 4, 2, 2, 1], "A2m": ["Si", 4, 2, 2, 2], "A3": ["Do", 5, 2, 3, 1], "A5": ["Re", 6, 2, 5, 1], "A5r": ["Re", 6, 2, 5, 3], "A7": ["Mi", 7, 2, 7, 1], "A7r": ["Mi", 7, 2, 7, 3], "B0": ["Si", -3, 4, 0, 0], "B3": ["Re", -1, 4, 3, 1], "B5": ["Mi", 0, 4, 5, 1], "D0": ["Re", 6, 1, 0, 0], "D2": ["Mi", 7, 1, 2, 1], "D2m": ["Mi", 7, 1, 2, 2], "D5": ["Sol", 9, 1, 5, 1], "D7": ["La", 10, 1, 7, 1], "D7r": ["La", 10, 1, 7, 3], "D9r": ["Si", 11, 1, 9, 3], "E0": ["Mi", 0, 3, 0, 0], "E10": ["Re", 6, 3, 10, 1], "E5": ["La", 3, 3, 5, 1], "E7": ["Si", 4, 3, 7, 1], "F3": ["La", -4, 5, 3, 1], "F5": ["Si", -3, 5, 5, 1], "G0": ["Sol", 9, 0, 0, 0], "G2": ["La", 10, 0, 2, 1], "G2m": ["La", 10, 0, 2, 2], "G5r": ["Do", 12, 0, 5, 3], "G7r": ["Re", 13, 0, 7, 3]};
 const GRN={...FIRST,Fs5:['Fa♯',8,1,4,4]};
+const PRM={...FIRST,Ab4:['La♭',3,3,4,4],Db5:['Re♭',6,2,4,4],Gb5:['Sol♭',9,1,4,4],Ab5:['La♭',10,0,1,1],A5:['La',10,0,2,2],A5i:['La',10,0,2,1],B5b:['Si♭',11,0,3,3],B5m:['Si♭',11,0,3,2],C6:['Do',12,0,5,4]};
 const SONGS={
 canon:{name:'Canon in D',title:'Canon in D for one Turkish oud',bpm:40,sharp:1,keys:[['Sounds in D',CANON]],order:[0,1,2,3,4],
 intro:'<p>The main themes of Pachelbel’s Canon. The music is written in Sol, which sounds in Re (D) on a Turkish oud. <b style="color:var(--bass)">Orange</b> is the bass, <b style="color:var(--mel)">green</b> is the melody.</p>',
@@ -324,6 +326,20 @@ S:[["Verse, bars 1–5", "Start on beat 3 with open La. Lean on the first beat o
 ["Chorus, bars 22–25", "Like the verse, but rest on open Mi at the end.", "C5:4 A4:2|A4:3 Gs:1 A4:2|B4:4 Gs:2|E4:6", "m", {"g": 0.8}],
 ["Chorus, bars 26–29", "The high start again.", "G5:6|G5:3 Fs5:1 E5:2|D5:4 B4:2|G4:3 A4:1 B4:2", "m", {"g": 0.8}],
 ["Chorus, bars 30–33", "The same ending as the verse. Slow down a little and let La ring.", "C5:3 B4:1 A4:2|Gs:3 Fs:1 Gs:2|A4:6|A4:6", "m", {"g": 0.8}]]},
+promenade:{name:'Promenade (Mussorgsky)',title:'Promenade from Pictures at an Exhibition, for Turkish oud',bpm:88,num:6,mix:1,frets:5,keys:[['First position',PRM]],order:[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+intro:"<p>The opening of <b>Pictures at an Exhibition</b>, which Modest Mussorgsky wrote for piano in 1874. The music is Mussorgsky himself, walking from picture to picture at a show of work by his friend Viktor Hartmann. It is written in Si♭ major, as in the piano score, which sounds in Fa (F) on a Turkish oud.</p><p><b>The bars change length.</b> Some have five beats and some have six. A new time sign shows each change, and the sixth beat light fades out in the bars of five. The beat itself never changes speed, so walk around the room while you listen, one step for each beat.</p><p>Everything is in first position except bar 13, where your hand moves up one place. Use firm, even strokes.</p><p style=\"font-size:.85em\">This is the top line of the whole piano piece, 24 bars, without the chords. Notes checked against the Mutopia Project edition by Stelios Samelis and Knute Snortum, after Pavel Lamm’s score (<a href=\"https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=475\">see the edition</a>). The fingerings are suggestions.</p>",
+S:[["Bars 1–2: the walk begins", "One steady step for each beat. Count five, then count six. The pair of quick notes shares one beat.", "G4:2 F4:2 Bb:2 C5:1 F5:1 D5:2|C5:1 F5:1 D5:2 Bb:2 C5:2 G4:2 F4:2", "m", {"g": 0.9}],
+["Bars 3–4: the same again", "In the piano score this repeat has full chords. Play it louder.", "G4:2 F4:2 Bb:2 C5:1 F5:1 D5:2|C5:1 F5:1 D5:2 Bb:2 C5:2 G4:2 F4:2", "m", {"g": 0.9}],
+["Bars 5–6: the answer", "The first bar drops to Do on the Si string. Then jump up to Fa on the Re string.", "F4:2 G4:2 D4:2 F4:1 G4:1 C4:2|G4:1 A4:1 F4:2 F5:2 D5:2 C5:1 Bb:1 F4:2", "m", {"g": 0.9}],
+["Bars 7–8: a darker colour", "The same idea with more flats. La♭ is the little finger on the Mi string, or the index finger on the Sol string.", "F4:2 G4:2 D4:2 F4:1 G4:1 Eb:2|Bb:1 C5:1 Ab4:2 Ab5:2 F5:2 e5:1 Db5:1 Ab4:2", "m", {"g": 0.9}],
+["Bars 9–10: up and over", "Two bars of six. Bar 10 is almost all quick notes, so keep them even.", "Ab4:2 Bb:2 Ab4:2 Bb:1 C5:1 e5:1 Bb:1 Ab4:2|Db5:1 e5:1 F5:1 Ab5:1 Gb5:1 F5:1 e5:1 Gb5:1 F5:1 Db5:1 e5:2", "m", {"g": 0.9}],
+["Bars 11–12: one step higher", "A bar of five, then the same shape higher up in six.", "Ab4:2 Bb:2 Ab4:2 Bb:1 C5:1 e5:1 Bb:1|C5:2 D5:2 C5:2 D5:1 F5:1 G5:1 D5:1 C5:2", "m", {"g": 0.9}],
+["Bars 13–14: the top of the tune", "Move your hand up one place on the Sol string: index on 2, little finger on 5. This is the highest note.", "F5:1 G5:1 A5i:1 C6:1 B5m:1 A5i:1 G5:1 B5m:1 A5i:1 F5:1 G5:2|A5:1 E5:1 F5:2 A5:2 D5:2 A5:2 D5:2", "m", {"g": 0.9}],
+["Bars 15–16: stepping down", "Back in first position. Lean on each beat.", "F5:1 C5:1 D5:2 F5:2 D5:2 F5:1 C5:1 D5:2|C5:2 A4:2 Bb:2 C5:2 A4:2 Bb:1 D5:1", "m", {"g": 0.9}],
+["Bars 17–18: climbing again", "Four quick notes walk down, then the line rises to Si♭.", "C5:2 A4:2 C5:2 F5:2 e5:1 D5:1 C5:1 Bb:1|C5:2 D5:2 F5:2 G5:1 B5b:1 F5:2 G5:2", "m", {"g": 0.9}],
+["Bars 19–20: the same steps", "The quick notes come early this time, on beats 2 and 3.", "F5:2 e5:1 D5:1 C5:1 Bb:1 C5:2 D5:2 F5:2|G5:1 B5b:1 F5:2 G5:2 F5:2 G4:2 F4:2", "m", {"g": 0.9}],
+["Bars 21–22: the walk returns", "Bar 22 brings back the Do, Fa, Re figure from the start, twice.", "G5:1 B5b:1 F5:2 G5:2 F5:2 G4:2 F4:2|Bb:2 C5:1 F5:1 D5:2 C5:1 F5:1 D5:2 Bb:2", "m", {"g": 0.9}],
+["Bars 23–24: the last steps", "Broad and proud. Slow down a little and let the last Si♭ ring.", "C5:2 G4:2 F4:2 G4:2 F4:2 Bb:2|C5:1 F5:1 D5:2 Bb:2 e5:2 C5:2 Bb:2", "m", {"g": 0.9}]]},
 hava:{name:'Hava Nagila',title:'Hava Nagila for Turkish oud',bpm:100,keys:[['Written in La',HIC]],order:[0,'1:0-1',0,'1:0','1:2',2,'3:0-1',2,'3:0','3:2',4,5,6,7],
 intro:"<p>The folk melody behind Dick Dale’s 1963 surf version. It began as a wordless Hasidic tune from Eastern Europe, and Abraham Zevi Idelsohn first published it as a song in 1922. This page has the folk melody only, not Dick Dale’s arrangement.</p><p>Parts A and B are in <b>Hicaz</b> on La, like the start of Misirlou. Part C moves to a minor scale on Re. Written La sounds in Mi (E) on a Turkish oud, and everything is in first position. For a surf sound, play every long note as a fast tremolo. Dancers often start slowly and speed up.</p><p style=\"font-size:.85em\">The rhythm and notes follow the transcriptions by John Chambers, checked against a second version. The fingerings are suggestions.</p>",
 S:[["Part A, bars 1–2", "Two long notes on open La, then a turn. Bar 2 has the same shape, starting on Do♯.", "A4:2 A4:3 Cs:1 Bb:1 A4:1|Cs:2 Cs:3 E5:1 D5:1 Cs:1", "m", {"s": 1}],
@@ -437,7 +453,7 @@ function draw(){
  let barNo=song.bar0||1;
  $('music').innerHTML=S.map((s,i)=>{
   const no=barNo;barNo+=s.bars.length;
-  const hi=Math.max(0,...s.bars.flat().map(n=>n.k==='r'?0:(D[n.k][1]-11)*6+(s.bars[0].length>24?20:6)))*(song.open0||0),Y=k=>112-k*6,cnt=s.bars.reduce((a,b)=>a+b.length,0),clock={v:0},x1=s.m.s?14:0,w=Math.min(108,(850-x1-(s.m.e||[]).length*14)/(cnt+(s.bars.length-1)*.35)),x0=s.k==='e'?132:104+x1+w/2;
+  const hi=Math.max(0,...s.bars.flat().map(n=>n.k==='r'?0:(D[n.k][1]-11)*6+(s.bars[0].length>24?20:6)))*(song.open0||0),Y=k=>112-k*6,cnt=s.bars.reduce((a,b)=>a+b.length,0),clock={v:0},x1=s.m.s?14:0,turn=q=>song.mix&&q<s.bars.length-1&&len(s.bars[q])!==len(s.bars[q+1]),w=Math.min(108,(850-x1-34*s.bars.filter((_,q)=>turn(q)).length-(s.m.e||[]).length*14)/(cnt+(s.bars.length-1)*.35)),x0=s.k==='e'?132:104+x1+w/2;
   let h='',body='',x=x0,j=0,last=null,tri=0;const bars=[];
   const flush=()=>{if(last){const e=last,[nm,,,,f]=D[e.k];body+=`<g class="nt" id="n${e.id}" data-e="${e.id}" style="--c:var(${e.b?'--bass':'--mel'})" tabindex="0" role="button" aria-label="${nm}, ${place(e.k)}, ${f?'finger '+f:'open string'}"><rect class="bg" x="${e.x0-w/2+1}" y="${6-hi}" width="${e.x1-e.x0+w-2}" height="${252+hi-(hi&&5)}" rx="6"/>${e.g}</g>`;last=null}};
   s.bars.forEach((b,bi)=>{
@@ -465,11 +481,11 @@ function draw(){
      g+=tx(x,176,nm,15)+`<circle cx="${x}" cy="205" r="11.5" fill="var(${c})"/>`+tx(x,205,f,14,'w')+tx(x,233,CN[D[n.k][2]],14)+tx(x,249,(D[n.k][3]||(song.open0?0:OPENPLACE))+(low(D[n.k])?'↓':''),14)}
     last.g+=g;x+=w;
    });
-   const gap=w*.35+(s.m.e&&s.m.e.includes(bi)?14:0);x+=gap;bars.push(x-w/2-(bi<s.bars.length-1?w*.175:w*.35-4));
+   const gap=w*.35+(s.m.e&&s.m.e.includes(bi)?14:0);x+=gap;bars.push(x-w/2-(bi<s.bars.length-1?w*.175:w*.35-4));if(turn(bi)){h+=tx(bars.at(-1)+20,Y(6),len(s.bars[bi+1]),22)+tx(bars.at(-1)+20,Y(2),'4',22);x+=34}
   });
   flush();const end=bars.at(-1);let top='';
   for(let k=0;k<5;k++)top+=ln(12,Y(k*2),end,Y(k*2),1,'--soft');
-  top+=`<path transform="translate(8 -7) scale(1.2)" d="M30 90C30 85 37 85 37 91C37 99 22 100 21 89C20 78 37 72 37 57C37 45 29 47 29 58L34 108C35 117 25 117 25 110" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>`+(song.rast?`<path d="M61 ${Y(4)-17}V${Y(4)+7}C50 ${Y(4)+1} 51 ${Y(4)-8} 61 ${Y(4)-4}" fill="none" stroke="var(--ink)" stroke-width="2"/>`:'')+(song.sharp?tx(song.rast?71:66,Y(8),'♯',22):'')+tx(song.num>9?81:84,Y(6),song.num||4,song.num>9?19:22)+tx(84,Y(2),'4',22);
+  top+=`<path transform="translate(8 -7) scale(1.2)" d="M30 90C30 85 37 85 37 91C37 99 22 100 21 89C20 78 37 72 37 57C37 45 29 47 29 58L34 108C35 117 25 117 25 110" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>`+(song.rast?`<path d="M61 ${Y(4)-17}V${Y(4)+7}C50 ${Y(4)+1} 51 ${Y(4)-8} 61 ${Y(4)-4}" fill="none" stroke="var(--ink)" stroke-width="2"/>`:'')+(song.sharp?tx(song.rast?71:66,Y(8),'♯',22):'')+tx(song.num>9?81:84,Y(6),song.mix?len(s.bars[0]):song.num||4,song.num>9?19:22)+tx(84,Y(2),'4',22);
 const R='--bass',dot2=v=>[3,5].map(k=>`<circle cx="${v}" cy="${Y(k)}" r="4" fill="var(${R})"/>`).join('');
   bars.forEach((v,q)=>{const e=s.m.e&&s.m.e.includes(q);top+=e?ln(v,Y(8)-1,v,Y(0)+1,7,R)+ln(v-8,Y(8),v-8,Y(0),2,R)+dot2(v-16):ln(v,Y(8),v,Y(0),v===end?2.5:1)});
   if(s.m.s)top+=ln(98,Y(8)-1,98,Y(0)+1,7,R)+ln(105,Y(8),105,Y(0),2,R)+dot2(113);
@@ -512,7 +528,7 @@ function show(p){
  const n=seq[p],o=$('n'+cur);if(o)o.classList.remove('now');
  const line=cur<0?-1:E[cur].i;cur=n;pos=p;$('n'+n).classList.add('now');
  document.querySelectorAll('section').forEach((s,i)=>s.classList.toggle('on',i===E[n].i));
- dots();if(!timer)beat(Math.floor(E[n].at/2)%(song.num||4));
+ dots();if(!timer)beat(bt(E[n],Math.floor(E[n].at/2)*2));
  document.querySelectorAll('.pass').forEach(b=>b.textContent='');
  const all=seq.filter(v=>v===n).length;if(all>1)$('s'+E[n].i).querySelector('.pass').textContent=`Time ${seq.slice(0,p+1).filter(v=>v===n).length} of ${all}`;
  if($('follow').checked)reveal(line!==E[n].i);
@@ -525,7 +541,7 @@ function load(id,key=0){
  $('big').innerHTML=$('beats').innerHTML=Array.from({length:song.num||4},(_,i)=>`<i>${i+1}</i>`).join('');
  $('beats').classList.toggle('many',song.num>6);
  $('rampl').hidden=!song.drill;$('ramp').checked=false;
- $('key-top').hidden=!song.chords;$('rep').hidden=!song.S.some(a=>a[4]);
+ $('key-top').hidden=!song.chords;$('rep').hidden=!song.S.some(a=>a[4]&&(a[4].s||a[4].e||a[4].v));
  drawNeck();draw();setSeq();$('dots').innerHTML='';$('say').textContent='Press Play, or click a note';
 }
 const side=matchMedia('(max-height:500px) and (orientation:landscape)'),docked=matchMedia('(max-width:700px) and (orientation:portrait),(max-height:500px) and (orientation:landscape)');
@@ -541,6 +557,9 @@ function reveal(force){
 }
 
 // sound
+// song.mix: bars change length, so a beat is [its place in the bar, beats in that bar]
+const len=b=>b.reduce((a,n)=>a+n.d,0)/2;
+function bt(e,q){if(!song.mix)return q/2%(song.num||4);let b=q/2;for(const x of S[e.i].bars){const n=len(x);if(b<n-1e-6)return[b,n];b-=n}return[0,song.num]}
 const vol=e=>S[e.i].m.g||1;
 let ac=null,out=null,timer=0,queue=[],beatQ=[],nextI=-1,nextT=0;
 function pluck(e,t){
@@ -572,9 +591,9 @@ function playMix(notes,total){
  el.onerror=()=>fail();el.play().catch(fail);
 }
 function startMedia(){
- const u=30/+$('bpm').value,num=song.num||4,notes=[];let t=.1;line=[];lights=[];
+ const u=30/+$('bpm').value,notes=[];let t=.1;line=[];lights=[];
  for(let p=pos<0||ended?0:pos;p<seq.length;p++){const e=E[seq[p]];notes.push([e,t]);line.push([t,p]);
-  for(let q=Math.ceil(e.at/2)*2;q<e.at+e.d-1e-6;q+=2)lights.push([t+(q-e.at)*u,q/2%num]);t+=e.d*u}
+  for(let q=Math.ceil(e.at/2)*2;q<e.at+e.d-1e-6;q+=2)lights.push([t+(q-e.at)*u,bt(e,q)]);t+=e.d*u}
  ended=false;endT=t;$('play').textContent='Pause';timer=setInterval(tickMedia,20);playMix(notes,t+.6);
 }
 function tickMedia(){
@@ -593,14 +612,14 @@ function tick(){
  if(ac.state!=='running')return; // Safari may take a moment to start sound
  if(nextT===null)nextT=ac.currentTime+.15;
  while(nextI>=0&&nextT<ac.currentTime+.12){const e=E[seq[nextI]];pluck(e,nextT);queue.push([nextT,nextI]);
-  const u=30/+$('bpm').value,num=song.num||4;for(let q=Math.ceil(e.at/2)*2;q<e.at+e.d-1e-6;q+=2)beatQ.push([nextT+(q-e.at)*u,q/2%num]);
+  const u=30/+$('bpm').value;for(let q=Math.ceil(e.at/2)*2;q<e.at+e.d-1e-6;q+=2)beatQ.push([nextT+(q-e.at)*u,bt(e,q)]);
   nextT+=e.d*u;const nx=after(nextI);if(nx===0&&$('ramp').checked){$('bpm').value=+$('bpm').value+5;$('bpm').oninput()}nextI=nx}
  while(beatQ.length&&beatQ[0][0]<=ac.currentTime)beat(beatQ.shift()[1]);
  while(queue.length&&queue[0][0]<=ac.currentTime)show(queue.shift()[1]);
  if(nextI<0&&!queue.length&&ac.currentTime>=nextT){stop();ended=true}
 }
 // beat lights: beat 1 is the large orange one
-function beat(n){for(const id of['big','beats'])[...$(id).children].forEach((b,i)=>b.classList.toggle('on',i===n))}
+function beat(n){const[k,m]=[].concat(n);for(const id of['big','beats'])[...$(id).children].forEach((b,i)=>{b.classList.toggle('on',i===k);b.classList.toggle('out',i>=m)})}
 let ended=false;
 function stop(){clearInterval(timer);timer=0;queue=[];beatQ=[];beat(-1);if(out)out.disconnect();if(el)el.pause();$('play').textContent='Play'}
 function start(){
