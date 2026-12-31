@@ -121,6 +121,8 @@ const $=q=>document.getElementById(q);
 const CANON={G3:['Sol',-5,5,1,1],B3:['Si',-3,4,0,0],C4:['Do',-2,4,1,1],D4:['Re',-1,4,3,3],E4:['Mi',0,3,0,0],G4:['Sol',2,3,3,3],A4:['La',3,2,0,0],B4:['Si',4,2,2,2],C5:['Do',5,2,3,3],D5:['Re',6,1,0,0],E5:['Mi',7,1,2,2],F5:['Fa♯',8,1,4,4],G5:['Sol',9,0,0,0],A5:['La',10,0,2,2],B5:['Si',11,0,4,4]};
 const MIS_A={D:['Re',-1,4,3,3],E:['Mi♭',0,4,4,4],F:['Fa♯',1,3,2,2],G:['Sol',2,3,3,3],A:['La',3,2,0,0],B:['Si♭',4,2,1,1],C:['Do',5,2,3,3],K:['Do♯',5,2,4,4],d:['Re',6,1,0,0],e:['Mi♭',7,1,1,1]};
 const MIS_D={D:['Sol',2,3,3,3],E:['La♭',3,3,4,4],F:['Si',4,2,2,2],G:['Do',5,2,3,3],A:['Re',6,1,0,0],B:['Mi♭',7,1,1,1],C:['Fa',8,1,3,3],K:['Fa♯',8,1,4,4],d:['Sol',9,0,0,0],e:['La♭',10,0,1,1]};
+// Misirlou on the Re string only. The same note can have two keys, one for each finger that plays it.
+const MIS_1={D:['Re',-1,1,0,0],E:['Mi♭',0,1,1,1],F:['Fa♯',1,1,4,4],f:['Fa♯',1,1,4,1],G:['Sol',2,1,5,1],g:['Sol',2,1,5,2],A:['La',3,1,7,3],a:['La',3,1,7,1],q:['La',3,1,7,4],B:['Si♭',4,1,8,4],b:['Si♭',4,1,8,2],C:['Do',5,1,10,1],c:['Do',5,1,10,4],k:['Do♯',5,1,11,4],d:['Re',6,1,12,3],e:['Mi♭',7,1,13,4]};
 const OPEN=[62,57,52,47,42,37],CN=['Sol','Re','La','Mi','Si','Fa♯'],FN=['open','index','middle','ring','little'];
 const USK={a:['La',3,2,0,0],b:['Si',4,2,2,2],c:['Do',5,2,3,3],d:['Re',6,1,0,0],e:['Mi',7,1,2,2],f:['Fa',8,1,3,3],g:['Sol',9,0,0,0],s:['Sol♯',2,3,4,3]};
 const EX53={...CANON,F4:['Fa♯',1,3,2,2]};
@@ -146,6 +148,17 @@ S:[['Section 1, bars 1–4','Strike down on every note, except up on the last La
 ['Section 2, bars 25–28','The ring finger plays the lower note here, not the little finger.','e:1 d:2 e:1 d:2 C:2|d:1 C:2 d:1 C:2 B:2|A:8|~A:8'],
 ['Section 2, bars 29–32 (repeat dots: go back to bar 17)','Back down to the home note.','C:1 B:2 C:1 B:2 A:2|A:1 G:2 A:1 F:2 E:2|D:8|~D:8','m',{e:[3]}],
 ['Coda, bars 33–38','Play once, at the very end. Hold the last note until just after bar 38 begins.','B:6 A:1 B:1|K:6 B:1 K:1|d:8|~d:8|~d:8|~d:1 r:7']]},
+'misirlou-one':{name:'Misirlou on one string',title:'Misirlou on one string, the Re string',bpm:60,frets:13,ott:1,chords:{1:'D',9:'Gm',11:'D',13:'Cm',15:'D',17:'Gm',19:'F',21:'Bm',22:'A',23:'D',25:'Cm',27:'D',29:'Cm',31:'D',33:'Gm',34:'A',35:'D'},keys:[['Re string',MIS_1]],order:[0,1,2,3,0,1,2,3,4,5,6,7,4,5,6,7,8],
+intro:'<p>The whole tune on the Re string, from the open string up to position 13. The home note Re is the open string. It is written like the sheet but sounds an octave higher, shown by <b>8va</b>. Your hand slides along the string, and each line says where it moves. On most Turkish ouds positions 8 to 13 are over the body, so find them by ear: 12 is exactly halfway along the string. The neck picture spaces the positions evenly, but on your oud they get closer together as you go up.</p>',
+S:[['Section 1, bars 1–4','Slide up after Fa♯, so your index finger plays Sol. Slide again so your index plays La at 7. Your little finger then reaches Do♯ at 11.','D:3 E:1 F:2 G:2|a:3 b:1 k:2 b:1 a:1|a:8|~a:8','m',{s:1}],
+['Section 1, bars 5–8','The same notes as bars 1–4.','D:3 E:1 F:2 G:2|a:3 b:1 k:2 b:1 a:1|a:8|~a:8'],
+['Section 1, bars 9–12','Index on 5, ring on 7, little finger on 8. Slide your index back to 4 for the last note.','B:1 A:2 B:1 A:2 G:2|A:1 G:2 A:1 G:2 f:2|f:8|~f:8'],
+['Section 1, bars 13–16 (repeat dots: go back to bar 1)','Start with your index on 5, then move down so your little finger plays Fa♯ at 4. End on the open string.','A:1 G:2 A:1 G:2 F:2|F:1 E:2 F:1 E:2 D:1 D:1|D:8|~D:8','m',{e:[3]}],
+['Section 2, bars 17–20','Your hand stays still: index on 4, middle on 5, little finger on 7. Tremolo the long notes.','g:8|~g:6 f:1 g:1|q:8|~q:6 g:1 q:1','m',{s:1}],
+['Section 2, bars 21–24','Move up so your index is on 7. Slide up again for the high Re, played by your ring finger at 12.','b:6 a:1 b:1|k:6 b:1 k:1|d:8|~d:8'],
+['Section 2, bars 25–28','The highest line: index on 10, ring on 12, little finger on 13. Move down for Si♭ and La.','e:1 d:2 e:1 d:2 C:2|d:1 C:2 d:1 C:2 b:2|a:8|~a:8'],
+['Section 2, bars 29–32 (repeat dots: go back to bar 17)','Start with your index on 7 and your little finger on 10. Move down twice to reach the open string.','c:1 b:2 c:1 b:2 a:2|A:1 G:2 A:1 F:2 E:2|D:8|~D:8','m',{e:[3]}],
+['Coda, bars 33–38','Play once, at the very end. Hold the high Re until just after bar 38 begins.','b:6 a:1 b:1|k:6 b:1 k:1|d:8|~d:8|~d:8|~d:1 r:7']]},
 uskudar:{name:'Üsküdar’a gider iken',title:'Üsküdar’a gider iken for Turkish oud',bpm:40,num:2,keys:[['Written in La',USK]],order:[0,1,2,3,0,1,2,3,4,'5:0',4,'5:1',6,'7:0-1',6,'7:2-3'],
 intro:'<p>“On the way to Üsküdar”, a traditional Istanbul song, also known as Katibim. The lines are numbered as in Exercise 52 in Baha Yetkin’s <i>Turkish Oud Method, Volume I</i> (2022). It is written in La, which sounds in Mi (E) on a Turkish oud. “Whole piece” plays all the repeats and endings.</p>',
 S:[['Line 1, bars 1–2','Four quick notes to each beat. Strike down, up, down, up.',run('e f e d c b c d|e f e d c b a:1'),'m',{s:1}],
@@ -238,7 +251,7 @@ function draw(){
 const R='--bass',dot2=v=>[3,5].map(k=>`<circle cx="${v}" cy="${Y(k)}" r="4" fill="var(${R})"/>`).join('');
   bars.forEach((v,q)=>{const e=s.m.e&&s.m.e.includes(q);top+=e?ln(v,Y(8)-1,v,Y(0)+1,7,R)+ln(v-8,Y(8),v-8,Y(0),2,R)+dot2(v-16):ln(v,Y(8),v,Y(0),v===end?2.5:1)});
   if(s.m.s)top+=ln(98,Y(8)-1,98,Y(0)+1,7,R)+ln(105,Y(8),105,Y(0),2,R)+dot2(113);
-  top+=tx(74,50,'Bar',13,'s');if(song.chords)top+=tx(72,26,'Chord',13,'s');
+  top+=tx(74,50,'Bar',13,'s');if(song.ott)top+=tx(28,28,'<tspan font-weight="700" font-style="italic">8va</tspan>',18);if(song.chords)top+=tx(72,26,'Chord',13,'s');
   s.bars.forEach((_,q)=>{const c=song.chords&&song.chords[no+q];if(c)top+=`<text x="${(q?bars[q-1]:104)+8}" y="26" font-size="19" font-weight="700" style="text-anchor:start">${c}</text>`});
   s.bars.forEach((_,q)=>top+=`<text x="${q?bars[q-1]:s.m.s?98:104}" y="50" font-size="17" font-style="italic" font-weight="600">${no+q}</text>`);
   (s.m.v||[]).forEach(([a,b,t])=>{const p=a?bars[a-1]+7:102,q=bars[b]-1;top+=ln(p,12,q,12,3,R)+ln(p,12,p,38,3,R)+ln(q,12,q,38,3,R)+`<text x="${p+9}" y="29" font-size="26" font-weight="800" style="text-anchor:start;fill:var(${R})">${t}</text>`});
@@ -249,19 +262,21 @@ const R='--bass',dot2=v=>[3,5].map(k=>`<circle cx="${v}" cy="${Y(k)}" r="4" fill
 }
 
 // floating neck
-const nx=f=>f?60+f*112:78,ny=r=>50+r*30;
-{let h=`<rect x="98" y="36" width="530" height="178" fill="var(--neck)"/>`;
- for(let f=1;f<=4;f++)h+=ln(nx(f),36,nx(f),214,1,'--line')+tx(nx(f),18,f,13,'s');
- h+=tx(78,18,'open',13,'s')+ln(98,36,98,214,5);
+const nx=f=>f?(song.frets?98+(f-.35)*530/song.frets:60+f*112):78,ny=r=>50+r*30;
+function drawNeck(){
+ const n=song.frets||4;let h=`<rect x="98" y="36" width="530" height="178" fill="var(--neck)"/>`;
+ for(let f=1;f<=n;f++)h+=ln(nx(f),36,nx(f),214,1,'--line')+tx(nx(f),18,f,n>4?15:13,'s');
+ h+=tx(n>4?70:78,18,'open',13,'s')+ln(98,36,98,214,5);
  CN.forEach((c,r)=>h+=ln(60,ny(r),628,ny(r),1+r*.35,'--soft')+tx(30,ny(r),c,14));
- $('neck').innerHTML=h+tx(340,227,'Dashed ring = next note',11.5,'s')+'<g id="dots"></g>'}
+ if(n>7)h+=`<path d="M${(nx(7)+nx(8))/2} 36V214" stroke="var(--bass)" stroke-width="2" stroke-dasharray="6 5"/>`;
+ $('neck').innerHTML=h+tx(340,227,'Dashed ring = next note'+(n>7?'. Dashed line = where the body usually starts':''),11.5,'s')+'<g id="dots"></g>'}
 let cur=-1,pos=-1,seq=[];
 function dots(){
  const e=E[cur];if(!e)return;const s=S[e.i],held=[];
  if(s.k==='x'&&e.j%2)held.push(cur-1);if(s.k==='e')for(let q=1;q<=e.j;q++)held.push(cur-q);
  const np=after(pos),nxt=np<0?-1:seq[np];let h='';
  if(nxt>=0&&E[nxt].k!==e.k){const d=D[E[nxt].k];h+=`<circle cx="${nx(d[3])}" cy="${ny(d[2])}" r="16" fill="none" stroke="var(${E[nxt].b?'--bass':'--mel'})" stroke-width="2.5" stroke-dasharray="5 4"/>`}
- held.concat(cur).forEach(q=>{const v=E[q],d=D[v.k],n=q===cur;h+=`<g opacity="${n?1:.6}"><circle cx="${nx(d[3])}" cy="${ny(d[2])}" r="${n?15:12}" fill="var(${v.b?'--bass':'--mel'})"/>${tx(nx(d[3]),ny(d[2]),d[4],n?17:14,'w')}${d[3]?tx(nx(d[3])+34,ny(d[2])-9,d[0],14):''}</g>`});
+ held.concat(cur).forEach(q=>{const v=E[q],d=D[v.k],n=q===cur;h+=`<g opacity="${n?1:.6}"><circle cx="${nx(d[3])}" cy="${ny(d[2])}" r="${n?15:12}" fill="var(${v.b?'--bass':'--mel'})"/>${tx(nx(d[3]),ny(d[2]),d[4],n?17:14,'w')}${d[3]?song.frets?`<text x="${nx(d[3])}" y="${ny(d[2])+28}" font-size="17" font-weight="700" stroke="var(--neck)" stroke-width="5" paint-order="stroke">${d[0]}</text>`:tx(nx(d[3])+34,ny(d[2])-9,d[0],14):''}</g>`});
  $('dots').innerHTML=h;const d=D[e.k];
  $('say').textContent=`${d[0]}: ${CN[d[2]]} string ${d[3]?`${d[3]}, ${FN[d[4]]} finger (${d[4]})`:'open'}`;
 }
@@ -287,7 +302,7 @@ function load(id,key=0){
  $('big').innerHTML=$('beats').innerHTML=Array.from({length:song.num||4},(_,i)=>`<i>${i+1}</i>`).join('');
  $('rampl').hidden=!song.drill;$('ramp').checked=false;
  $('key-top').hidden=!song.chords;$('rep').hidden=!song.S.some(a=>a[4]);
- draw();setSeq();$('dots').innerHTML='';$('say').textContent='Press Play, or click a note';
+ drawNeck();draw();setSeq();$('dots').innerHTML='';$('say').textContent='Press Play, or click a note';
 }
 const side=matchMedia('(max-height:500px) and (orientation:landscape)'),docked=matchMedia('(max-width:700px) and (orientation:portrait),(max-height:500px) and (orientation:landscape)');
 // keep the playing line in the space the toolbar and floating neck leave free
