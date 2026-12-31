@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Turkish oud play-along</title>
-<meta name="claude:search" content="Play-along music for one Turkish oud with Canon in D, Misirlou, Üsküdar’a gider iken (Katibim), Yine Bir Gülnihal, Lamma Bada Yatathanna, Bint El Shalabiya, El Helwa Di, Zourouni, Tala’a al-Badru Alayna, La Bamba, Ode to Joy, Für Elise, Silent Night, Greensleeves, Promenade from Pictures at an Exhibition, Gnossienne No. 1, Beethoven’s Symphony No. 7 slow movement, Flow My Tears, Asturias, Scarborough Fair, Nikriz Longa, Raghupati Raghav Raja Ram, Evening in Yaman, Sarı Gelin, Night at the Court, El Vito, Lágrima, Capricho Árabe, Sor’s Study in B minor, Bach’s Bourrée, Mozart’s Turkish March, Holst’s Jupiter, Elgar’s Enigma theme and Nimrod, Bells, Spanish Romance, Recuerdos de la Alhambra, a flamenco Soleá, a slow blues, a 12-bar blues, a solfège hymn with drills, Twinkle, Twinkle, Little Star, Solfeggietto by C.P.E. Bach, Hava Nagila, Lanterns, Six open strings, First string climb, an original surf-style exercise in Hicaz, a scale speed drill, a same-note and octave drill for the whole neck, a Raga Bhairav exercise, plus a speed drill for each tune. A flashing beacon counts the beats in each bar. Sheet music scrolls and highlights each note as it plays, with note names, finger numbers and string positions. A draggable floating fretboard shows where to put each finger. Includes piece, part, key, tempo and loop controls, like a guitar tab player.">
+<meta name="claude:search" content="Play-along music for one Turkish oud with Canon in D, Misirlou, Üsküdar’a gider iken (Katibim), Yine Bir Gülnihal, Lamma Bada Yatathanna, Bint El Shalabiya, El Helwa Di, Zourouni, Tala’a al-Badru Alayna, Fog el-Nakhal, La Bamba, Ode to Joy, Für Elise, Silent Night, Greensleeves, Promenade from Pictures at an Exhibition, Gnossienne No. 1, Beethoven’s Symphony No. 7 slow movement, Flow My Tears, Asturias, Scarborough Fair, Nikriz Longa, Raghupati Raghav Raja Ram, Evening in Yaman, Sarı Gelin, Night at the Court, El Vito, Lágrima, Capricho Árabe, Sor’s Study in B minor, Bach’s Bourrée, Mozart’s Turkish March, Holst’s Jupiter, Elgar’s Enigma theme and Nimrod, Bells, Spanish Romance, Recuerdos de la Alhambra, a flamenco Soleá, a slow blues, a 12-bar blues, a solfège hymn with drills, Twinkle, Twinkle, Little Star, Solfeggietto by C.P.E. Bach, Hava Nagila, Lanterns, Six open strings, First string climb, an original surf-style exercise in Hicaz, a scale speed drill, a same-note and octave drill for the whole neck, a Raga Bhairav exercise, plus a speed drill for each tune. A flashing beacon counts the beats in each bar. Sheet music scrolls and highlights each note as it plays, with note names, finger numbers and string positions. A draggable floating fretboard shows where to put each finger. Includes piece, part, key, tempo and loop controls, like a guitar tab player.">
 <meta name="description" content="Play along on one Turkish oud: scrolling music, a floating fretboard with finger positions, and a flashing beat. Canon in D, Misirlou, Üsküdar’a gider iken and speed drills.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Turkish oud play-along">
@@ -65,6 +65,7 @@ svg text{fill:var(--ink);font-family:system-ui,sans-serif;text-anchor:middle;dom
 #hd button{padding:2px 10px;min-height:32px}
 #fl svg{display:block;width:100%}#fl.min svg{display:none}#fl.wait{visibility:hidden}
 #more{display:none}
+main>#catl{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-weight:600}main>#catl select{flex:1;min-width:0;font-size:16px;min-height:44px}
 /* phones: short toolbar, neck fixed to an edge, music in the space that is left */
 @media (max-width:700px) and (orientation:portrait),(max-height:500px) and (orientation:landscape){
  #bar{padding:6px 8px;gap:6px;flex-wrap:wrap;justify-content:flex-start}
@@ -87,6 +88,7 @@ svg text{fill:var(--ink);font-family:system-ui,sans-serif;text-anchor:middle;dom
 </head>
 <body>
 <div id="bar">
+<label id="catl">Category <select id="cat" aria-label="Category"></select></label>
 <label id="songl">Piece <select id="song" aria-label="Piece"></select></label>
 <button id="prev" aria-label="Previous note">◀</button><button id="play">Play</button><button id="next" aria-label="Next note">▶</button>
 <button id="more" aria-expanded="false" aria-label="More settings">More</button>
@@ -167,6 +169,7 @@ const BEL={...BOU,E4h:['Mi',0,3,12,3,0,12],A4h:['La',3,2,12,3,0,12],D5h:['Re',6,
 const SPA={...SOR,...BOU},BLU={...SPA,Bb:['Si♭',4,2,1,1],Gq:['Sol↑',2,3,3,3,40]};
 const SFG={...SPA,Bb3:['Si♭',-3,5,4,4],A5i:['La',10,0,2,1],B5t:['Si',11,0,4,3],C6:['Do',12,0,5,4]};
 const HUZ={...BLU,B4k:['Si↓',4,2,2,2,-23],e5:['Mi♭',7,1,1,1]};
+const NAK={...BLU,F4k:['Fa♯↓',1,3,2,2,-45]};
 const HUS={...ALL,B4h:['Si',4,2,2,2,-45],F5h:['Fa♯',8,1,4,4,-32]};
 const SONGS={
 canon:{name:'Canon in D',title:'Canon in D for one Turkish oud',bpm:40,sharp:1,keys:[['Sounds in D',CANON]],order:[0,1,2,3,4],
@@ -704,6 +707,18 @@ S:[["The Huzam notes, bars 1–4", "One slow note on every beat. Si↓ is home: 
 ["With more notes, bars 17–19", "The first phrase with down-up picking. Keep the tune clear and the extra notes soft.", "B4k:1 B4k:1 C5:1 C5:1 D5:1 D5:1 D5:1 D5:1|e5:1 e5:1 e5:1 D5:1 C5:1 C5:1 e5:1 D5:1|D5:1 C5:1 C5:1 B4k:1 B4k:1 B4k:1 B4k:1 B4k:1", "m", {"g": 0.8, "r": 0}],
 ["With more notes, bars 20–22", "The second phrase in the same way. After this, play bars 11 to 16 once more.", "B4k:1 B4k:1 C5:1 C5:1 D5:1 D5:1 D5:1 D5:1|e5:1 e5:1 e5:1 D5:1 C5:1 C5:1 e5:1 e5:1|D5:1 D5:1 D5:1 D5:1 D5:4", "m", {"g": 0.8, "r": 0}],
 ["The ending, bars 23–24", "Slow down. Touch Sol and La, then rest on Si↓.", "C5:2 B4k:2 A4:2 G4:2|A4:2 B4k:6", "m", {"g": 0.8, "r": 3}]]},
+nakhal:{name:'Fog el-Nakhal (Iraq)',title:'Fog el-Nakhal for Turkish oud',bpm:90,num:4,open0:1,rests:2,keys:[['Hicaz on La',NAK]],order:[0,1,2,1,2,3,4,5,6,1,2,3,4,7,8,3,4,9],
+intro:"<p>One of the best-loved songs of Iraq. The title is usually translated as <b>“Above the Palm Trees”</b>. The tune is linked to <b>Mulla Uthman al-Mawsili</b> (1854–1923), a blind singer and composer from Mosul, who sang it with religious words, “Fog al-Arsh”. Others simply call it traditional. The singer Nazem al-Ghazali made the love song famous around 1950.</p><p>It is in <b>Hicaz</b>, starting on La, with these notes: La, Si♭, Do♯, Re, Mi, Fa. The phrases run down to La, but the song likes to stop on <b>Re</b>. Both are open strings, so let them ring.</p><p><b>One makam note:</b> bar 10 has <b>Fa♯↓</b>. Put finger 2 on the Mi string at position 2, then move it towards the nut, about halfway to position 1. It lasts only a moment.</p><p><b>How to learn it:</b> start with bars 9 to 12. The verse uses the same stepping pairs, so it will then feel easy. Next learn bars 5 to 8, and count the rests aloud.</p><p>There are four beats in a bar, and everything is in first position. Start at tempo 50.</p><p style=\"font-size:.85em\">After a <a href=\"https://musescore.com/user/31552681/scores/10885108\">score by memadmansour1</a>, compared with <a href=\"https://musescore.com/user/79422514/scores/14093749\">a second score</a>, and moved to fit the oud. History: <a href=\"https://jewish-music.huji.ac.il/en/content/fog-al-nakhal-multicultural-and-transnational-journeys-iraqi-folksong\">Jewish Music Research Centre</a>. The scale, the version with more notes and the ending were written for this page. The fingerings are suggestions.</p>",
+S:[["The Hicaz notes, bars 1–4", "One slow note on every beat. The big step from Si♭ to Do♯ gives Hicaz its colour.", "A4:2 Bb:2 Cs5:2 D5:2|E5:2 F5:2 E5:2 D5:2|Cs5:2 Bb:2 A4:2 G4:2|F4k:2 E4:2 A4:4", "m", {"g": 0.8, "r": 0}],
+["Opening, bars 5–6", "Wait one beat, then come in. The open Re repeats like a call.", "r:2 A4:1 D5:1 D5:2 D5:2|Cs5:1 D5:1 E5:1 D5:1 D5:2 Cs5:1 D5:1", "m", {"g": 0.9, "r": 0}],
+["Opening, bars 7–8", "Climb to Fa and run down. In bar 8, leave the two short gaps empty.", "E5:1 F5:1 E5:1 D5:1 E5:1 D5:1 Cs5:1 Bb:1|r:1 Cs5:1 r:1 Cs5:1 D5:1 Cs5:1 Bb:1 A4:1", "m", {"g": 0.9, "r": 0}],
+["Answer, bars 9–10", "Notes in pairs, stepping down. Then drop to Fa♯↓ and the open Mi string.", "E5:1 D5:1 D5:1 Cs5:1 Cs5:1 Bb:1 Bb:1 A4:1|Bb:2 G4:1 F4k:1 F4k:2 E4:2", "m", {"g": 0.95, "r": 0}],
+["Answer, bars 11–12", "The same pairs again, then a quick climb that lands on open Re.", "E5:1 D5:1 D5:1 Cs5:1 Cs5:1 Bb:1 Bb:1 A4:1|A4:1 Bb:1 Cs5:1 D5:1 E5:1 Cs5:1 D5:2", "m", {"g": 0.95, "r": 1}],
+["Verse, bars 13–14", "Each bar starts with a short rest. Say “one” in the gap, then play.", "r:1 F5:1 F5:1 E5:1 E5:1 D5:1 D5:1 Cs5:1|r:1 E5:1 E5:1 D5:1 D5:1 Cs5:1 Cs5:1 Bb:1", "m", {"g": 0.95, "r": 0}],
+["Verse, bars 15–16", "One step lower again, then the climb home to Re.", "r:1 D5:1 D5:1 Cs5:1 Cs5:1 Bb:1 Bb:1 A4:1|A4:1 Bb:1 Cs5:1 D5:1 E5:1 Cs5:1 D5:2", "m", {"g": 0.95, "r": 1}],
+["With more notes, bars 17–18", "The opening with every gap filled. Use down-up picking.", "A4:1 A4:1 A4:1 D5:1 D5:1 D5:1 D5:1 D5:1|Cs5:1 D5:1 E5:1 D5:1 D5:1 D5:1 Cs5:1 D5:1", "m", {"g": 0.85, "r": 0}],
+["With more notes, bars 19–20", "Bars 7 and 8 with open La in the gaps. Keep the extra notes soft.", "E5:1 F5:1 E5:1 D5:1 E5:1 D5:1 Cs5:1 Bb:1|A4:1 Cs5:1 A4:1 Cs5:1 D5:1 Cs5:1 Bb:1 A4:1", "m", {"g": 0.85, "r": 0}],
+["The ending, bars 21–22", "Slow down through Hicaz and rest on open La.", "D5:2 Cs5:2 Bb:2 Cs5:2|Bb:2 A4:6", "m", {"g": 0.8, "r": 3}]]},
 hava:{name:'Hava Nagila',title:'Hava Nagila for Turkish oud',bpm:100,keys:[['Written in La',HIC]],order:[0,'1:0-1',0,'1:0','1:2',2,'3:0-1',2,'3:0','3:2',4,5,6,7],
 intro:"<p>The folk melody behind Dick Dale’s 1963 surf version. It began as a wordless Hasidic tune from Eastern Europe, and Abraham Zevi Idelsohn first published it as a song in 1922. This page has the folk melody only, not Dick Dale’s arrangement.</p><p>Parts A and B are in <b>Hicaz</b> on La, like the start of Misirlou. Part C moves to a minor scale on Re. Written La sounds in Mi (E) on a Turkish oud, and everything is in first position. For a surf sound, play every long note as a fast tremolo. Dancers often start slowly and speed up.</p><p style=\"font-size:.85em\">The rhythm and notes follow the transcriptions by John Chambers, checked against a second version. The fingerings are suggestions.</p>",
 S:[["Part A, bars 1–2", "Two long notes on open La, then a turn. Bar 2 has the same shape, starting on Do♯.", "A4:2 A4:3 Cs:1 Bb:1 A4:1|Cs:2 Cs:3 E5:1 D5:1 Cs:1", "m", {"s": 1}],
@@ -860,7 +875,7 @@ function draw(){
     if(W%1.5===0||W===.75)g+=`<circle cx="${x+13}" cy="${y-(st%2?0:4)}" r="2.2" fill="var(--ink)"/>`;
     }
     if(n.t)g+=`<path d="M${px+8} ${y+8}Q${(px+x)/2} ${y+20} ${x-8} ${y+8}" fill="none" stroke="var(--ink)" stroke-width="1.3"/>`;
-    else{const acc=v=>/[♯♭♮]$/.test(v)?v.slice(-1):'♮',was=song.rast&&b.slice(0,q).filter(v=>v.k!=='r'&&D[v.k][1]===st).at(-1),ks=was?acc(D[was.k][0]):nm.startsWith('Fa')?'♯':'♮';if(song.rast){if(acc(nm)!==ks)g+=tx(x-16,y-1,acc(nm),18)}else if(song.sharp?/♮/.test(nm)||(/♯/.test(nm)&&b.slice(0,q).some(v=>v.k!=='r'&&D[v.k][0]===nm.slice(0,-1)+'♮')):/[♯♭♮]/.test(nm))g+=tx(x-16,y-1,nm.slice(-1),18);
+    else{const acc=v=>/[♯♭♮]$/.test(v)?v.slice(-1):'♮',was=song.rast&&b.slice(0,q).filter(v=>v.k!=='r'&&D[v.k][1]===st).at(-1),ks=was?acc(D[was.k][0]):nm.startsWith('Fa')?'♯':'♮';if(song.rast){if(acc(nm)!==ks)g+=tx(x-16,y-1,acc(nm),18)}else if(song.sharp?/♮/.test(nm)||(/♯/.test(nm)&&b.slice(0,q).some(v=>v.k!=='r'&&D[v.k][0]===nm.slice(0,-1)+'♮')):/[♯♭♮]/.test(nm))g+=/↓$/.test(nm)?tx(x-20,y-1,nm.slice(-2),16):tx(x-16,y-1,nm.slice(-1),18);
      g+=tx(x,176,nm,15)+`<circle cx="${x}" cy="205" r="11.5" fill="var(${c})"/>`+tx(x,205,f,14,'w')+tx(x,233,CN[D[n.k][2]],14)+tx(x,249,(D[n.k][3]||(song.open0?0:OPENPLACE))+(low(D[n.k])?'↓':''),14)}
     last.g+=g;x+=w;
    });
@@ -1019,7 +1034,7 @@ $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
 $('bpm').oninput=()=>$('bv').textContent=$('bpm').value;
 $('bpm').onchange=()=>{if(useMedia&&timer){stop();start()}};
 $('part').onchange=()=>{stop();ended=false;setSeq();show(0)};
-$('key').onchange=()=>load($('song').value,+$('key').value);
+$('key').onchange=()=>load(songId(),+$('key').value);
 $('song').onchange=()=>{location.hash=$('song').value};
 $('loop').onchange=()=>{if(!$('loop').checked)$('ramp').checked=false;dots()};
 $('ramp').onchange=()=>{if($('ramp').checked)$('loop').checked=true;dots()};
@@ -1039,11 +1054,31 @@ $('hd').onpointermove=e=>{if(dr)put(e.clientX-dr[0],e.clientY-dr[1])};
 $('hd').onpointerup=$('hd').onpointercancel=()=>{if(dr){dr=null;if(cur>=0&&$('follow').checked)reveal(true)}};
 $('min').onclick=()=>{const m=fl.classList.toggle('min');$('min').textContent=m?'Show':'Hide';$('min').setAttribute('aria-label',m?'Show neck':'Hide neck');$('min').setAttribute('aria-expanded',!m);document.body.classList.toggle('nomin',m);if(fl.style.top)put(fl.offsetLeft,fl.offsetTop);if(cur>=0&&$('follow').checked)reveal(true)};
 $('more').onclick=()=>{const o=$('bar').classList.toggle('open');$('more').textContent=o?'Less':'More';$('more').setAttribute('aria-expanded',o);if(cur>=0&&$('follow').checked)reveal(true)};
-for(const[t,d]of[['Pieces',0],['Speed drills',1]]){const g=document.createElement('optgroup');g.label=t;for(const k of Object.keys(SONGS).filter(k=>(SONGS[k].drill||0)===d).sort((a,b)=>SONGS[a].name.localeCompare(SONGS[b].name,'en',{numeric:true})))g.append(new Option(SONGS[k].name,k));$('song').append(g)}
-const route=()=>{const id=location.hash.slice(1),k=SONGS[id]?id:'canon';if(SONGS[k]===song)return;load(k);$('bpm').value=song.bpm;$('bpm').oninput();scrollTo(0,0)};
+const CATS={
+'Arabic':'lamma shalabiya helwa zourouni badr nakhal',
+'Turkish':'uskudar gulnihal sarigelin nikriz uskudar-drill exercise53',
+'Greek and Jewish':'misirlou misirlou-1941 misirlou-one misirlou-drill hava',
+'Indian':'yaman darbari raghupati bhairav',
+'Spanish and flamenco':'elvito lagrima capricho sorstudy romance alhambra solea asturias',
+'Classical':'canon canon-violin canon-drill ode elise promenade bourree alaturca jupiter enigma nimrod solfeggietto lagrima capricho sorstudy alhambra asturias gnossienne beethoven7 flow',
+'Blues, surf and film style':'slowblues twelve-bar surf lanterns misirlou',
+'Songs, hymns and carols':'bamba silent greensleeves scarborough flow raghupati twinkle solfege ode hava badr',
+'Exercises and drills':'open first places bells surf bhairav solfege exercise53 canon-drill misirlou-drill uskudar-drill'};
+for(const c in CATS)CATS[c]=CATS[c].split(' ');
+const songId=()=>Object.keys(SONGS).find(k=>SONGS[k]===song);
+// fill the Piece menu; if the open piece is not in the category, keep it open and offer a choice
+const fill=()=>{const c=CATS[$('cat').value],ks=c||Object.keys(SONGS);$('song').replaceChildren();
+ if(song&&!ks.includes(songId())){const o=new Option('Choose a piece ('+ks.length+')','');o.disabled=true;$('song').append(o)}
+ for(const[t,d]of[['Pieces',0],['Speed drills',1]]){const l=ks.filter(k=>(SONGS[k].drill||0)===d).sort((a,b)=>SONGS[a].name.localeCompare(SONGS[b].name,'en',{numeric:true}));if(!l.length)continue;const g=document.createElement('optgroup');g.label=t;for(const k of l)g.append(new Option(SONGS[k].name,k));$('song').append(g)}
+ $('song').value=song&&ks.includes(songId())?songId():''};
+$('cat').append(new Option('All ('+Object.keys(SONGS).length+')',''),...Object.keys(CATS).map(c=>new Option(c+' ('+CATS[c].length+')',c)));
+$('cat').onchange=fill;fill();
+// desktop: in the toolbar; phone: at the top of the page, so the toolbar stays short
+const roomy=matchMedia('(min-width:900px) and (min-height:600px)'),catPlace=()=>{const p=roomy.matches?$('bar'):document.querySelector('main');if($('catl').parentNode!==p)p.prepend($('catl'))};catPlace();roomy.addEventListener('change',catPlace);
+const route=()=>{const id=location.hash.slice(1),k=SONGS[id]?id:'canon';if(SONGS[k]===song){$('song').value=k;return}if(CATS[$('cat').value]&&!CATS[$('cat').value].includes(k))$('cat').value='';load(k);fill();$('bpm').value=song.bpm;$('bpm').oninput();scrollTo(0,0)};
 addEventListener('hashchange',route);route();
 // open the newest version if this copy is an old saved one; never once something has been played
-const VER='46';
+const VER='47';
 if(/(^|\.)github\.io$|^127\.0\.0\.1$/.test(location.hostname)){
  const fresh=()=>{if(cur<0&&!timer)fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(/^\d+$/.test(t)&&+t>+VER&&cur<0&&!timer&&!location.search.includes('v='+t))location.replace('?v='+t+location.hash)}).catch(()=>{})};
  fresh();document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresh()});
