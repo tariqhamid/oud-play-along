@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Turkish oud play-along</title>
-<meta name="claude:search" content="Play-along music for one Turkish oud with Canon in D, Misirlou, Üsküdar’a gider iken (Katibim), Yine Bir Gülnihal, Lamma Bada Yatathanna, Bint El Shalabiya, El Helwa Di, Zourouni, Tala’a al-Badru Alayna, Fog el-Nakhal, Samai Bayati, Salma Ya Salama, Tal’et Ya Mahla Nourha, Entarisi Ala Benziyor, Baharın Zamanı, Vücud İkliminin, Kadifeden Kesesi, Şehnaz Longa, La Bamba, Ode to Joy, Für Elise, Silent Night, Greensleeves, Promenade from Pictures at an Exhibition, Gnossienne No. 1, Beethoven’s Symphony No. 7 slow movement, Flow My Tears, Asturias, Scarborough Fair, Nikriz Longa, Raghupati Raghav Raja Ram, Evening in Yaman, Sarı Gelin, Night at the Court, El Vito, Lágrima, Capricho Árabe, Sor’s Study in B minor, Bach’s Bourrée, Mozart’s Turkish March, Holst’s Jupiter, Elgar’s Enigma theme and Nimrod, Bells, Spanish Romance, Recuerdos de la Alhambra, a flamenco Soleá, a slow blues, a 12-bar blues, a solfège hymn with drills, Twinkle, Twinkle, Little Star, Solfeggietto by C.P.E. Bach, Hava Nagila, Lanterns, Six open strings, First string climb, an original surf-style exercise in Hicaz, a scale speed drill, a same-note and octave drill for the whole neck, a Raga Bhairav exercise, plus a speed drill for each tune. A flashing beacon counts the beats in each bar. Sheet music scrolls and highlights each note as it plays, with note names, finger numbers and string positions. A draggable floating fretboard shows where to put each finger. Includes piece, part, key, tempo and loop controls, like a guitar tab player.">
+<meta name="claude:search" content="Play-along music for one Turkish oud with Canon in D, Misirlou, Üsküdar’a gider iken (Katibim), Yine Bir Gülnihal, Lamma Bada Yatathanna, Bint El Shalabiya, El Helwa Di, Zourouni, Tala’a al-Badru Alayna, Fog el-Nakhal, Samai Bayati, Salma Ya Salama, Tal’et Ya Mahla Nourha, Entarisi Ala Benziyor, Baharın Zamanı, Vücud İkliminin, Kadifeden Kesesi, Şehnaz Longa, Happy Birthday, Jingle Bells, La Bamba, Ode to Joy, Für Elise, Silent Night, Greensleeves, Promenade from Pictures at an Exhibition, Gnossienne No. 1, Beethoven’s Symphony No. 7 slow movement, Flow My Tears, Asturias, Scarborough Fair, Nikriz Longa, Raghupati Raghav Raja Ram, Evening in Yaman, Sarı Gelin, Night at the Court, El Vito, Lágrima, Capricho Árabe, Sor’s Study in B minor, Bach’s Bourrée, Mozart’s Turkish March, Holst’s Jupiter, Elgar’s Enigma theme and Nimrod, Bells, Spanish Romance, Recuerdos de la Alhambra, a flamenco Soleá, a slow blues, a 12-bar blues, a solfège hymn with drills, Twinkle, Twinkle, Little Star, Solfeggietto by C.P.E. Bach, Hava Nagila, Lanterns, Six open strings, First string climb, an original surf-style exercise in Hicaz, a scale speed drill, a same-note and octave drill for the whole neck, a Raga Bhairav exercise, plus a speed drill for each tune. A flashing beacon counts the beats in each bar. Sheet music scrolls and highlights each note as it plays, with note names, finger numbers and string positions. A draggable floating fretboard shows where to put each finger. Includes piece, part, key, tempo and loop controls, like a guitar tab player.">
 <meta name="description" content="Play along on one Turkish oud: scrolling music, a floating fretboard with finger positions, and a flashing beat. Canon in D, Misirlou, Üsküdar’a gider iken and speed drills.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Turkish oud play-along">
@@ -66,7 +66,7 @@ svg text{fill:var(--ink);font-family:system-ui,sans-serif;text-anchor:middle;dom
 #fl svg{display:block;width:100%}#fl.min svg{display:none}#fl.wait{visibility:hidden}
 #more{display:none}
 #intro table.tight td,#intro table.tight th{padding:4px 5px;font-size:13px}
-main>#catl{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-weight:600}main>#catl select{flex:1;min-width:0;font-size:16px;min-height:44px}
+main>#catl,main>#levl{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-weight:600}main>#levl{margin-bottom:14px}main>#catl select,main>#levl select{flex:1;min-width:0;font-size:16px;min-height:44px}
 /* phones: short toolbar, neck fixed to an edge, music in the space that is left */
 @media (max-width:700px) and (orientation:portrait),(max-height:500px) and (orientation:landscape){
  #bar{padding:6px 8px;gap:6px;flex-wrap:wrap;justify-content:flex-start}
@@ -90,6 +90,7 @@ main>#catl{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-weight:6
 <body>
 <div id="bar">
 <label id="catl">Category <select id="cat" aria-label="Category"></select></label>
+<label id="levl">Level <select id="lev" aria-label="Level"></select></label>
 <label id="songl">Piece <select id="song" aria-label="Piece"></select></label>
 <button id="prev" aria-label="Previous note">◀</button><button id="play">Play</button><button id="next" aria-label="Next note">▶</button>
 <button id="more" aria-expanded="false" aria-label="More settings">More</button>
@@ -103,6 +104,7 @@ main>#catl{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-weight:6
 </div>
 <main>
 <h1 id="title"></h1>
+<p id="levnote"></p>
 <div id="intro"></div>
 <p>Fingers: 1 index, 2 middle, 3 ring, 4 little, 0 open string. “Mi” with “3” under it means the Mi string, three semitones up from the nut. Strings use their Turkish written names. Click any note to hear it and start from there. Space plays and pauses; the arrow keys step. The numbered boxes at the top flash once on every beat, and beat 1 is orange.</p>
 <p id="rep" hidden>Repeats: two dots before a bar line mean go back to the bar line with two dots after it and play again. Under a bracket marked <b>1.</b>, play that ending the first time. The second time, skip it and play the ending marked <b>2.</b> “Whole piece” does all of this for you.</p>
@@ -176,6 +178,7 @@ const TEN=BAY;
 const BAH={...BLU,B5b:['Si♭',11,0,3,3],E5p:['Mi',7,1,2,1],F5p:['Fa♯',8,1,4,3],A5p:['La',10,0,2,1],B5p:['Si',11,0,4,3],C6:['Do',12,0,5,4]};
 const VUC={...BLU,E4b:['Mi♭',0,4,4,4],E5b:['Mi♭',7,1,1,1],B5b:['Si♭',11,0,3,3]};
 const SEH={...BLU,Gs5:['Sol♯',9,0,1,1]};
+const BDY={...VUC,A4b:['La♭',3,3,4,4]};
 const HUS={...ALL,B4h:['Si',4,2,2,2,-45],F5h:['Fa♯',8,1,4,4,-32]};
 const SONGS={
 canon:{name:'Canon in D',title:'Canon in D for one Turkish oud',bpm:40,sharp:1,keys:[['Sounds in D',CANON]],order:[0,1,2,3,4],
@@ -913,6 +916,24 @@ S:[["1. Right hand only, bars 1–2", "Down-up picking on one open string. Make 
 ["8. The whole fall, first line, bars 15–16", "Bars 19–20 of the piece. Do not stop at the end. Go on to step 9.", "E5:1 D5:1 Cs5:1 E5:1 D5:1 Cs5:1 B4:1 D5:1|Cs5:1 B4:1 A4:1 Cs5:1 B4:1 A4:1 Gs:1 B4:1", "m", {"g": 0.9, "r": 0}],
 ["9. The whole fall, second line, bars 17–18", "Bars 21–22 of the piece, down to low La.", "A4:1 Gs:1 F4:1 A4:1 Gs:1 F4:1 E4:1 Ds4:1|E4:1 F4:1 E4:1 Ds4:1 Cs4:1 B3:1 A3:2", "m", {"g": 0.9, "r": 0}],
 ["10. Back and forth, bars 19–20", "Re♯ and Mi with fingers 1 and 2, then the jump up. Bars 7–8 of the piece.", "Ds5:1 E5:1 Ds5:1 E5:1 Ds5:1 E5:1 Ds5:1 Cs5:1|Ds5:2 E5:2 Fs5:1 A5:1 G5:1 Fs5:1", "m", {"g": 0.9, "r": 0}]]},
+birthday:{name:"Happy Birthday",title:"Happy Birthday for Turkish oud",bpm:90,num:3,open0:1,rests:2,keys:[['Home on Do',BDY]],order:[0, 1, 2, 1, 2, 3, 4, 1, 2],
+intro:"<p>The birthday song, for a party. The tune was first printed in <b>1893</b> as a school song, “Good Morning to All”, by the American sisters <b>Mildred and Patty Hill</b>. It is free for everyone to play.</p><p><b>The notes:</b> Do, Re, Mi, Fa, Sol, with Si, La and Sol below. There are no sharps, and you do not need your little finger for the happy version. Everything is in first position.</p><p><b>The rhythm:</b> three beats in a bar, like a waltz. The song starts on beat 3, so count “1, 2” and then play.</p><p><b>For a party:</b> play bars 5 to 13 once alone, slowly. Then everybody knows the starting note and can sing the second time.</p><p><b>How to learn it:</b> start at tempo 50. Learn bars 5 to 8 first. The hard place is the jump in bar 10, from low Sol on the Mi string to the open Sol string. Practise only that jump a few times.</p><p style=\"font-size:.85em\">Set for oud from memory of the well-known tune. The warm-up and the version in minor were written for this page. The fingerings are suggestions.</p>",
+S:[["Warm-up, bars 1–4", "The notes of the song, down and up again. Home is Do, position 3 on the La string.", "C5:2 D5:2 E5:2|F5:2 G5:2 F5:2|E5:2 D5:2 C5:2|B4:2 A4:2 C5:2", "m", {"g": 0.85, "r": 0}],
+["First half, bars 5–8", "Wait two beats. The two quick Sol notes lead into bar 6.", "r:4 G4:1.5 G4:.5|A4:2 G4:2 C5:2|B4:4 G4:1.5 G4:.5|A4:2 G4:2 D5:2", "m", {"g": 0.95, "r": 0}],
+["Second half, bars 9–13", "Jump up to open Sol in bar 10. You can slow down on bars 11 and 12, as people do when they sing the name.", "C5:4 G4:1.5 G4:.5|G5:2 E5:2 C5:2|B4:2 A4:2 F5:1.5 F5:.5|E5:2 C5:2 D5:2|C5:6", "m", {"g": 0.95, "r": 1}],
+["The sad version, first half, bars 14–17", "A joke: the same song in minor, close to makam Nihavent. La becomes La♭.", "r:4 G4:1.5 G4:.5|A4b:2 G4:2 C5:2|B4:4 G4:1.5 G4:.5|A4b:2 G4:2 D5:2", "m", {"g": 0.9, "r": 0}],
+["The sad version, second half, bars 18–22", "Mi becomes Mi♭ too. Then go back to the happy version.", "C5:4 G4:1.5 G4:.5|G5:2 E5b:2 C5:2|B4:2 A4b:2 F5:1.5 F5:.5|E5b:2 C5:2 D5:2|C5:6", "m", {"g": 0.9, "r": 1}]]},
+jingle:{name:"Jingle Bells",title:"Jingle Bells for Turkish oud",bpm:120,num:4,open0:1,keys:[['Home on Do',BDY]],order:[0, 1, 2, 3, 4, 5, 4, 6, 0, 1, 2, 3, 7, 5, 7, 6, 8],
+intro:"<p>A winter song by the American <b>James Lord Pierpont</b>, first printed in <b>1857</b> as “One Horse Open Sleigh”. The chorus that people sing today is simpler than the one he first wrote.</p><p><b>The notes:</b> Do, Re, Mi, Fa, Sol, La, with Si, La and Sol below. There are no sharps, and you do not need your little finger. Everything is in first position.</p><p><b>The rhythm:</b> four even beats in a bar.</p><p><b>How to learn it:</b> learn the chorus first, bars 17 to 28. Most of it is only three notes: Mi, Fa and Sol. Then learn the verse. Its hard place is the jump from low Sol on the Mi string up to Mi on the Re string. Start at tempo 60.</p><p><b>For fun:</b> bars 29 to 32 sound like sleigh bells. Keep your right hand loose and light.</p><p style=\"font-size:.85em\">Set for oud from memory of the well-known tune. The sleigh bells and the ending were written for this page. The fingerings are suggestions.</p>",
+S:[["Verse, bars 1–4", "Start on low Sol and jump up to Mi. Then walk down to Do.", "G4:2 E5:2 D5:2 C5:2|G4:6 G4:1 G4:1|G4:2 E5:2 D5:2 C5:2|A4:8", "m", {"g": 0.95, "r": 0}],
+["Verse, bars 5–8", "The same shape, one step higher. Bar 7 starts on the open Sol string.", "A4:2 F5:2 E5:2 D5:2|B4:8|G5:2 G5:2 F5:2 D5:2|E5:8", "m", {"g": 0.95, "r": 0}],
+["Verse, bars 9–12", "Like bars 1 to 4.", "G4:2 E5:2 D5:2 C5:2|G4:8|G4:2 E5:2 D5:2 C5:2|A4:6 A4:2", "m", {"g": 0.95, "r": 0}],
+["Verse, bars 13–16", "Four strong open Sol notes, up to La, and home to Do.", "A4:2 F5:2 E5:2 D5:2|G5:2 G5:2 G5:2 G5:1 G5:1|A5:2 G5:2 F5:2 D5:2|C5:4 G5:4", "m", {"g": 0.95, "r": 1}],
+["Chorus, bars 17–20", "The famous part. Mi is your middle finger on the Re string.", "E5:2 E5:2 E5:4|E5:2 E5:2 E5:4|E5:2 G5:2 C5:3 D5:1|E5:8", "m", {"g": 1, "r": 0}],
+["Chorus, first time, bars 21–24", "Fa, then Mi. It ends on Re, so you know it is not finished.", "F5:2 F5:2 F5:3 F5:1|F5:2 E5:2 E5:2 E5:1 E5:1|E5:2 D5:2 D5:2 E5:2|D5:4 G5:4", "m", {"g": 1, "r": 0}],
+["Chorus, second time, bars 25–28", "The same start, then down from open Sol to Do.", "F5:2 F5:2 F5:3 F5:1|F5:2 E5:2 E5:2 E5:1 E5:1|G5:2 G5:2 F5:2 D5:2|C5:8", "m", {"g": 1, "r": 1}],
+["Chorus with sleigh bells, bars 29–32", "Down-up picking on Mi, light and even, like little bells.", "E5:1 E5:1 E5:1 E5:1 E5:2 E5:2|E5:1 E5:1 E5:1 E5:1 E5:2 E5:2|E5:2 G5:2 C5:3 D5:1|E5:1 E5:1 E5:1 E5:1 E5:4", "m", {"g": 0.9, "r": 0}],
+["The ending, bars 33–34", "Slow down and let the last Do ring.", "G5:4 F5:2 D5:2|C5:8", "m", {"g": 0.95, "r": 3}]]},
 hava:{name:'Hava Nagila',title:'Hava Nagila for Turkish oud',bpm:100,keys:[['Written in La',HIC]],order:[0,'1:0-1',0,'1:0','1:2',2,'3:0-1',2,'3:0','3:2',4,5,6,7],
 intro:"<p>The folk melody behind Dick Dale’s 1963 surf version. It began as a wordless Hasidic tune from Eastern Europe, and Abraham Zevi Idelsohn first published it as a song in 1922. This page has the folk melody only, not Dick Dale’s arrangement.</p><p>Parts A and B are in <b>Hicaz</b> on La, like the start of Misirlou. Part C moves to a minor scale on Re. Written La sounds in Mi (E) on a Turkish oud, and everything is in first position. For a surf sound, play every long note as a fast tremolo. Dancers often start slowly and speed up.</p><p style=\"font-size:.85em\">The rhythm and notes follow the transcriptions by John Chambers, checked against a second version. The fingerings are suggestions.</p>",
 S:[["Part A, bars 1–2", "Two long notes on open La, then a turn. Bar 2 has the same shape, starting on Do♯.", "A4:2 A4:3 Cs:1 Bb:1 A4:1|Cs:2 Cs:3 E5:1 D5:1 Cs:1", "m", {"s": 1}],
@@ -1129,7 +1150,7 @@ function show(p){
 }
 function load(id,key=0){
  stop();ended=false;song=SONGS[id];$('fl').classList.toggle('wait',!!song.lesson);D=song.keys[key][1];KX=song.keys[key][2]||{};cur=pos=-1;
- $('title').textContent=song.title;$('intro').innerHTML=song.intro;$('song').value=id;
+ $('title').textContent=song.title;{const v=Object.keys(LEVELS).find(l=>LEVELS[l].includes(id));$('levnote').innerHTML='<b>Level: '+v+'.</b> '+LEVTEXT[v]}$('intro').innerHTML=song.intro;$('song').value=id;
  $('key').replaceChildren(...song.keys.map((k,i)=>new Option(k[0],i)));$('key').value=key;$('keyl').hidden=song.keys.length<2;
  $('part').replaceChildren(new Option('Whole piece','all'),...song.S.map((s,i)=>new Option(s[0].split(/: | \(/)[0],i)));
  $('big').innerHTML=$('beats').innerHTML=Array.from({length:song.num||4},(_,i)=>`<i>${i+1}</i>`).join('');
@@ -1256,23 +1277,32 @@ const CATS={
 'Spanish and flamenco':'elvito lagrima capricho sorstudy romance alhambra solea asturias',
 'Classical':'canon canon-violin canon-drill ode elise promenade bourree alaturca jupiter enigma nimrod solfeggietto lagrima capricho sorstudy alhambra asturias gnossienne beethoven7 flow',
 'Blues, surf and film style':'slowblues twelve-bar surf lanterns misirlou',
-'Songs, hymns and carols':'bamba silent greensleeves scarborough flow raghupati twinkle solfege ode hava badr',
+'Songs, hymns and carols':'bamba birthday jingle silent greensleeves scarborough flow raghupati twinkle solfege ode hava badr',
 'Exercises and drills':'nine-beats ten-beats open first places bells surf bhairav solfege exercise53 canon-drill misirlou-drill uskudar-drill sehnaz-drill'};
-for(const c in CATS)CATS[c]=CATS[c].split(' ');
+// my own judgement; every piece is in exactly one level
+const LEVELS={
+'Easy':'birthday jingle silent ode twinkle scarborough greensleeves bamba raghupati jupiter beethoven7 flow lanterns mahla zourouni slowblues solfege open nine-beats ten-beats',
+'Medium':'misirlou misirlou-1941 canon uskudar kadife entarisi vucud gulnihal sarigelin lamma badr shalabiya helwa nakhal salma hava yaman darbari bhairav elvito lagrima romance solea gnossienne enigma nimrod promenade elise twelve-bar surf bells first places canon-drill misirlou-drill uskudar-drill exercise53',
+'Hard':'misirlou-one canon-violin baharin sehnaz sehnaz-drill nikriz samai alhambra capricho sorstudy asturias bourree alaturca solfeggietto'};
+const LEVTEXT={Easy:'Slow or simple, near the top of the neck.',Medium:'A little more to think about, such as quarter tones, an uneven rhythm, bigger stretches or quicker notes.',Hard:'Fast, long, or your hand moves along the neck.'};
+for(const o of[CATS,LEVELS])for(const c in o)o[c]=o[c].split(' ');
+const pick=(c,l)=>Object.keys(SONGS).filter(k=>(!CATS[c]||CATS[c].includes(k))&&(!LEVELS[l]||LEVELS[l].includes(k)));
 const songId=()=>Object.keys(SONGS).find(k=>SONGS[k]===song);
 // fill the Piece menu; if the open piece is not in the category, keep it open and offer a choice
-const fill=()=>{const c=CATS[$('cat').value],ks=c||Object.keys(SONGS);$('song').replaceChildren();
+const fill=()=>{const ks=pick($('cat').value,$('lev').value);$('song').replaceChildren();
+ for(const o of $('cat').options){const n=pick(o.value,$('lev').value).length;o.text=(o.value||'All')+' ('+n+')';o.disabled=!n}
+ for(const o of $('lev').options){const n=pick($('cat').value,o.value).length;o.text=(o.value||'All')+' ('+n+')';o.disabled=!n}
  if(song&&!ks.includes(songId())){const o=new Option('Choose a piece ('+ks.length+')','');o.disabled=true;$('song').append(o)}
  for(const[t,d]of[['Pieces',0],['Speed drills',1]]){const l=ks.filter(k=>(SONGS[k].drill||0)===d).sort((a,b)=>SONGS[a].name.localeCompare(SONGS[b].name,'en',{numeric:true}));if(!l.length)continue;const g=document.createElement('optgroup');g.label=t;for(const k of l)g.append(new Option(SONGS[k].name,k));$('song').append(g)}
  $('song').value=song&&ks.includes(songId())?songId():''};
-$('cat').append(new Option('All ('+Object.keys(SONGS).length+')',''),...Object.keys(CATS).map(c=>new Option(c+' ('+CATS[c].length+')',c)));
-$('cat').onchange=fill;fill();
+for(const[id,o]of[['cat',CATS],['lev',LEVELS]])$(id).append(...['',...Object.keys(o)].map(c=>new Option(c,c)));
+$('cat').onchange=$('lev').onchange=fill;fill();
 // desktop: in the toolbar; phone: at the top of the page, so the toolbar stays short
-const roomy=matchMedia('(min-width:900px) and (min-height:600px)'),catPlace=()=>{const p=roomy.matches?$('bar'):document.querySelector('main');if($('catl').parentNode!==p)p.prepend($('catl'))};catPlace();roomy.addEventListener('change',catPlace);
-const route=()=>{const id=location.hash.slice(1),k=SONGS[id]?id:'canon';if(SONGS[k]===song){$('song').value=k;return}if(CATS[$('cat').value]&&!CATS[$('cat').value].includes(k))$('cat').value='';load(k);fill();$('bpm').value=song.bpm;$('bpm').oninput();scrollTo(0,0)};
+const roomy=matchMedia('(min-width:900px) and (min-height:600px)'),catPlace=()=>{const p=roomy.matches?$('bar'):document.querySelector('main');if($('catl').parentNode!==p)p.prepend($('catl'),$('levl'))};catPlace();roomy.addEventListener('change',catPlace);
+const route=()=>{const id=location.hash.slice(1),k=SONGS[id]?id:'canon';if(SONGS[k]===song){$('song').value=k;return}if(!pick($('cat').value,$('lev').value).includes(k))$('cat').value=$('lev').value='';load(k);fill();$('bpm').value=song.bpm;$('bpm').oninput();scrollTo(0,0)};
 addEventListener('hashchange',route);route();
 // open the newest version if this copy is an old saved one; never once something has been played
-const VER='58';
+const VER='59';
 if(/(^|\.)github\.io$|^127\.0\.0\.1$/.test(location.hostname)){
  const fresh=()=>{if(cur<0&&!timer)fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(/^\d+$/.test(t)&&+t>+VER&&cur<0&&!timer&&!location.search.includes('v='+t))location.replace('?v='+t+location.hash)}).catch(()=>{})};
  fresh();document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresh()});
