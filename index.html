@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Turkish oud play-along</title>
-<meta name="claude:search" content="Play-along music for one Turkish oud with Canon in D, Misirlou, Üsküdar’a gider iken (Katibim), Yine Bir Gülnihal, Lamma Bada Yatathanna, La Bamba, Ode to Joy, Für Elise, Silent Night, Hava Nagila, Lanterns, Six open strings, an original surf-style exercise in Hicaz and a scale speed drill, plus a speed drill for each tune. A flashing beacon counts the beats in each bar. Sheet music scrolls and highlights each note as it plays, with note names, finger numbers and string positions. A draggable floating fretboard shows where to put each finger. Includes piece, part, key, tempo and loop controls, like a guitar tab player.">
+<meta name="claude:search" content="Play-along music for one Turkish oud with Canon in D, Misirlou, Üsküdar’a gider iken (Katibim), Yine Bir Gülnihal, Lamma Bada Yatathanna, La Bamba, Ode to Joy, Für Elise, Silent Night, Hava Nagila, Lanterns, Six open strings, First string climb, an original surf-style exercise in Hicaz and a scale speed drill, plus a speed drill for each tune. A flashing beacon counts the beats in each bar. Sheet music scrolls and highlights each note as it plays, with note names, finger numbers and string positions. A draggable floating fretboard shows where to put each finger. Includes piece, part, key, tempo and loop controls, like a guitar tab player.">
 <meta name="description" content="Play along on one Turkish oud: scrolling music, a floating fretboard with finger positions, and a flashing beat. Canon in D, Misirlou, Üsküdar’a gider iken and speed drills.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Turkish oud play-along">
@@ -147,6 +147,7 @@ const FIRST={C4:['Do',-2,4,1,1],D4:['Re',-1,4,3,3],Eb:['Mi♭',0,4,4,4],E4:['Mi'
 const HIC={E4:['Mi',0,3,0,0],G4:['Sol',2,3,3,3],A4:['La',3,2,0,0],Bb:['Si♭',4,2,1,1],Cs:['Do♯',5,2,4,4],D5:['Re',6,1,0,0],E5:['Mi',7,1,2,2],F5:['Fa',8,1,3,3],G5:['Sol',9,0,0,0],A5:['La',10,0,2,2]};
 const LAN={...FIRST,G3:['Sol',-5,5,1,1],F5s:['Fa♯',8,1,4,4],A5:['La',10,0,2,2],B5b:['Si♭',11,0,3,3]};
 const OPN={F:['Fa♯',-6,5,0,0],B:['Si',-3,4,0,0],E:['Mi',0,3,0,0],A:['La',3,2,0,0],D:['Re',6,1,0,0],G:['Sol',9,0,0,0]};
+const FST={...OPN,Gn:['Sol♮',9,0,0,0],s1:['Sol♯',9,0,1,1],s2:['La',10,0,2,2],s3:['Si♭',11,0,3,3],s4:['Si',11,0,4,4],s5:['Do',12,0,5,1],s5n:['Do♮',12,0,5,1],s6:['Do♯',12,0,6,2],s7:['Re',13,0,7,3],s8:['Mi♭',14,0,8,4],s9:['Mi',14,0,9,1],s10:['Fa',15,0,10,2],s10n:['Fa♮',15,0,10,2],s11:['Fa♯',15,0,11,3],s12:['Sol',16,0,12,4]};
 const SONGS={
 canon:{name:'Canon in D',title:'Canon in D for one Turkish oud',bpm:40,sharp:1,keys:[['Sounds in D',CANON]],order:[0,1,2,3,4],
 intro:'<p>The main themes of Pachelbel’s Canon. The music is written in Sol, which sounds in Re (D) on a Turkish oud. <b style="color:var(--bass)">Orange</b> is the bass, <b style="color:var(--mel)">green</b> is the melody.</p>',
@@ -344,6 +345,18 @@ S:[["1. Low to high, bars 1–3", "One string at a time, thickest first: C♯, F
 ["4. The tune, bars 13–14 (repeat dots: go back to bar 11)", "The answer, lower down.", "D:2 A:1 E:1 A:2 E:2|B:2 E:1 A:1 E:4", "m", {"g": 0.6, "r": 5, "e": [1]}],
 ["5. Big jumps, bars 15–16", "The thickest string against the thinnest. Look at the strings at first, then try it without looking.", "F:1 G:1 F:1 D:1 F:1 A:1 E:2|B:1 G:1 B:1 D:1 B:1 A:1 E:2", "m", {"g": 0.6, "r": 5}],
 ["6. Finish, bars 17–18", "Sweep slowly across all six strings and let everything ring. End on E.", "F:1 B:1 E:1 A:1 D:1 G:3|E:8", "m", {"g": 0.6, "r": 8}]]},
+first:{name:'First string climb',title:'First string climb: a tune for Turkish oud',bpm:60,frets:12,open0:1,keys:[['First string',FST]],order:[0,1,2,3,4,5,6,5,6,7,8,9],
+intro:"<p>An original tune written for this page. It plays <b>all six open strings</b> and <b>every note on the first string</b>, from open to position 12, one full octave. The first string is the thinnest one: it is written Sol and sounds D.</p><p>Your hand uses only three places on the string. Your index finger goes to <b>1</b>, then <b>5</b>, then <b>9</b>, and each time your four fingers cover four notes in a row.</p><p>On most Turkish ouds positions 8 to 12 are over the body, so find them by ear. The neck picture spaces the positions evenly, but on your oud they get closer together as you go up. <b>Position 0</b> means an open string. The sign ♮ means the note goes back to normal, without its ♯ or ♭.</p>",
+S:[["1. Six open strings, bars 1–2", "Thickest to thinnest, then back down four strings. Your left hand waits near the nut.", "F:1 B:1 E:1 A:1 D:1 G:3|G:2 D:2 A:2 E:2", "m", {"g": 0.6, "r": 5}],
+["2. Positions 0 to 4, bars 3–4", "One finger for each position: index 1, middle 2, ring 3, little finger 4. The open strings give you time to move.", "G:2 s1:2 s2:2 s3:2|s4:2 D:2 A:2 E:2", "m", {"g": 0.8}],
+["3. Positions 5 to 8, bars 5–6", "Slide your whole hand up so your index finger is on 5. The same four fingers again.", "s5:2 s6:2 s7:2 s8:2|s7:2 D:2 A:2 E:2", "m", {"g": 0.8}],
+["4. Positions 9 to 12, bars 7–8", "Slide up once more, with your index on 9. Position 12 is exactly halfway along the string and sounds like the open string, one octave higher.", "s9:2 s10:2 s11:2 s12:2|s12:4 G:4", "m", {"g": 0.8}],
+["5. All the way down, bars 9–10", "Every note on the string, from 12 to open. Slide after 9 and after 5. Slow and even.", "s12:1 s11:1 s10n:1 s9:1 s8:1 s7:1 s6:1 s5n:1|s4:1 s3:1 s2:1 s1:1 Gn:4", "m", {"g": 0.8}],
+["6. The tune, bars 11–12", "A small melody on the first string, answered by open Re and La.", "G:2 s2:1 s3:1 s5:2 s3:2|s2:1 D:1 A:1 D:1 s2:4", "m", {"g": 0.8, "s": 1}],
+["6. The tune, bars 13–14 (repeat dots: go back to bar 11)", "Start with your ring finger on 7. End on the open string.", "s7:2 s5:1 s3:1 s5:2 s2:2|s3:1 D:1 A:1 E:1 G:4", "m", {"g": 0.8, "e": [1]}],
+["7. High and low, bars 15–16", "Open strings below, high notes above. Your left hand has time to move while each open string sounds.", "A:1 s12:1 D:1 s12:1 E:1 s10:1 A:1 s10:1|B:1 s8:1 E:1 s8:1 D:1 s7:1 A:1 s7:1", "m", {"g": 0.8}],
+["7. High and low, bars 17–18", "The same idea, starting from the two thickest strings and climbing to 12.", "F:1 s9:1 B:1 s9:1 E:1 s11:1 A:1 s11:1|D:1 s12:1 A:1 s12:1 G:4", "m", {"g": 0.8}],
+["8. Finish, bars 19–20", "Sweep across all six strings, then reach up to 12 with your little finger. Let it ring.", "F:1 B:1 E:1 A:1 D:1 G:1 s12:2|s12:8", "m", {"g": 0.6, "r": 8}]]},
 exercise53:{name:'Exercise 53: speed drill',drill:1,title:'Exercise 53: scale speed drill',bpm:50,sharp:1,keys:[['Written in Sol',EX53]],order:[0,0,1,1,2,3,2,3,4,5,4,5],
 intro:'<p>Exercise 53 by Baha Yetkin, from <i>Turkish Oud Method, Volume I</i> (© Baha Yetkin 2022, <a href="https://www.bahayetkin.com" style="color:inherit">www.bahayetkin.com</a>). A run up and down the scale of Sol, which sounds in Re (D) on a Turkish oud. Raise the tempo a little at a time, and only when every note is clear and even.</p>',
 S:[['Bar 1 (play twice)','Up five notes and back. Strike down, up, down, up throughout.',even('G4 A4 B4 C5 D5 C5 B4 A4 G4 A4 B4 C5 D5 C5 B4 A4',.5),'m',{s:1,e:[0]}],
@@ -424,7 +437,7 @@ function draw(){
     g+=`<ellipse class="hd" cx="${x}" cy="${y}" rx="7" ry="5.3" fill="${n.d>=4?'var(--card)':`var(${c})`}" stroke="var(${c})" stroke-width="2"/>`;
     if(n.d%1.5===0)g+=`<circle cx="${x+13}" cy="${y-(st%2?0:4)}" r="2.2" fill="var(--ink)"/>`;
     if(n.t)g+=`<path d="M${px+8} ${y+8}Q${(px+x)/2} ${y+20} ${x-8} ${y+8}" fill="none" stroke="var(--ink)" stroke-width="1.3"/>`;
-    else{const acc=v=>/[♯♭♮]$/.test(v)?v.slice(-1):'♮',was=song.rast&&b.slice(0,q).filter(v=>v.k!=='r'&&D[v.k][1]===st).at(-1),ks=was?acc(D[was.k][0]):nm.startsWith('Fa')?'♯':'♮';if(song.rast){if(acc(nm)!==ks)g+=tx(x-16,y-1,acc(nm),18)}else if(song.sharp?/♮/.test(nm)||(/♯/.test(nm)&&b.slice(0,q).some(v=>v.k!=='r'&&D[v.k][0]===nm.slice(0,-1)+'♮')):/[♯♭]/.test(nm))g+=tx(x-16,y-1,nm.slice(-1),18);
+    else{const acc=v=>/[♯♭♮]$/.test(v)?v.slice(-1):'♮',was=song.rast&&b.slice(0,q).filter(v=>v.k!=='r'&&D[v.k][1]===st).at(-1),ks=was?acc(D[was.k][0]):nm.startsWith('Fa')?'♯':'♮';if(song.rast){if(acc(nm)!==ks)g+=tx(x-16,y-1,acc(nm),18)}else if(song.sharp?/♮/.test(nm)||(/♯/.test(nm)&&b.slice(0,q).some(v=>v.k!=='r'&&D[v.k][0]===nm.slice(0,-1)+'♮')):/[♯♭♮]/.test(nm))g+=tx(x-16,y-1,nm.slice(-1),18);
      g+=tx(x,176,nm,15)+`<circle cx="${x}" cy="205" r="11.5" fill="var(${c})"/>`+tx(x,205,f,14,'w')+tx(x,233,CN[D[n.k][2]],14)+tx(x,249,(D[n.k][3]||(song.open0?0:OPENPLACE))+(low(D[n.k])?'↓':''),14)}
     last.g+=g;x+=w;
    });
