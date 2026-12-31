@@ -846,6 +846,12 @@ $('more').onclick=()=>{const o=$('bar').classList.toggle('open');$('more').textC
 for(const[t,d]of[['Pieces',0],['Speed drills',1]]){const g=document.createElement('optgroup');g.label=t;for(const k in SONGS)if((SONGS[k].drill||0)===d)g.append(new Option(SONGS[k].name,k));$('song').append(g)}
 const route=()=>{const id=location.hash.slice(1),k=SONGS[id]?id:'canon';if(SONGS[k]===song)return;load(k);$('bpm').value=song.bpm;$('bpm').oninput();scrollTo(0,0)};
 addEventListener('hashchange',route);route();
+// open the newest version if this copy is an old saved one; never once something has been played
+const VER='35';
+if(/(^|\.)github\.io$|^127\.0\.0\.1$/.test(location.hostname)){
+ const fresh=()=>{if(cur<0&&!timer)fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(/^\d+$/.test(t)&&+t>+VER&&cur<0&&!timer&&!location.search.includes('v='+t))location.replace('?v='+t+location.hash)}).catch(()=>{})};
+ fresh();document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresh()});
+}
 addEventListener('resize',()=>{if(docked.matches)fl.removeAttribute('style');else if(fl.style.top)put(fl.offsetLeft,fl.offsetTop);if(docked.matches&&cur>=0&&$('follow').checked)reveal()});
 </script>
 </body>
