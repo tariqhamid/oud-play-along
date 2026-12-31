@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Turkish oud play-along</title>
-<meta name="claude:search" content="Play-along music for one Turkish oud with Canon in D, Misirlou, Üsküdar’a gider iken (Katibim), Yine Bir Gülnihal, Lamma Bada Yatathanna, La Bamba, Ode to Joy, Für Elise, Silent Night, Greensleeves, Promenade from Pictures at an Exhibition, Hava Nagila, Lanterns, Six open strings, First string climb, an original surf-style exercise in Hicaz, a scale speed drill, a same-note and octave drill for the whole neck, plus a speed drill for each tune. A flashing beacon counts the beats in each bar. Sheet music scrolls and highlights each note as it plays, with note names, finger numbers and string positions. A draggable floating fretboard shows where to put each finger. Includes piece, part, key, tempo and loop controls, like a guitar tab player.">
+<meta name="claude:search" content="Play-along music for one Turkish oud with Canon in D, Misirlou, Üsküdar’a gider iken (Katibim), Yine Bir Gülnihal, Lamma Bada Yatathanna, La Bamba, Ode to Joy, Für Elise, Silent Night, Greensleeves, Promenade from Pictures at an Exhibition, Gnossienne No. 1, Beethoven’s Symphony No. 7 slow movement, Flow My Tears, Asturias, Scarborough Fair, Nikriz Longa, Raghupati Raghav Raja Ram, Hava Nagila, Lanterns, Six open strings, First string climb, an original surf-style exercise in Hicaz, a scale speed drill, a same-note and octave drill for the whole neck, a Raga Bhairav exercise, plus a speed drill for each tune. A flashing beacon counts the beats in each bar. Sheet music scrolls and highlights each note as it plays, with note names, finger numbers and string positions. A draggable floating fretboard shows where to put each finger. Includes piece, part, key, tempo and loop controls, like a guitar tab player.">
 <meta name="description" content="Play along on one Turkish oud: scrolling music, a floating fretboard with finger positions, and a flashing beat. Canon in D, Misirlou, Üsküdar’a gider iken and speed drills.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Turkish oud play-along">
@@ -152,6 +152,8 @@ const FST={...OPN,Gn:['Sol♮',9,0,0,0],s1:['Sol♯',9,0,1,1],s2:['La',10,0,2,2]
 const PLC={"A0": ["La", 3, 2, 0, 0], "A10": ["Sol", 9, 2, 10, 1], "A2": ["Si", 4, 2, 2, 1], "A2m": ["Si", 4, 2, 2, 2], "A3": ["Do", 5, 2, 3, 1], "A5": ["Re", 6, 2, 5, 1], "A5r": ["Re", 6, 2, 5, 3], "A7": ["Mi", 7, 2, 7, 1], "A7r": ["Mi", 7, 2, 7, 3], "B0": ["Si", -3, 4, 0, 0], "B3": ["Re", -1, 4, 3, 1], "B5": ["Mi", 0, 4, 5, 1], "D0": ["Re", 6, 1, 0, 0], "D2": ["Mi", 7, 1, 2, 1], "D2m": ["Mi", 7, 1, 2, 2], "D5": ["Sol", 9, 1, 5, 1], "D7": ["La", 10, 1, 7, 1], "D7r": ["La", 10, 1, 7, 3], "D9r": ["Si", 11, 1, 9, 3], "E0": ["Mi", 0, 3, 0, 0], "E10": ["Re", 6, 3, 10, 1], "E5": ["La", 3, 3, 5, 1], "E7": ["Si", 4, 3, 7, 1], "F3": ["La", -4, 5, 3, 1], "F5": ["Si", -3, 5, 5, 1], "G0": ["Sol", 9, 0, 0, 0], "G2": ["La", 10, 0, 2, 1], "G2m": ["La", 10, 0, 2, 2], "G5r": ["Do", 12, 0, 5, 3], "G7r": ["Re", 13, 0, 7, 3]};
 const GRN={...FIRST,Fs5:['Fa♯',8,1,4,4]};
 const PRM={...FIRST,Ab4:['La♭',3,3,4,4],Db5:['Re♭',6,2,4,4],Gb5:['Sol♭',9,1,4,4],Ab5:['La♭',10,0,1,1],A5:['La',10,0,2,2],A5i:['La',10,0,2,1],B5b:['Si♭',11,0,3,3],B5m:['Si♭',11,0,3,2],C6:['Do',12,0,5,4]};
+const ALL={...FIRST,Ab4:['La♭',3,3,4,4],B4k:['Si',4,2,2,2,-23],C5n:['Do♮',5,2,3,3],Cs5:['Do♯',5,2,4,4],Db5:['Re♭',6,2,4,4],F5n:['Fa♮',8,1,3,3],Fs5:['Fa♯',8,1,4,4],A5:['La',10,0,2,2],B5:['Si',11,0,4,4]};
+const AST={P:['Re',6,1,0,0],D4:['Re',-1,4,3,1],E4b:['Mi♭',0,4,4,2],F4:['Fa',1,4,6,4],G4:['Sol',2,3,3,1],A4:['La',3,3,5,3],B4b:['Si♭',4,3,6,4],C5:['Do',5,2,3,1],D5:['Re',6,2,5,3],E5b:['Mi♭',7,2,6,4],F5:['Fa',8,1,3,1]};
 const SONGS={
 canon:{name:'Canon in D',title:'Canon in D for one Turkish oud',bpm:40,sharp:1,keys:[['Sounds in D',CANON]],order:[0,1,2,3,4],
 intro:'<p>The main themes of Pachelbel’s Canon. The music is written in Sol, which sounds in Re (D) on a Turkish oud. <b style="color:var(--bass)">Orange</b> is the bass, <b style="color:var(--mel)">green</b> is the melody.</p>',
@@ -340,6 +342,78 @@ S:[["Bars 1–2: the walk begins", "One steady step for each beat. Count five, t
 ["Bars 19–20: the same steps", "The quick notes come early this time, on beats 2 and 3.", "F5:2 e5:1 D5:1 C5:1 Bb:1 C5:2 D5:2 F5:2|G5:1 B5b:1 F5:2 G5:2 F5:2 G4:2 F4:2", "m", {"g": 0.9}],
 ["Bars 21–22: the walk returns", "Bar 22 brings back the Do, Fa, Re figure from the start, twice.", "G5:1 B5b:1 F5:2 G5:2 F5:2 G4:2 F4:2|Bb:2 C5:1 F5:1 D5:2 C5:1 F5:1 D5:2 Bb:2", "m", {"g": 0.9}],
 ["Bars 23–24: the last steps", "Broad and proud. Slow down a little and let the last Si♭ ring.", "C5:2 G4:2 F4:2 G4:2 F4:2 Bb:2|C5:1 F5:1 D5:2 Bb:2 e5:2 C5:2 Bb:2", "m", {"g": 0.9}]]},
+"gnossienne":{name:"Gnossienne No. 1 (Satie)",title:"Gnossienne No. 1 by Erik Satie, for Turkish oud",bpm:72,num:4,rests:2,keys:[["First position",ALL]],order:[0, 1, 0, 1, 2, 2, 3, 4, 3, 4, 2, 2, 5, 5, 2, 2, 3, 4, 3, 4, 2, 2],
+intro:"<p>A slow, mysterious piano piece that Erik Satie wrote in 1890. The scale has a wide step between La♭ and Si, like Hicaz, so it sounds at home on an oud. It is written in Fa minor, as in the piano score, which sounds in Do (C) on a Turkish oud.</p><p>The order is <b>A A, B B, C C, B B, D D, B B, C C, B B</b>. “Whole piece” plays all of it, about four and a half minutes. To practise, choose one theme under Part.</p><p><b>The small crossed notes</b> are grace notes. Pluck the small note and drop straight onto the main one. Satie’s own score has no bar lines. They are here only to help you count, so take your time.</p><p style=\"font-size:.85em\">The melody only, without the left-hand chords. Notes checked against the Mutopia Project edition by Knute Snortum (<a href=\"https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2035\">see the edition</a>). The fingerings are suggestions.</p>",
+S:[["Theme A, bars 1–4", "Slow and free. The small crossed note is a quick touch, squeezed in just before the main note.", "r:2 C5:1 e5:1 D5:2 C5:2|^C5 B4:4 ^C5 B4:4|r:2 C5:1 e5:1 D5:2 C5:2|^E5 F5:4 ^E5 F5:4", "m", {"g": 0.9, "s": 1, "r": 4}],
+["Theme A, bars 5–9 (go back to bar 1 once)", "The same question, then it falls all the way to Fa on the Mi string.", "r:2 C5:1 e5:1 D5:2 C5:2|^C5 B4:4 ^Ab4 G4:4|^F4 G4:2 ^F4 G4:4 ~G4:1 r:1|^Ab4 G4:2 ^G4 F4:2 ~F4:4|~F4:8", "m", {"g": 0.9, "e": [4], "r": 4}],
+["Theme B, bars 10–13", "Satie wrote “very shining” here. Play it a little louder.", "^Ab4 Bb:4 ^Ab4 G4:4|^Ab4 Bb:4 ^Ab4 G4:4|^Ab4 G4:2 ^G4 F4:2 ~F4:4|~F4:8", "m", {"g": 1, "s": 1, "e": [3], "r": 4}],
+["Theme C, bars 14–16", "“Questioning”. Climb to the highest note, Si with the little finger on the Sol string.", "r:1 C5:1 D5:1 E5:1 F5:1 G5:1 B5:1 G5:1|F5:2 ^G5 F5:2 ~F5:4|^G5 F5:4 ^F5 E5:4", "m", {"g": 0.9, "s": 1, "r": 4}],
+["Theme C, bars 17–19 (go back to bar 14 once)", "Step down slowly to Fa.", "^Db5 C5:4 ^C5 B4:4|^Ab4 G4:2 ^G4 F4:2 ~F4:4|~F4:8", "m", {"g": 0.9, "e": [2], "r": 4}],
+["Theme D, bars 20–23", "Theme A made simpler. Let Si and Fa ring for the whole bar.", "r:2 C5:1 e5:1 D5:2 C5:2|^C5 B4:8|r:2 C5:1 e5:1 D5:2 C5:2|^E5 F5:8", "m", {"g": 0.8, "s": 1, "e": [3], "r": 4}]]},
+"beethoven7":{name:"Beethoven: Symphony No. 7, slow movement",title:"Allegretto from Beethoven’s Symphony No. 7, for Turkish oud",bpm:72,num:2,rests:2,keys:[["First position",ALL]],order:[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+intro:"<p>The second movement of Ludwig van Beethoven’s Seventh Symphony, first played in 1813. The audience liked it so much that they asked to hear it again. It is written in La minor, as in the score, which sounds in Mi (E) on a Turkish oud. Everything is in first position.</p><p>The first half has almost no tune, only a <b>rhythm: long, short-short, long, long</b>. Play it like slow footsteps. In the second half a singing melody floats over it. In the orchestra you hear both together. Here you play one after the other.</p><p style=\"font-size:.85em\">This is the second violin part, from its first entry to the end of the second melody. The two small notes before a long note are grace notes. Notes checked against the Mutopia Project edition (<a href=\"https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=595\">see the edition</a>). The fingerings are suggestions.</p>",
+S:[["Theme, bars 1–4", "Long, short-short, long, long. The whole piece is built on this rhythm. Start very softly on open Mi.", "E4:2 E4:1 E4:1|E4:2 E4:2|E4:2 E4:1 E4:1|E4:2 E4:2", "m", {"g": 0.6}],
+["Theme, bars 5–8", "The tune lifts to Sol for the first time.", "E4:2 E4:1 Fs:1|G4:2 G4:2|G4:2 G4:1 G4:1|G4:2 r:2", "m", {"g": 0.6}],
+["Theme, bars 9–12", "Up to Si, then down one step and up to open La.", "G4:2 G4:1 A4:1|B4:2 B4:2|Fs:2 Fs:1 Gs:1|A4:2 A4:2", "m", {"g": 0.7}],
+["Theme, bars 13–16", "Home to open Mi, then climb to La.", "E4:2 E4:1 E4:1|E4:2 E4:2|E4:2 Fs:1 Gs:1|A4:2 r:2", "m", {"g": 0.7}],
+["Theme, bars 17–20: an echo", "Bars 9 to 16 again, softer than before.", "G4:2 G4:1 A4:1|B4:2 B4:2|Fs:2 Fs:1 Gs:1|A4:2 A4:2", "m", {"g": 0.45}],
+["Theme, bars 21–24: an echo", "Keep the rhythm steady, even when it is very quiet.", "E4:2 E4:1 E4:1|E4:2 E4:2|E4:2 Fs:1 Gs:1|A4:2 r:2", "m", {"g": 0.45}],
+["Second melody, bars 25–28", "Now the oud sings. The two small notes in bar 27 are quick and light.", "C5:4|B4:4|^B4:.25 ^C5:.25 D5:3 C5:.5 B4:.5|B4:1 C5:1 C5:2", "m", {"g": 0.8}],
+["Second melody, bars 29–32", "It climbs to Fa and grows a little louder.", "C5:3 C5:.5 D5:.5|Ds:1 E5:1 E5:1 E5:1|^D5:.25 ^E5:.25 F5:3 E5:.5 D5:.5|D5:1 E5:1 E5:2", "m", {"g": 0.9}],
+["Second melody, bars 33–36", "Mi slides down by the smallest steps: Mi, Re♯, Re, Do♯, Do.", "E5:4|Ds:4|D5:1 B4:.5 Cs5:.5 D5:1 E5:.5 D5:.5|D5:1 Cs5:1 C5n:2", "m", {"g": 0.9}],
+["Second melody, bars 37–40", "The end of the phrase runs straight into the next line.", "C5:4|B4:2 C5:2|^B4:.25 ^C5:.25 D5:3 C5:.5 B4:.5|A4:1 A4:.5 B4:.5 C5:1 C5:.5 D5:.5", "m", {"g": 0.9}],
+["Second melody, bars 41–44", "The falling line again, now the loudest.", "E5:4|Ds:4|D5:1 B4:.5 Cs5:.5 D5:1 E5:.5 D5:.5|D5:1 Cs5:1 C5n:2", "m", {"g": 1}],
+["Second melody, bars 45–48", "Let it fade, and finish on open La.", "C5:4|B4:2 C5:2|^B4:.25 ^C5:.25 D5:3 C5:.5 B4:.5|A4:2 r:2", "m", {"g": 0.8}]]},
+"flow":{name:"Flow My Tears (Dowland)",title:"Flow My Tears by John Dowland, for Turkish oud",bpm:100,num:4,rests:2,keys:[["First position",ALL]],order:[0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 10, 11, 12, 13, 14],
+intro:"<p>John Dowland was the greatest lute player of his time, and this was his most famous tune. He first wrote it as a lute piece called <b>Lachrimae</b>, which means “tears”, and printed it as a song in 1600. The lute is a close relative of the oud. Even its name comes from the Arabic <b>al-ʿūd</b>.</p><p>There are three parts, and each one is played twice. It is written in La minor, which sounds in Mi (E) on a Turkish oud, and everything is in first position. Feel <b>two slow beats</b> in each bar. A curved line joins two notes into one long note, so pluck only the first.</p><p style=\"font-size:.85em\">The top part of “Lachrimae Antiquae” from Dowland’s 1604 collection, after the edition typeset by Allen Garvin (<a href=\"https://github.com/allengarvin/typeset\">see the edition</a>), with each long bar written as two shorter ones. The fingerings are suggestions.</p>",
+S:[["Part 1, bars 1–3", "The falling “tear” motif: La, Sol, Fa, Mi. Then a leap up to Do that sinks again to Sol♯.", "A4:6 G4:1 F4:1|E4:4 C5:4|~C5:4 B4:2 A4:2", "m", {"g": 0.9, "s": 1}],
+["Part 1, bars 4–6", "Low and quiet, close to the open strings.", "Gs:8|A4:4 E4:4|~E4:2 E4:2 G4:2 G4:2", "m", {"g": 0.9}],
+["Part 1, bars 7–9", "Hold each long note for its full length.", "F4:4 D4:4|E4:4 B4:4|C5:4 A4:4", "m", {"g": 0.9}],
+["Part 1, bars 10–12", "Hold each long note for its full length.", "B4:4 G4:4|A4:2 C5:3 B4:1 A4:2|Gs:4 C5:4", "m", {"g": 0.9}],
+["Part 1, bars 13–16 (go back to bar 1 once)", "Hold each long note for its full length.", "B4:2 A4:2 A4:4|~A4:4 Gs:4|A4:8|~A4:8", "m", {"g": 0.9, "e": [3]}],
+["Part 2, bars 17–19", "The mood lifts for a moment. Keep it moving.", "C5:6 B4:2|A4:2 G4:2 C5:4|~C5:2 B4:1 A4:1 B4:4", "m", {"g": 0.9, "s": 1}],
+["Part 2, bars 20–22", "Short sighs. Each one starts after a rest.", "C5:4 G4:4|r:2 A4:4 Gs:2|A4:2 F4:2 E4:4", "m", {"g": 0.9}],
+["Part 2, bars 23–25", "The sighs climb higher and higher.", "r:2 D4:2 F4:4|r:2 F4:2 A4:4|r:2 A4:2 C5:4", "m", {"g": 0.9}],
+["Part 2, bars 26–28", "Hold each long note for its full length.", "r:2 G4:2 B4:3 C5:1|D5:4 r:2 D4:2|F4:3 G4:1 A4:4", "m", {"g": 0.9}],
+["Part 2, bars 29–32 (go back to bar 17 once)", "Hold each long note for its full length.", "r:2 C5:4 B4:2|C5:3 B4:1 A4:1 Gs:1 A4:2|Gs:8|~Gs:8", "m", {"g": 0.9, "e": [3]}],
+["Part 3, bars 33–36", "Start on Sol♯ and climb slowly.", "Gs:6 A4:2|B4:4 C5:4|B4:2 A4:2 A4:4|~A4:4 Gs:4", "m", {"g": 0.9, "s": 1}],
+["Part 3, bars 37–39", "Hold each long note for its full length.", "A4:6 C5:2|B4:2 C5:2 A4:4|Gs:8", "m", {"g": 0.9}],
+["Part 3, bars 40–43", "The highest note, Mi on the Re string. This is the cry of the song.", "r:8|r:4 E5:4|~E5:2 B4:2 D5:4|~D5:2 A4:2 C5:4", "m", {"g": 0.9}],
+["Part 3, bars 44–47", "Hold each long note for its full length.", "B4:4 A4:4|Gs:4 C5:4|B4:2 A4:2 A4:4|~A4:4 Gs:4", "m", {"g": 0.9}],
+["Part 3, bars 48–49 (go back to bar 33 once)", "Hold each long note for its full length.", "A4:8|~A4:8", "m", {"g": 0.9, "e": [1]}]]},
+"asturias":{name:"Asturias (Albéniz): opening",title:"Asturias by Isaac Albéniz: the opening, for Turkish oud",bpm:50,num:3,frets:6,keys:[["Third position",AST]],order:[0, 1, 2, 3, 4, 5, 6, 7, 8],
+intro:"<p>Isaac Albéniz wrote this for piano around 1892, and it sounds like flamenco guitar. Today it is best known on the guitar. In the composer’s own key, Sol minor, the note that repeats all the time is your <b>open Re string</b>, so it fits a Turkish oud very well. It sounds in Re (D).</p><p><b>Your left hand hardly moves.</b> Put your index finger on position 3 and keep it there: index 3, middle 4, ring 5, little finger 6. Your right hand goes back and forth between the melody and the open Re string: melody down, open string up.</p><p>There are four notes in every beat. Start at tempo 30 and keep it even. Speed comes later, and concert players go more than twice as fast as the tempo set here.</p><p style=\"font-size:.85em\">The first 16 bars, checked against a guitar version typeset by M. R. Grenier (<a href=\"https://github.com/mrgrenier/guitar_music\">see it</a>) and moved back to the original key. The long middle section is left out. The fingerings are suggestions.</p>",
+S:[["Bars 1–2", "Start on Sol. The melody notes are orange and the open Re string is green.", "G4:.5 P:.5 D5:.5 P:.5 E5b:.5 P:.5 C5:.5 P:.5 D5:.5 P:.5 B4b:.5 P:.5|G4:.5 P:.5 D5:.5 P:.5 E5b:.5 P:.5 C5:.5 P:.5 D5:.5 P:.5 B4b:.5 P:.5", "x", {"g": 0.9}],
+["Bars 3–4", "Bar 4 moves the pattern down: Do, La, Si♭, Do, La, Si♭.", "G4:.5 P:.5 D5:.5 P:.5 E5b:.5 P:.5 C5:.5 P:.5 D5:.5 P:.5 B4b:.5 P:.5|C5:.5 P:.5 A4:.5 P:.5 B4b:.5 P:.5 C5:.5 P:.5 A4:.5 P:.5 B4b:.5 P:.5", "x", {"g": 0.9}],
+["Bars 5–6", "The first bars again.", "G4:.5 P:.5 D5:.5 P:.5 E5b:.5 P:.5 C5:.5 P:.5 D5:.5 P:.5 B4b:.5 P:.5|G4:.5 P:.5 D5:.5 P:.5 E5b:.5 P:.5 C5:.5 P:.5 D5:.5 P:.5 B4b:.5 P:.5", "x", {"g": 0.9}],
+["Bars 7–8", "Bar 8 walks down to the Si string: Sol, Fa, Mi♭.", "G4:.5 P:.5 D5:.5 P:.5 E5b:.5 P:.5 C5:.5 P:.5 D5:.5 P:.5 B4b:.5 P:.5|C5:.5 P:.5 A4:.5 P:.5 B4b:.5 P:.5 G4:.5 P:.5 F4:.5 P:.5 E4b:.5 P:.5", "x", {"g": 0.9}],
+["Bars 9–10", "Now from low Re on the Si string.", "D4:.5 P:.5 D5:.5 P:.5 E5b:.5 P:.5 C5:.5 P:.5 D5:.5 P:.5 A4:.5 P:.5|D4:.5 P:.5 D5:.5 P:.5 E5b:.5 P:.5 C5:.5 P:.5 D5:.5 P:.5 A4:.5 P:.5", "x", {"g": 0.9}],
+["Bars 11–12", "Climb to Fa on the Re string with your index finger, then lift it at once so the open string can sound.", "D4:.5 P:.5 A4:.5 P:.5 C5:.5 P:.5 D5:.5 P:.5 E5b:.5 P:.5 F5:.5 P:.5|D5:.5 P:.5 E5b:.5 P:.5 C5:.5 P:.5 D5:.5 P:.5 B4b:.5 P:.5 A4:.5 P:.5", "x", {"g": 0.9}],
+["Bars 13–14", "The same start again.", "D4:.5 P:.5 D5:.5 P:.5 E5b:.5 P:.5 C5:.5 P:.5 D5:.5 P:.5 A4:.5 P:.5|D4:.5 P:.5 D5:.5 P:.5 E5b:.5 P:.5 C5:.5 P:.5 D5:.5 P:.5 A4:.5 P:.5", "x", {"g": 0.9}],
+["Bars 15–16", "Up to Fa once more, then down to La.", "D4:.5 P:.5 C5:.5 P:.5 D5:.5 P:.5 E5b:.5 P:.5 F5:.5 P:.5 D5:.5 P:.5|E5b:.5 P:.5 C5:.5 P:.5 D5:.5 P:.5 B4b:.5 P:.5 C5:.5 P:.5 A4:.5 P:.5", "x", {"g": 0.9}],
+["Ending, bar 17", "Added here to close the opening. Let Sol ring.", "G4:6", "m", {"g": 1, "r": 6}]]},
+"scarborough":{name:"Scarborough Fair",title:"Scarborough Fair for Turkish oud",bpm:100,num:3,rests:2,keys:[["First position",ALL]],order:[0, 1, 2, 3, 0, 1, 2, 3],
+intro:"<p>A traditional English ballad about a fair in Yorkshire. The words go back hundreds of years and have been sung to many tunes. This is the one most people know today, collected in 1947 from the singing of Mark Anderson, a retired miner in the north of England.</p><p>It is written on Re, which sounds in La (A) on a Turkish oud, and everything is in first position. The scale is <b>Dorian</b>: like minor, but with a brighter sixth note, Si. “Whole piece” plays the tune twice.</p><p style=\"font-size:.85em\">The melody only, not the Simon and Garfunkel arrangement. Notes checked against the score in the <a href=\"https://en.wikipedia.org/wiki/Scarborough_Fair_(ballad)\">Wikipedia article</a>. The fingerings are suggestions.</p>",
+S:[["Line 1, bars 1–4", "“Are you going to Scarborough Fair?” Start on Re, with your ring finger on the Si string.", "D4:4 D4:2|A4:1 A4:3 A4:2|E4:3 F4:1 E4:2|D4:6", "m", {"g": 0.85}],
+["Line 2, bars 5–8", "“Parsley, sage, rosemary and thyme.” Wait one beat first. Si in bar 7 is plain, not flat, and gives the tune its old sound.", "r:2 A4:2 C5:2|D5:4 C5:2|A4:2 B4:2 G4:2|A4:4 D5:2", "m", {"g": 0.85}],
+["Line 3, bars 9–12", "“Remember me to one who lives there.” The highest part, from the open Re string.", "D5:4 D5:2|C5:4 A4:2|A4:2 G4:2 F4:2|E4:6", "m", {"g": 0.85}],
+["Line 4, bars 13–16", "“She once was a true love of mine.” Walk down to Re and let it ring.", "D4:4 A4:2|G4:4 F4:2|E4:2 D4:2 C4:2|D4:6", "m", {"g": 0.85}]]},
+"nikriz":{name:"Nikriz Longa (Tanburi Cemil Bey)",title:"Nikriz Longa by Tanburi Cemil Bey, for Turkish oud",bpm:70,num:2,rests:2,open0:1,keys:[["First position",ALL]],order:[0, 1, 2, 3, 0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 0, 1, 2, 3],
+intro:"<p>Tanburi Cemil Bey (1873–1916) was one of the greatest Turkish players, on tanbur, kemençe and more. A <b>longa</b> is a quick dance piece in two, often played at the end of a concert. This one is in makam <b>Nikriz</b>: it rests on Sol, with Si♭ and Do♯ above it. It sounds in Re (D) on a Turkish oud.</p><p>The order is <b>A A, B, C, A A</b>. Everything is in first position, and position 0 means an open string. It is meant to be fast, so start at tempo 40, get every note clean, and then speed up. Players often go past 100.</p><p>In part B, Si has a ↓ sign. Play it a little lower than usual, but not as low as Si♭. Other sharps and flats are rounded to the nearest position here. Listen to good Turkish players for the fine tuning.</p><p style=\"font-size:.85em\">Notes from the SymbTr collection of Turkish makam scores by the CompMusic project (<a href=\"https://github.com/MTG/SymbTr\">see the collection</a>). Other editions differ in small details. The fingerings are suggestions.</p>",
+S:[["Part A, bars 1–4", "Two long Sols, each with a quick Fa♯ before it. Then a run down to Re.", "^Fs5 G5:4|^Fs5 G5:4|G5:1 Fs5:1 F5n:0.5 E5:0.5 D5:1|G5:1 Fs5:1 F5n:0.5 E5:0.5 D5:1", "m", {"g": 0.9, "s": 1}],
+["Part A, bars 5–8", "Down through Do♯ and Si♭. This is the Nikriz sound: a wide step between Si♭ and Do♯.", "G5:1 G5:1 D5:1 D5:1|F5:0.5 E5:0.5 D5:1 D5:0.5 Cs5:0.5 Bb:1|D5:1 D5:0.5 Cs5:0.5 D5:0.5 E5:0.5 F5:0.5 E5:0.5|D5:0.5 Cs5:0.5 Bb:1 Bb:0.5 A4:0.5 G4:1", "m", {"g": 0.9}],
+["Part A, bars 9–12", "Open Re, then jump to open Sol.", "D5:4|G5:1 G5:2 D5:1|E5:1 F5:1 E5:0.75 D5:0.25 Cs5:1|D5:2 D5:0.5 E5:0.5 F5:0.5 Fs5:0.5", "m", {"g": 0.9}],
+["Part A, bars 13–16 (go back to bar 1 once)", "A chain of small falling pairs, then home to Sol on the Mi string.", "G5:1 G5:1 D5:1 D5:1|E5:1 F5:1 E5:0.5 F5:0.5 D5:0.5 E5:0.5|Cs5:0.5 D5:0.5 Bb:0.5 Cs5:0.5 A4:0.5 Bb:0.5 G4:0.5 D5:0.5|G4:1 D5:1 G4:2", "m", {"g": 0.9, "e": [3]}],
+["Part B, bars 17–20", "Repeat the notes with even down and up strokes. Si with ↓ is a little low.", "B4k:0.5 B4k:0.5 B4k:0.5 G4:0.5 A4:0.5 A4:0.5 A4:0.5 G4:0.5|B4k:0.5 B4k:0.5 B4k:0.5 G4:0.5 D5:1 D5:1|F5:0.5 E5:0.5 D5:1 D5:0.5 Cs5:0.5 Bb:1|Bb:0.5 A4:0.5 G4:1 D5:2", "m", {"g": 0.9}],
+["Part B, bars 21–24", "The same again, but this time it ends on Sol.", "B4k:0.5 B4k:0.5 B4k:0.5 G4:0.5 A4:0.5 A4:0.5 A4:0.5 G4:0.5|B4k:0.5 B4k:0.5 B4k:0.5 G4:0.5 D5:1 D5:1|F5:0.5 E5:0.5 D5:1 D5:0.5 Cs5:0.5 Bb:1|D5:0.5 Cs5:0.5 Bb:0.5 A4:0.5 G4:2", "m", {"g": 0.9}],
+["Part C, bars 25–28", "Wait for a very short rest, then start. Sol, Fa♯, Sol, La on the Sol and Re strings.", "r:0.5 G5:0.5 Fs5:0.5 G5:0.5 A5:0.5 G5:0.5 F5n:0.5 E5:0.5|E5:0.5 F5:0.5 E5:0.5 F5:0.5 G5:0.5 F5:0.5 E5:0.5 D5:0.5|D5:0.5 Cs5:0.5 Bb:1 Bb:0.5 A4:0.5 G4:1|Cs5:1 D5:3", "m", {"g": 0.9}],
+["Part C, bars 29–32", "The same run, then home to Sol. After this, play part A twice more.", "r:0.5 G5:0.5 Fs5:0.5 G5:0.5 A5:0.5 G5:0.5 F5n:0.5 E5:0.5|E5:0.5 F5:0.5 E5:0.5 F5:0.5 G5:0.5 F5:0.5 E5:0.5 D5:0.5|D5:0.5 Cs5:0.5 Bb:1 Bb:0.5 A4:0.5 G4:1|G4:1 D5:1 G4:2", "m", {"g": 0.9}]]},
+"raghupati":{name:"Raghupati Raghav Raja Ram",title:"Raghupati Raghav Raja Ram for Turkish oud",bpm:80,keys:[["First position",ALL]],order:[0, 1, 0, 1, 2, 3, 2, 3, 0, 1],
+intro:"<p>A bhajan, a devotional song, sung all over India. Mahatma Gandhi loved it, and it was sung on the Salt March in 1930. The tune is usually credited to the singer <b>Vishnu Digambar Paluskar</b> (1872–1931).</p><p>Sa, the home note, is written Sol, which sounds in Re (D) on a Turkish oud. Everything is in first position. Two notes change: the song uses both <b>Si and Si♭</b>, and that gives it its warm colour. Slide gently between neighbouring notes, as a singer would.</p><p style=\"font-size:.85em\">Put together from two written-out versions that agree on almost every note. No printed score was found to check it against, and the rhythm is simplified, so trust your ear if you know the song a little differently. The fingerings are suggestions.</p>",
+S:[["Refrain, bars 1–2", "“Raghupati Raghava Raja Ram.” Start low on Re, then repeat Sol.", "D4:1 G4:1 G4:1 G4:1 G4:2 F4:1 E4:1|F4:2 A4:2 A4:1 C5:1 B4:1 C5:1", "m", {"g": 0.9, "s": 1}],
+["Refrain, bars 3–4 (go back to bar 1 once)", "“Patita pavana Sita Ram.” Come home to Sol.", "A4:1 Bb:1 A4:2 G4:2 F4:1 E4:1|F4:2 Bb:1 A4:1 G4:4", "m", {"g": 0.9, "e": [1]}],
+["Verse, bars 5–6", "“Sita Ram, Sita Ram.” Si is plain here, not flat.", "B4:2 B4:2 B4:1 A4:1 G4:2|G4:1 A4:1 C5:2 B4:1 C5:3", "m", {"g": 0.9, "s": 1}],
+["Verse, bars 7–8 (go back to bar 5 once)", "“Bhaj pyare mana Sita Ram.” Up to Mi♭, then all the way down.", "A4:1 A4:1 C5:1 C5:1 D5:1 D5:1 e5:1 D5:1|C5:2 Bb:1 A4:1 Bb:1 A4:1 G4:2", "m", {"g": 0.9, "e": [1]}]]},
 hava:{name:'Hava Nagila',title:'Hava Nagila for Turkish oud',bpm:100,keys:[['Written in La',HIC]],order:[0,'1:0-1',0,'1:0','1:2',2,'3:0-1',2,'3:0','3:2',4,5,6,7],
 intro:"<p>The folk melody behind Dick Dale’s 1963 surf version. It began as a wordless Hasidic tune from Eastern Europe, and Abraham Zevi Idelsohn first published it as a song in 1922. This page has the folk melody only, not Dick Dale’s arrangement.</p><p>Parts A and B are in <b>Hicaz</b> on La, like the start of Misirlou. Part C moves to a minor scale on Re. Written La sounds in Mi (E) on a Turkish oud, and everything is in first position. For a surf sound, play every long note as a fast tremolo. Dancers often start slowly and speed up.</p><p style=\"font-size:.85em\">The rhythm and notes follow the transcriptions by John Chambers, checked against a second version. The fingerings are suggestions.</p>",
 S:[["Part A, bars 1–2", "Two long notes on open La, then a turn. Bar 2 has the same shape, starting on Do♯.", "A4:2 A4:3 Cs:1 Bb:1 A4:1|Cs:2 Cs:3 E5:1 D5:1 Cs:1", "m", {"s": 1}],
@@ -413,6 +487,15 @@ S:[["1. Same note: open string, then 5", "Position 5 on the next thicker string 
 ["8. The octave shape: low Re and low Mi", "The same shape again, on the Si and La strings.", "B3:2 A5r:2 B3:2 A5r:2|B5:2 A7r:2 B5:2 A7r:2", "m", {"g": 0.8, "r": 4, "s": 1, "e": [1]}],
 ["9. Three octaves of one note", "Climb by the octave rule twice, then come back. First every octave of La, then of Re.", "F3:2 E5:2 D7r:2 E5:2|B3:2 A5:2 G7r:2 A5:2", "m", {"g": 0.8, "r": 4, "s": 1, "e": [1]}],
 ["10. Finish: La five times", "Same note, octave, same note, then home. Let the last open La ring.", "A0:2 E5:2 G2:2 D7:2|A0:8", "m", {"g": 0.8, "r": 4}]]},
+"bhairav":{name:"Raga Bhairav exercise",title:"Raga Bhairav exercise for Turkish oud",drill:1,bpm:60,keys:[["Sa = Sol",ALL]],order:[0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6],
+intro:"<p>Practice patterns written for this page. <b>Bhairav</b> is a serious, peaceful raga of the early morning. Its seven notes have the same pattern as the main scale of Misirlou, with two wide steps, but the feeling is much slower and calmer.</p><p>Sa, the home note, is written Sol: Sol, La♭, Si, Do, Re, Mi♭, Fa♯, Sol. It sounds in Re (D) on a Turkish oud, and everything is in first position. Ask a friend to hold a low Re (D) drone, or use a tanpura app.</p><p>The second and sixth notes, <b>La♭ and Mi♭</b>, are the heart of the raga. Indian singers swing them slowly, like a gentle wave. This page plays them straight, so add the swing yourself.</p>",
+S:[["1. Up the scale", "Sa Re Ga Ma, Pa Dha Ni Sa. One slow note for each beat.", "G4:2 Ab4:2 B4:2 C5:2|D5:2 e5:2 Fs5:2 G5:2", "m", {"g": 0.85, "r": 3, "s": 1, "e": [1]}],
+["2. Down the scale", "The same notes back. Listen to the two wide steps.", "G5:2 Fs5:2 e5:2 D5:2|C5:2 B4:2 Ab4:2 G4:2", "m", {"g": 0.85, "r": 3, "s": 1, "e": [1]}],
+["3. The slow swing on Re", "Low Re is La♭ here. Lean on it, rock your finger slowly, then fall to Sa.", "B4:1 Ab4:3 G4:1 Ab4:3|B4:1 Ab4:3 G4:4", "m", {"g": 0.85, "r": 3, "s": 1, "e": [1]}],
+["4. The slow swing on Dha", "The same swing higher up, on Mi♭. Come to rest on Pa, the open Re string.", "Fs5:1 e5:3 D5:1 e5:3|Fs5:1 e5:3 D5:4", "m", {"g": 0.85, "r": 3, "s": 1, "e": [1]}],
+["5. Climb in groups of four", "Start each group one note higher. Even strokes.", "G4:1 Ab4:1 B4:1 C5:1 Ab4:1 B4:1 C5:1 D5:1|B4:1 C5:1 D5:1 e5:1 C5:1 D5:1 e5:1 Fs5:1", "m", {"g": 0.85, "r": 3, "s": 1, "e": [1]}],
+["6. Come down in groups of four", "Mirror the climb.", "G5:1 Fs5:1 e5:1 D5:1 Fs5:1 e5:1 D5:1 C5:1|e5:1 D5:1 C5:1 B4:1 D5:1 C5:1 B4:1 Ab4:1", "m", {"g": 0.85, "r": 3, "s": 1, "e": [1]}],
+["7. Finish", "A short phrase from high Sa to low Sa. Let the last note ring.", "G5:2 e5:1 D5:1 C5:2 B4:2|C5:1 B4:1 Ab4:2 G4:4", "m", {"g": 0.85, "r": 3}]]},
 'canon-drill':{name:'Canon in D: speed drill',drill:1,title:'Canon in D: speed drill',bpm:50,sharp:1,keys:[['Sounds in D',EX53]],order:[0,0,1,1,2,2,3,3,4,4,5,5,6],
 intro:'<p>Practice patterns made from the notes and chords of the Canon arrangement. Tick “+5 each run” to loop it and speed up by 5 after every run.</p>',
 S:[['Drill 1: string jumps','Bass, melody, bass, melody. Hold the bass finger down while the melody note sounds.',run('G4 B5 G4 B5 D4 A5 D4 A5 E4 G5 E4 G5 B3 F5 B3 F5'),'m',{s:1,e:[0]}],
@@ -449,33 +532,35 @@ const tx=(x,y,s,z=14,c='')=>`<text x="${x}" y="${y}" font-size="${z}" class="${c
 // music
 function draw(){
  E=[];
- S=song.S.map(a=>({t:a[0],h:a[1],k:a[3]||'m',m:a[4]||{},bars:a[2].split('|').map(b=>b.split(' ').map(q=>{const t=q[0]==='~',[k,d]=q.slice(t?1:0).split(':');return{k,d:d==='t'?4/3:+d,t}}))}));
+ S=song.S.map(a=>({t:a[0],h:a[1],k:a[3]||'m',m:a[4]||{},bars:a[2].split('|').map(b=>b.split(' ').map(q=>{const t=q[0]==='~',o=q[0]==='^',[k,d=.5]=q.slice(t||o?1:0).split(':');return{k,d:d==='t'?4/3:+d,t,o}})).map(b=>{let v=0;b.forEach(n=>{if(n.o)v+=n.d;else if(v){n.w=n.d;n.d-=v;v=0}});return b})}));
  let barNo=song.bar0||1;
  $('music').innerHTML=S.map((s,i)=>{
   const no=barNo;barNo+=s.bars.length;
   const hi=Math.max(0,...s.bars.flat().map(n=>n.k==='r'?0:(D[n.k][1]-11)*6+(s.bars[0].length>24?20:6)))*(song.open0||0),Y=k=>112-k*6,cnt=s.bars.reduce((a,b)=>a+b.length,0),clock={v:0},x1=s.m.s?14:0,turn=q=>song.mix&&q<s.bars.length-1&&len(s.bars[q])!==len(s.bars[q+1]),w=Math.min(108,(850-x1-34*s.bars.filter((_,q)=>turn(q)).length-(s.m.e||[]).length*14)/(cnt+(s.bars.length-1)*.35)),x0=s.k==='e'?132:104+x1+w/2;
-  let h='',body='',x=x0,j=0,last=null,tri=0;const bars=[];
+  let h='',body='',x=x0,j=0,last=null,tri=0,lead=0;const bars=[];
   const flush=()=>{if(last){const e=last,[nm,,,,f]=D[e.k];body+=`<g class="nt" id="n${e.id}" data-e="${e.id}" style="--c:var(${e.b?'--bass':'--mel'})" tabindex="0" role="button" aria-label="${nm}, ${place(e.k)}, ${f?'finger '+f:'open string'}"><rect class="bg" x="${e.x0-w/2+1}" y="${6-hi}" width="${e.x1-e.x0+w-2}" height="${252+hi-(hi&&5)}" rx="6"/>${e.g}</g>`;last=null}};
   s.bars.forEach((b,bi)=>{
    const beams={};let at=0,grp=[],gb=-1;
    const close=()=>{if(grp.length>1)grp.forEach(v=>beams[v]=grp);grp=[]};
-   b.forEach((n,q)=>{const beat=Math.floor(at/2);if(n.k==='r'||n.d>1.5||beat!==gb)close();gb=beat;if(n.k!=='r'&&n.d<=1.5&&n.d!==4/3)grp.push(q);at+=n.d});close();
+   b.forEach((n,q)=>{const beat=Math.floor(at/2);const W=n.w||n.d;if(n.k==='r'||n.o||W>1.5||beat!==gb)close();gb=beat;if(n.k!=='r'&&!n.o&&W<=1.5&&W!==4/3)grp.push(q);at+=n.d});close();
    b.forEach((n,q)=>{
-    if(n.k==='r'){h+=(n.d===1?`<circle cx="${x-4}" cy="${Y(5)}" r="3" fill="var(--ink)"/><path d="M${x-5} ${Y(5)+1}q7 4 10 -4L${x-1} ${Y(2)}" fill="none" stroke="var(--ink)" stroke-width="1.8"/>`:n.d===2?`<path d="M${x-3} ${Y(7)}l7 9q-7 5 0 12l3 4q-10 -4 -5 6" fill="none" stroke="var(--ink)" stroke-width="2.4"/>`:`<rect x="${x-8}" y="${Y(4)-6}" width="16" height="6" fill="var(--ink)"/>`)+tx(x,176,'rest',14,'s');const v=last||(song.rests&&E.at(-1));if(song.rests){if(v){v.d+=n.d;v.mute=(v.mute||0)+n.d}clock.v+=n.d}x+=w;return}
+    if(n.k==='r'){h+=(n.d===.5?`<circle cx="${x-6}" cy="${Y(3)}" r="3" fill="var(--ink)"/><path d="M${x-7} ${Y(3)+1}q7 4 10 -4" fill="none" stroke="var(--ink)" stroke-width="1.8"/>`:'')+(n.d<=1?`<circle cx="${x-4}" cy="${Y(5)}" r="3" fill="var(--ink)"/><path d="M${x-5} ${Y(5)+1}q7 4 10 -4L${x-1} ${Y(2)}" fill="none" stroke="var(--ink)" stroke-width="1.8"/>`:n.d===2?`<path d="M${x-3} ${Y(7)}l7 9q-7 5 0 12l3 4q-10 -4 -5 6" fill="none" stroke="var(--ink)" stroke-width="2.4"/>`:`<rect x="${x-8}" y="${Y(4)-6}" width="16" height="6" fill="var(--ink)"/>`)+tx(x,176,'rest',14,'s');if(song.rests===2&&!last&&!j){lead+=n.d;clock.v+=n.d;x+=w;return}const v=last||(song.rests&&E.at(-1));if(song.rests){if(v){v.d+=n.d;v.mute=(v.mute||0)+n.d}clock.v+=n.d}x+=w;return}
     const [nm,st,,,f]=D[n.k],y=Y(st);let g='';
-    if(!n.t){flush();const bass=s.k==='b'||(s.k==='x'&&j%2===0)||(s.k==='e'&&j===0);last={id:E.length,bar:bi,at:clock.v,i,j,k:n.k,d:0,b:bass,g:'',x0:x};E.push(last);j++}
+    if(!n.t){flush();const bass=s.k==='b'||(s.k==='x'&&j%2===0)||(s.k==='e'&&j===0);last={id:E.length,bar:bi,at:clock.v,i,j,k:n.k,d:0,b:bass,g:'',x0:x};if(lead){last.pre=lead;lead=0}E.push(last);j++}
     const c=last.b?'--bass':'--mel',px=last.x1;last.d+=n.d;clock.v=Math.round((clock.v+n.d)*12)/12;last.x1=x;if(n.d===4/3&&++tri%3===0)h+=`<path d="M${x-2*w-8} 142v8H${x-w-12}M${x-w+12} 150H${x+8}v-8" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`+tx(x-w,150,'3',17);
     for(let v=-2;v>=st;v-=2)g+=ln(x-12,Y(v),x+12,Y(v),1,'--soft');
     for(let v=10;v<=st;v+=2)g+=ln(x-12,Y(v),x+12,Y(v),1,'--soft');
+    const W=n.w||n.d;if(n.o)g+=`<ellipse class="hd" cx="${x}" cy="${y}" rx="4.6" ry="3.5" fill="var(${c})" stroke="var(${c})" stroke-width="1"/>`+ln(x+4.4,y,x+4.4,y-24,1.2)+`<path d="M${x+4.4} ${y-24}q6 5 4 11M${x-2} ${y-9}L${x+12} ${y-19}" fill="none" stroke="var(--ink)" stroke-width="1.2"/>`;else{
     let up=st<4,e=y+(up?-38:38),m=beams[q];
     if(m){const o=m.map(v=>D[b[v].k][1]);up=o.reduce((a,v)=>a+v)/o.length<4;e=up?Y(Math.max(...o))-26:Y(Math.min(...o))+26}
     const dx=up?6.5:-6.5,nb=m&&m.includes(q+1);
     if(nb)h+=ln(x+dx,e,x+w+dx,e,5);
-    if(m)[.5,.25].forEach((v,l)=>{if(n.d>v)return;const z=e+(up?8:-8)*(l+1);if(nb&&b[q+1].d<=v)h+=ln(x+dx,z,x+w+dx,z,5);else if(!(m.includes(q-1)&&b[q-1].d<=v))h+=ln(x+dx,z,x+dx+(m.includes(q-1)?-9:9),z,5)});
-    if(n.d<8)g+=ln(x+dx,y,x+dx,e,1.5);
-    if((n.d===1||n.d===1.5)&&!m)g+=`<path d="M${x+dx} ${e}q9 ${up?7:-7} 6 ${up?17:-17}" fill="none" stroke="var(--ink)" stroke-width="1.8"/>`;
-    g+=`<ellipse class="hd" cx="${x}" cy="${y}" rx="7" ry="5.3" fill="${n.d>=4?'var(--card)':`var(${c})`}" stroke="var(${c})" stroke-width="2"/>`;
-    if(n.d%1.5===0)g+=`<circle cx="${x+13}" cy="${y-(st%2?0:4)}" r="2.2" fill="var(--ink)"/>`;
+    if(m)[.5,.25].forEach((v,l)=>{if(W>v*1.5)return;const z=e+(up?8:-8)*(l+1);if(nb&&(b[q+1].w||b[q+1].d)<=v*1.5)h+=ln(x+dx,z,x+w+dx,z,5);else if(!(m.includes(q-1)&&(b[q-1].w||b[q-1].d)<=v*1.5))h+=ln(x+dx,z,x+dx+(m.includes(q-1)?-9:9),z,5)});
+    if(W<8)g+=ln(x+dx,y,x+dx,e,1.5);
+    if((W===1||W===1.5)&&!m)g+=`<path d="M${x+dx} ${e}q9 ${up?7:-7} 6 ${up?17:-17}" fill="none" stroke="var(--ink)" stroke-width="1.8"/>`;
+    g+=`<ellipse class="hd" cx="${x}" cy="${y}" rx="7" ry="5.3" fill="${W>=4?'var(--card)':`var(${c})`}" stroke="var(${c})" stroke-width="2"/>`;
+    if(W%1.5===0||W===.75)g+=`<circle cx="${x+13}" cy="${y-(st%2?0:4)}" r="2.2" fill="var(--ink)"/>`;
+    }
     if(n.t)g+=`<path d="M${px+8} ${y+8}Q${(px+x)/2} ${y+20} ${x-8} ${y+8}" fill="none" stroke="var(--ink)" stroke-width="1.3"/>`;
     else{const acc=v=>/[♯♭♮]$/.test(v)?v.slice(-1):'♮',was=song.rast&&b.slice(0,q).filter(v=>v.k!=='r'&&D[v.k][1]===st).at(-1),ks=was?acc(D[was.k][0]):nm.startsWith('Fa')?'♯':'♮';if(song.rast){if(acc(nm)!==ks)g+=tx(x-16,y-1,acc(nm),18)}else if(song.sharp?/♮/.test(nm)||(/♯/.test(nm)&&b.slice(0,q).some(v=>v.k!=='r'&&D[v.k][0]===nm.slice(0,-1)+'♮')):/[♯♭♮]/.test(nm))g+=tx(x-16,y-1,nm.slice(-1),18);
      g+=tx(x,176,nm,15)+`<circle cx="${x}" cy="205" r="11.5" fill="var(${c})"/>`+tx(x,205,f,14,'w')+tx(x,233,CN[D[n.k][2]],14)+tx(x,249,(D[n.k][3]||(song.open0?0:OPENPLACE))+(low(D[n.k])?'↓':''),14)}
@@ -561,7 +646,7 @@ function reveal(force){
 const len=b=>b.reduce((a,n)=>a+n.d,0)/2;
 function bt(e,q){if(!song.mix)return q/2%(song.num||4);let b=q/2;for(const x of S[e.i].bars){const n=len(x);if(b<n-1e-6)return[b,n];b-=n}return[0,song.num]}
 const vol=e=>S[e.i].m.g||1;
-let ac=null,out=null,timer=0,queue=[],beatQ=[],nextI=-1,nextT=0;
+let ac=null,out=null,timer=0,queue=[],beatQ=[],nextI=-1,nextT=0,fresh=true;
 function pluck(e,t){
  const d=D[e.k],len=e.ring*30/+$('bpm').value,hz=440*2**((OPEN[d[2]]+d[3]+(d[5]||0)/100-69)/12),sr=ac.sampleRate,P=sr/hz-.5,N=Math.floor(P),fr=P-N,n=Math.floor(sr*(len+.4)),b=ac.createBuffer(1,n,sr),a=b.getChannelData(0);
  for(let i=0;i<n;i++){if(i<=N+1)a[i]=Math.random()*2-1;else{const p=(1-fr)*a[i-N]+fr*a[i-N-1],q=(1-fr)*a[i-N-1]+fr*(a[i-N-2]||0);a[i]=.498*(p+q)}}
@@ -590,9 +675,9 @@ function playMix(notes,total){
  const fail=x=>{if(x&&x.name==='AbortError')return;stop();$('say').textContent='Sound could not start: '+(x&&x.name||'media error '+(el.error&&el.error.code))};
  el.onerror=()=>fail();el.play().catch(fail);
 }
-function startMedia(){
+function startMedia(again){
  const u=30/+$('bpm').value,notes=[];let t=.1;line=[];lights=[];
- for(let p=pos<0||ended?0:pos;p<seq.length;p++){const e=E[seq[p]];notes.push([e,t]);line.push([t,p]);
+ for(let p=pos<0||ended?0:pos;p<seq.length;p++){const e=E[seq[p]];if(e.pre&&(again||line.length)){for(let q=Math.ceil((e.at-e.pre)/2)*2;q<e.at-1e-6;q+=2)lights.push([t+(q-e.at+e.pre)*u,bt(e,q)]);t+=e.pre*u}notes.push([e,t]);line.push([t,p]);
   for(let q=Math.ceil(e.at/2)*2;q<e.at+e.d-1e-6;q+=2)lights.push([t+(q-e.at)*u,bt(e,q)]);t+=e.d*u}
  ended=false;endT=t;$('play').textContent='Pause';timer=setInterval(tickMedia,20);playMix(notes,t+.6);
 }
@@ -602,7 +687,7 @@ function tickMedia(){
  while(line.length&&line[0][0]<=c)show(line.shift()[1]);
  if(line.length||c<endT-.02&&!el.ended)return;
  clearInterval(timer);timer=0;
- if(after(seq.length-1)===0){if($('ramp').checked){$('bpm').value=+$('bpm').value+5;$('bpm').oninput()}pos=0;startMedia()}
+ if(after(seq.length-1)===0){if($('ramp').checked){$('bpm').value=+$('bpm').value+5;$('bpm').oninput()}pos=0;startMedia(true)}
  else{beat(-1);$('play').textContent='Play';ended=true}
 }
 // Must run inside a tap or key press. Safari can leave sound 'interrupted' after a call or a locked screen: then start afresh.
@@ -611,7 +696,7 @@ function audio(){if(ac&&(ac.state==='interrupted'||ac.state==='closed')){try{ac.
 function tick(){
  if(ac.state!=='running')return; // Safari may take a moment to start sound
  if(nextT===null)nextT=ac.currentTime+.15;
- while(nextI>=0&&nextT<ac.currentTime+.12){const e=E[seq[nextI]];pluck(e,nextT);queue.push([nextT,nextI]);
+ while(nextI>=0&&nextT<ac.currentTime+.12){const e=E[seq[nextI]];if(e.pre&&!fresh){const u=30/+$('bpm').value;for(let q=Math.ceil((e.at-e.pre)/2)*2;q<e.at-1e-6;q+=2)beatQ.push([nextT+(q-e.at+e.pre)*u,bt(e,q)]);nextT+=e.pre*u}fresh=false;pluck(e,nextT);queue.push([nextT,nextI]);
   const u=30/+$('bpm').value;for(let q=Math.ceil(e.at/2)*2;q<e.at+e.d-1e-6;q+=2)beatQ.push([nextT+(q-e.at)*u,bt(e,q)]);
   nextT+=e.d*u;const nx=after(nextI);if(nx===0&&$('ramp').checked){$('bpm').value=+$('bpm').value+5;$('bpm').oninput()}nextI=nx}
  while(beatQ.length&&beatQ[0][0]<=ac.currentTime)beat(beatQ.shift()[1]);
@@ -624,7 +709,7 @@ let ended=false;
 function stop(){clearInterval(timer);timer=0;queue=[];beatQ=[];beat(-1);if(out)out.disconnect();if(el)el.pause();$('play').textContent='Play'}
 function start(){
  if(useMedia)return startMedia();
- nextI=pos<0||ended?0:pos;ended=false;audio();nextT=null;queue=[];$('play').textContent='Pause';timer=setInterval(tick,20);
+ nextI=pos<0||ended?0:pos;ended=false;audio();nextT=null;fresh=true;queue=[];$('play').textContent='Pause';timer=setInterval(tick,20);
 }
 function one(p){stop();ended=false;if(useMedia){show(p);const e=E[seq[p]];return playMix([[e,.02]],e.ring*30/+$('bpm').value+.5)}audio();show(p);const e=E[seq[p]],c=ac,o=out,go=()=>{if(c===ac&&o===out)pluck(e,c.currentTime+.03)};if(c.state==='running')go();else c.resume().then(go,()=>{})}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ac&&timer&&ac.state!=='running')ac.resume().catch(()=>{})});
