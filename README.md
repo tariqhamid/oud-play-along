@@ -4,6 +4,7 @@ A single web page for practising on one Turkish oud:
 
 - **Canon in D**: the main themes of Pachelbel's Canon, bass and melody together
 - **Misirlou**: the melody credited to N. Roubanis (1934), in two keys
+- **Misirlou: 1941 score**: the melody line of the sheet music by N. Roubanis published by M. Gaitanos, Athens, 1941, without words or piano part, in two keys
 - **Misirlou on one string**: the same melody on the 4th string, Mi (sounds in B), up to position 13, with a choice of the Re, Sol or La string
 - **Üsküdar’a gider iken** (Katibim): a traditional Istanbul song, following Exercise 52 in Baha Yetkin’s *Turkish Oud Method, Volume I* (2022)
 - **Exercise 53**: a scale speed drill by Baha Yetkin, from *Turkish Oud Method, Volume I* (© Baha Yetkin 2022, www.bahayetkin.com)
@@ -13,8 +14,8 @@ The music scrolls and highlights each note as it plays. A floating fretboard sho
 
 Play it online: https://tariqhamid.github.io/oud-play-along/
 
-Or open `index.html` in any browser. It needs no internet connection or installation. Add `#canon`, `#misirlou`, `#misirlou-one`, `#uskudar`, `#exercise53`, `#canon-drill`, `#misirlou-drill` or `#uskudar-drill` to the address to open a piece directly.
+Or open `index.html` in any browser. It needs no internet connection or installation. Add `#canon`, `#misirlou`, `#misirlou-1941`, `#misirlou-one`, `#uskudar`, `#exercise53`, `#canon-drill`, `#misirlou-drill` or `#uskudar-drill` to the address to open a piece directly.
 
-To share a tune with a picture preview, use its own address: [Canon in D](https://tariqhamid.github.io/oud-play-along/canon/), [Misirlou](https://tariqhamid.github.io/oud-play-along/misirlou/), [Misirlou on one string](https://tariqhamid.github.io/oud-play-along/misirlou-one/), [Üsküdar’a gider iken](https://tariqhamid.github.io/oud-play-along/uskudar/).
+To share a tune with a picture preview, use its own address: [Canon in D](https://tariqhamid.github.io/oud-play-along/canon/), [Misirlou](https://tariqhamid.github.io/oud-play-along/misirlou/), [Misirlou: 1941 score](https://tariqhamid.github.io/oud-play-along/misirlou-1941/), [Misirlou on one string](https://tariqhamid.github.io/oud-play-along/misirlou-one/), [Üsküdar’a gider iken](https://tariqhamid.github.io/oud-play-along/uskudar/).
 
 The fingerings are suggestions.

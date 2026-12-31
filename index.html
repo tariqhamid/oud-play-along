@@ -103,7 +103,7 @@ select{max-width:190px}svg text.s{fill:var(--soft)}svg text.w{fill:#fff;font-wei
 <div id="key-top" class="box" hidden>
 <h2>What the top row means: D 1 2 3 4 5</h2>
 <dl>
-<dt>D</dt><dd>A <b>chord</b>, for someone accompanying you on guitar or piano. It lasts until the next letter, such as Gm at bar 9. You play the melody, so you can ignore it. In “Misirlou on one string” the letters change with the key, so they always fit. In “Misirlou”, they fit the key “In D”. In the key “As sheet (in A)”, the other player must move every chord down a fourth: D becomes A, Gm becomes Dm, Cm becomes Gm, F becomes C and A becomes E.</dd>
+<dt>D</dt><dd>A <b>chord</b>, for someone accompanying you on guitar or piano. It lasts until the next letter, such as Gm at bar 9. You play the melody, so you can ignore it. In “Misirlou on one string” and “Misirlou: 1941 score” the letters change with the key, so they always fit. In “Misirlou”, they fit the key “In D”. In the key “As sheet (in A)”, the other player must move every chord down a fourth: D becomes A, Gm becomes Dm, Cm becomes Gm, F becomes C and A becomes E.</dd>
 <dt><i>1 2 3 4 5</i></dt><dd><b>Bar numbers.</b> They count the bars from the start, so you can find your place. Each number sits at the start of its bar. They are not fingers or neck positions.</dd>
 <dt><span class="dot">3</span></dt><dd><b>Finger numbers</b> are in the coloured circles under the notes: 1 index, 2 middle, 3 ring, 4 little, 0 open string.</dd>
 </dl>
@@ -119,8 +119,8 @@ select{max-width:190px}svg text.s{fill:var(--soft)}svg text.w{fill:#fff;font-wei
 const $=q=>document.getElementById(q);
 // Each note: name, staff step above E4, string (0 = highest), semitone position, finger
 const CANON={G3:['Sol',-5,5,1,1],B3:['Si',-3,4,0,0],C4:['Do',-2,4,1,1],D4:['Re',-1,4,3,3],E4:['Mi',0,3,0,0],G4:['Sol',2,3,3,3],A4:['La',3,2,0,0],B4:['Si',4,2,2,2],C5:['Do',5,2,3,3],D5:['Re',6,1,0,0],E5:['Mi',7,1,2,2],F5:['Fa♯',8,1,4,4],G5:['Sol',9,0,0,0],A5:['La',10,0,2,2],B5:['Si',11,0,4,4]};
-const MIS_A={D:['Re',-1,4,3,3],E:['Mi♭',0,4,4,4],F:['Fa♯',1,3,2,2],G:['Sol',2,3,3,3],A:['La',3,2,0,0],B:['Si♭',4,2,1,1],C:['Do',5,2,3,3],K:['Do♯',5,2,4,4],d:['Re',6,1,0,0],e:['Mi♭',7,1,1,1]};
-const MIS_D={D:['Sol',2,3,3,3],E:['La♭',3,3,4,4],F:['Si',4,2,2,2],G:['Do',5,2,3,3],A:['Re',6,1,0,0],B:['Mi♭',7,1,1,1],C:['Fa',8,1,3,3],K:['Fa♯',8,1,4,4],d:['Sol',9,0,0,0],e:['La♭',10,0,1,1]};
+const MIS_A={j:['Re♭',6,2,4,4],D:['Re',-1,4,3,3],E:['Mi♭',0,4,4,4],F:['Fa♯',1,3,2,2],G:['Sol',2,3,3,3],A:['La',3,2,0,0],B:['Si♭',4,2,1,1],C:['Do',5,2,3,3],K:['Do♯',5,2,4,4],d:['Re',6,1,0,0],e:['Mi♭',7,1,1,1]};
+const MIS_D={j:['Sol♭',9,1,4,4],D:['Sol',2,3,3,3],E:['La♭',3,3,4,4],F:['Si',4,2,2,2],G:['Do',5,2,3,3],A:['Re',6,1,0,0],B:['Mi♭',7,1,1,1],C:['Fa',8,1,3,3],K:['Fa♯',8,1,4,4],d:['Sol',9,0,0,0],e:['La♭',10,0,1,1]};
 // Misirlou on one string. The same note can have two keys, one for each finger that plays it.
 const MIS_1={D:['Re',-1,1,0,0],E:['Mi♭',0,1,1,1],F:['Fa♯',1,1,4,4],f:['Fa♯',1,1,4,1],G:['Sol',2,1,5,1],g:['Sol',2,1,5,2],A:['La',3,1,7,3],a:['La',3,1,7,1],q:['La',3,1,7,4],B:['Si♭',4,1,8,4],b:['Si♭',4,1,8,2],C:['Do',5,1,10,1],c:['Do',5,1,10,4],k:['Do♯',5,1,11,4],d:['Re',6,1,12,3],e:['Mi♭',7,1,13,4]};
 // The same positions and fingers on the Sol string, transposed for Turkish tuning: written in Sol, sounds in D like the sheet
@@ -156,6 +156,21 @@ S:[['Section 1, bars 1–4','Strike down on every note, except up on the last La
 ['Section 2, bars 25–28','The ring finger plays the lower note here, not the little finger.','e:1 d:2 e:1 d:2 C:2|d:1 C:2 d:1 C:2 B:2|A:8|~A:8'],
 ['Section 2, bars 29–32 (repeat dots: go back to bar 17)','Back down to the home note.','C:1 B:2 C:1 B:2 A:2|A:1 G:2 A:1 F:2 E:2|D:8|~D:8','m',{e:[3]}],
 ['Coda, bars 33–38','Play once, at the very end. Hold the last note until just after bar 38 begins.','B:6 A:1 B:1|K:6 B:1 K:1|d:8|~d:8|~d:8|~d:1 r:7']]},
+'misirlou-1941':{name:'Misirlou: 1941 score',title:'Misirlou from the 1941 score, for Turkish oud',bpm:70,bar0:5,rests:1,chords:{5:'D',21:'Gm',23:'D',26:'A',27:'D',37:'Gm',39:'D',42:'A',43:'D',53:'Gm',54:'A',55:'D'},keys:[['As score (in A)',MIS_A,{up:7}],['In D',MIS_D,{up:0}]],order:[0,1,2,3,4,5,6,7,8,9,10,11,12],
+intro:'<p>The melody line from the sheet music published in Athens by M. Gaitanos in 1941. Music by N. Roubanis. The words and the piano part are left out. Bars 1 to 4 are a piano introduction, so the tune starts at bar 5. The second refrain is written out in full, so there are no repeat signs.</p><p>The score is printed in cut time, which means you can feel two slow beats in each bar. This page counts four, to make the rhythm easier to follow. The fingerings are suggestions.</p>',
+S:[['Verse, bars 5–8','The opening. The first note is long, then short. Rest for one beat at the end.','D:3 E:1 F:2 G:2|A:2 B:2 K:2 B:1 A:1|A:8|~A:6 r:2'],
+['Verse, bars 9–12','The same tune again, with no rest this time.','D:3 E:1 F:2 G:2|A:2 B:2 K:2 B:1 A:1|A:8|~A:8'],
+['Verse, bars 13–16','A bracket marked 3 means a triplet: three even notes in the time of two beats. Say “trip-o-let”, then play two plain beats.','B:t A:t B:t A:2 G:2|A:t G:t A:t G:2 F:2|F:8|~F:8'],
+['Verse, bars 17–20','The same rhythm, walking down to the home note.','A:t G:t A:t G:2 F:2|F:t E:t F:t E:2 D:2|D:8|~D:8'],
+['Refrain, bars 21–24','The refrain starts here. Tremolo the long notes, then play the two quick notes.','G:8|~G:6 F:1 G:1|A:8|~A:6 G:1 A:1'],
+['Refrain, bars 25–28','The tune climbs to the high home note.','B:6 A:1 B:1|j:6 B:1 j:1|d:8|~d:8'],
+['Refrain, bars 29–32','Two bars of triplets, starting from the highest note.','e:t d:t e:t d:2 C:2|d:t C:t d:t C:2 B:2|A:8|~A:8'],
+['Refrain, bars 33–36','The same triplet rhythm, back down to the home note.','C:t B:t C:t B:2 A:2|A:t G:t A:t F:2 E:2|D:8|~D:8'],
+['Refrain again, bars 37–40','The refrain again, with the same notes.','G:8|~G:6 F:1 G:1|A:8|~A:6 G:1 A:1'],
+['Refrain again, bars 41–44','Climb to the high home note again.','B:6 A:1 B:1|j:6 B:1 j:1|d:8|~d:8'],
+['Refrain again, bars 45–48','Triplets from the highest note.','e:t d:t e:t d:2 C:2|d:t C:t d:t C:2 B:2|A:8|~A:8'],
+['Refrain again, bars 49–52','Down to the home note. Hold it, then go straight into the ending.','C:t B:t C:t B:2 A:2|A:t G:t A:t F:2 E:2|D:8|~D:8'],
+['Ending, bars 53–56','Slow down a little from bar 54 (the score says “rit.”). End on the high home note.','B:6 A:1 B:1|j:6 B:1 j:1|d:8|~d:6 r:2']]},
 'misirlou-one':{name:'Misirlou on one string',title:'Misirlou on one string',bpm:60,frets:13,chords:{1:'D',9:'Gm',11:'D',13:'Cm',15:'D',17:'Gm',19:'F',21:'Bm',22:'A',23:'D',25:'Cm',27:'D',29:'Cm',31:'D',33:'Gm',34:'A',35:'D'},keys:[['Mi string (in B)',MIS_1M,{up:9}],['Re string (in A)',MIS_1,{ott:1,up:7}],['Sol string (in D)',MIS_1D,{ott:1,up:0}],['La string (in E)',MIS_1L,{up:2}]],order:[0,1,2,3,0,1,2,3,4,5,6,7,4,5,6,7,8],
 intro:'<p>The whole tune on one string, from the open string up to position 13. It is played on the 4th string, Mi. The first note is the open Mi string, which sounds Si (B) on a Turkish oud. Under Key you can move the tune to the Re string (sounds in A, with the same note names as “Misirlou” on this page), the Sol string (sounds in D) or the La string (sounds in E). <b>8va</b> means the music is written an octave lower than usual, to keep it on the staff. The positions and fingers are the same on all four strings.</p><p>Your hand slides along the string, and each line says where it moves. On most Turkish ouds positions 8 to 13 are over the body, so find them by ear: 12 is exactly halfway along the string. The neck picture spaces the positions evenly, but on your oud they get closer together as you go up.</p>',
 S:[['Section 1, bars 1–4','Slide up after position 4, so your index finger plays 5. Slide again so your index plays 7. Your little finger then reaches 11.','D:3 E:1 F:2 G:2|a:3 b:1 k:2 b:1 a:1|a:8|~a:8','m',{s:1}],
@@ -221,22 +236,22 @@ const tx=(x,y,s,z=14,c='')=>`<text x="${x}" y="${y}" font-size="${z}" class="${c
 // music
 function draw(){
  E=[];
- S=song.S.map(a=>({t:a[0],h:a[1],k:a[3]||'m',m:a[4]||{},bars:a[2].split('|').map(b=>b.split(' ').map(q=>{const t=q[0]==='~',[k,d]=q.slice(t?1:0).split(':');return{k,d:+d,t}}))}));
- let barNo=1;
+ S=song.S.map(a=>({t:a[0],h:a[1],k:a[3]||'m',m:a[4]||{},bars:a[2].split('|').map(b=>b.split(' ').map(q=>{const t=q[0]==='~',[k,d]=q.slice(t?1:0).split(':');return{k,d:d==='t'?4/3:+d,t}}))}));
+ let barNo=song.bar0||1;
  $('music').innerHTML=S.map((s,i)=>{
   const no=barNo;barNo+=s.bars.length;
   const Y=k=>112-k*6,cnt=s.bars.reduce((a,b)=>a+b.length,0),clock={v:0},x1=s.m.s?14:0,w=Math.min(108,(850-x1-(s.m.e||[]).length*14)/(cnt+(s.bars.length-1)*.35)),x0=s.k==='e'?132:104+x1+w/2;
-  let h='',body='',x=x0,j=0,last=null;const bars=[];
+  let h='',body='',x=x0,j=0,last=null,tri=0;const bars=[];
   const flush=()=>{if(last){const e=last,[nm,,,,f]=D[e.k];body+=`<g class="nt" id="n${e.id}" data-e="${e.id}" style="--c:var(${e.b?'--bass':'--mel'})" tabindex="0" role="button" aria-label="${nm}, ${place(e.k)}, ${f?'finger '+f:'open string'}"><rect class="bg" x="${e.x0-w/2+1}" y="6" width="${e.x1-e.x0+w-2}" height="252" rx="6"/>${e.g}</g>`;last=null}};
   s.bars.forEach((b,bi)=>{
    const beams={};let at=0,grp=[],gb=-1;
    const close=()=>{if(grp.length>1)grp.forEach(v=>beams[v]=grp);grp=[]};
    b.forEach((n,q)=>{const beat=Math.floor(at/2);if(n.d>1||beat!==gb)close();gb=beat;if(n.d<=1)grp.push(q);at+=n.d});close();
    b.forEach((n,q)=>{
-    if(n.k==='r'){h+=`<rect x="${x-8}" y="${Y(4)-6}" width="16" height="6" fill="var(--ink)"/>`+tx(x,176,'rest',14,'s');x+=w;return}
+    if(n.k==='r'){h+=`<rect x="${x-8}" y="${Y(4)-6}" width="16" height="6" fill="var(--ink)"/>`+tx(x,176,'rest',14,'s');if(song.rests&&last){last.d+=n.d;last.mute=n.d;clock.v+=n.d}x+=w;return}
     const [nm,st,,,f]=D[n.k],y=Y(st);let g='';
     if(!n.t){flush();const bass=s.k==='b'||(s.k==='x'&&j%2===0)||(s.k==='e'&&j===0);last={id:E.length,bar:bi,at:clock.v,i,j,k:n.k,d:0,b:bass,g:'',x0:x};E.push(last);j++}
-    const c=last.b?'--bass':'--mel',px=last.x1;last.d+=n.d;clock.v+=n.d;last.x1=x;
+    const c=last.b?'--bass':'--mel',px=last.x1;last.d+=n.d;clock.v=Math.round((clock.v+n.d)*6)/6;last.x1=x;if(n.d===4/3&&++tri%3===0)h+=`<path d="M${x-2*w-8} 142v8H${x-w-12}M${x-w+12} 150H${x+8}v-8" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`+tx(x-w,150,'3',17);
     for(let v=-2;v>=st;v-=2)g+=ln(x-12,Y(v),x+12,Y(v),1,'--soft');
     for(let v=10;v<=st;v+=2)g+=ln(x-12,Y(v),x+12,Y(v),1,'--soft');
     let up=st<4,e=y+(up?-38:38),m=beams[q];
@@ -267,7 +282,7 @@ const R='--bass',dot2=v=>[3,5].map(k=>`<circle cx="${v}" cy="${Y(k)}" r="4" fill
   top+=tx(40,176,'Note',13,'s')+tx(40,205,'Finger',13,'s')+tx(40,233,'String',13,'s')+tx(40,249,'Position',13,'s');
   return `<section id="s${i}"><h2>${s.t}<span class="pass"></span></h2><p class="hint">${s.h}</p><div class="sc"><svg viewBox="0 0 1000 262"><g pointer-events="none">${top}</g>${body}<g pointer-events="none">${h}</g></svg></div></section>`;
  }).join('');
- E.forEach(e=>{e.ring=S[e.i].k==='e'?(5-e.j)*2:S[e.i].k==='x'?2:e.d});
+ E.forEach(e=>{e.ring=S[e.i].k==='e'?(5-e.j)*2:S[e.i].k==='x'?2:e.d-(e.mute||0)});
 }
 
 // floating neck
@@ -358,7 +373,7 @@ function playMix(notes,total){
 function startMedia(){
  const u=30/+$('bpm').value,num=song.num||4,notes=[];let t=.1;line=[];lights=[];
  for(let p=pos<0||ended?0:pos;p<seq.length;p++){const e=E[seq[p]];notes.push([e,t]);line.push([t,p]);
-  for(let q=Math.ceil(e.at/2)*2;q<e.at+e.d;q+=2)lights.push([t+(q-e.at)*u,q/2%num]);t+=e.d*u}
+  for(let q=Math.ceil(e.at/2)*2;q<e.at+e.d-1e-6;q+=2)lights.push([t+(q-e.at)*u,q/2%num]);t+=e.d*u}
  ended=false;endT=t;$('play').textContent='Pause';timer=setInterval(tickMedia,20);playMix(notes,t+.6);
 }
 function tickMedia(){
@@ -377,7 +392,7 @@ function tick(){
  if(ac.state!=='running')return; // Safari may take a moment to start sound
  if(nextT===null)nextT=ac.currentTime+.15;
  while(nextI>=0&&nextT<ac.currentTime+.12){const e=E[seq[nextI]];pluck(e,nextT);queue.push([nextT,nextI]);
-  const u=30/+$('bpm').value,num=song.num||4;for(let q=Math.ceil(e.at/2)*2;q<e.at+e.d;q+=2)beatQ.push([nextT+(q-e.at)*u,q/2%num]);
+  const u=30/+$('bpm').value,num=song.num||4;for(let q=Math.ceil(e.at/2)*2;q<e.at+e.d-1e-6;q+=2)beatQ.push([nextT+(q-e.at)*u,q/2%num]);
   nextT+=e.d*u;const nx=after(nextI);if(nx===0&&$('ramp').checked){$('bpm').value=+$('bpm').value+5;$('bpm').oninput()}nextI=nx}
  while(beatQ.length&&beatQ[0][0]<=ac.currentTime)beat(beatQ.shift()[1]);
  while(queue.length&&queue[0][0]<=ac.currentTime)show(queue.shift()[1]);
