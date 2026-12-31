@@ -66,12 +66,14 @@ svg text{fill:var(--ink);font-family:system-ui,sans-serif;text-anchor:middle;dom
 #fl svg{display:block;width:100%}#fl.min svg{display:none}#fl.wait{visibility:hidden}
 #more{display:none}
 #intro table.tight td,#intro table.tight th{padding:4px 5px;font-size:13px}
-main>#catl,main>#levl{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-weight:600}main>#levl{margin-bottom:14px}main>#catl select,main>#levl select{flex:1;min-width:0;font-size:16px;min-height:44px}
+/* small computer windows: keep the toolbar in two rows */
+@media (min-width:701px) and (max-width:899px) and (min-height:501px),(min-width:701px) and (min-height:501px) and (max-height:599px){#bar{gap:4px 7px;padding:6px 12px;font-size:13px}#bar select{padding:4px 6px;min-height:32px}#bar button{padding:4px 10px;min-height:32px}#bar label{gap:4px}#big i{height:26px;line-height:22px}#cat{width:118px}#lev{width:92px}#song{width:136px}#part{width:112px}#key{width:96px}#bpm{width:60px}#play{min-width:70px}}
 /* phones: short toolbar, neck fixed to an edge, music in the space that is left */
 @media (max-width:700px) and (orientation:portrait),(max-height:500px) and (orientation:landscape){
  #bar{padding:6px 8px;gap:6px;flex-wrap:wrap;justify-content:flex-start}
  #more{display:block}#bar button{padding:6px 10px;min-height:44px;min-width:44px}#play{min-width:72px!important}
  #bar select{font-size:16px;min-height:44px}
+ #catl,#levl{flex:1 1 52%;min-width:0;gap:5px;font-size:12px;font-weight:600}#levl{flex-basis:40%}#catl select,#levl select{flex:1;width:0;min-width:0;padding:4px 6px}
  #songl{flex:1 1 90px;min-width:0;font-size:0}#songl select{width:100%;max-width:none;min-width:0}
  #bar:not(.open) .opt{display:none}
  #metro{gap:8px;font-size:12px}#mini{gap:1px}#mini #beats i:first-child{width:26px;height:26px;font-size:14px;line-height:22px}#big{gap:6px}#big i{height:22px;font-size:14px;line-height:18px}
@@ -80,6 +82,7 @@ main>#catl,main>#levl{display:flex;align-items:center;gap:8px;margin:0 0 10px;fo
  #hd{cursor:default;touch-action:auto;padding:4px 6px 4px 10px;height:46px}#say{font-size:14px;min-height:0;max-height:36px;overflow:hidden}
 }
 @media (max-height:500px) and (orientation:landscape){
+ #catl,#levl{flex:1 1 110px}
  #metro{display:none}
  body:not(.nomin) main{margin:0;max-width:none;padding-right:calc(46vw + 12px)}
  #fl{left:auto;width:46vw;border-radius:12px 0 0 0}
@@ -1297,12 +1300,10 @@ const fill=()=>{const ks=pick($('cat').value,$('lev').value);$('song').replaceCh
  $('song').value=song&&ks.includes(songId())?songId():''};
 for(const[id,o]of[['cat',CATS],['lev',LEVELS]])$(id).append(...['',...Object.keys(o)].map(c=>new Option(c,c)));
 $('cat').onchange=$('lev').onchange=fill;fill();
-// desktop: in the toolbar; phone: at the top of the page, so the toolbar stays short
-const roomy=matchMedia('(min-width:900px) and (min-height:600px)'),catPlace=()=>{const p=roomy.matches?$('bar'):document.querySelector('main');if($('catl').parentNode!==p)p.prepend($('catl'),$('levl'))};catPlace();roomy.addEventListener('change',catPlace);
 const route=()=>{const id=location.hash.slice(1),k=SONGS[id]?id:'canon';if(SONGS[k]===song){$('song').value=k;return}if(!pick($('cat').value,$('lev').value).includes(k))$('cat').value=$('lev').value='';load(k);fill();$('bpm').value=song.bpm;$('bpm').oninput();scrollTo(0,0)};
 addEventListener('hashchange',route);route();
 // open the newest version if this copy is an old saved one; never once something has been played
-const VER='59';
+const VER='60';
 if(/(^|\.)github\.io$|^127\.0\.0\.1$/.test(location.hostname)){
  const fresh=()=>{if(cur<0&&!timer)fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(/^\d+$/.test(t)&&+t>+VER&&cur<0&&!timer&&!location.search.includes('v='+t))location.replace('?v='+t+location.hash)}).catch(()=>{})};
  fresh();document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresh()});
