@@ -139,6 +139,8 @@ const EX53={...CANON,F4:['Fa♯',1,3,2,2]};
 const even=(t,d)=>{const a=t.split(' '),n=8/d;return a.map((k,i)=>(i&&i%n===0?'| ':'')+k+':'+d).join(' ').replace(/ \| /g,'|')};
 const run=t=>t.split('|').map(b=>b.split(' ').map(n=>n.includes(':')?n:n+':.5').join(' ')).join('|');
 const CANON_V={B5:['Si',11,0,4,4],A5:['La',10,0,2,2],G5:['Sol',9,0,0,0],F5:['Fa♯',8,1,4,4],E5:['Mi',7,1,2,2],D5:['Re',6,1,0,0],C5:['Do',5,2,3,3],B4:['Si',4,2,2,2],A4:['La',3,2,0,0],G4:['Sol',2,3,3,3],E4:['Mi',0,3,0,0],D6b:['Re',13,0,7,3],F4:['Fa♯',1,3,2,2],D6c:['Re',13,0,7,1],E6a:['Mi',14,0,9,3],C6:['Do',12,0,5,4],B5a:['Si',11,0,4,3],A5a:['La',10,0,2,1],E6:['Mi',14,0,9,4],D6:['Re',13,0,7,2],F6a:['Fa♯',15,0,11,3],G6:['Sol',16,0,12,4],D6a:['Re',13,0,7,4],B5b:['Si',11,0,4,1],C6a:['Do',12,0,5,2],E5a:['Mi',7,1,2,1],F5a:['Fa♯',8,1,4,3],D4:['Re',-1,4,3,3],C4:['Do',-2,4,1,1],B4a:['Si',4,2,2,1],E6b:['Mi',14,0,9,2],F6:['Fa♯',15,0,11,4],F5n:['Fa♮',8,1,3,3],F6n:['Fa♮',15,0,10,2],E6c:['Mi',14,0,9,1]};
+// Makam Rast. The sixth value is how many cents above or below the piano pitch the note sits (53-comma theory, from SymbTr).
+const RAST={D4:['Re',-1,4,3,3],E4:['Mi',0,3,0,0],F4:['Fa♯',1,3,2,2,-13],G4:['Sol',2,3,3,3],A4:['La',3,2,0,0],As:['La♯',3,2,1,1,-6],B4:['Si',4,2,2,2,-15],C5:['Do',5,2,3,3],Cs:['Do♯',5,2,4,4,-11],D5:['Re',6,1,0,0],Ds:['Re♯',6,1,1,1,-8],E5:['Mi',7,1,2,2,6],Fn:['Fa♮',8,1,3,3],F5:['Fa♯',8,1,4,4,-13],G5:['Sol',9,0,0,0],A5:['La',10,0,2,2],B5:['Si',11,0,4,4,-15]};
 const SONGS={
 canon:{name:'Canon in D',title:'Canon in D for one Turkish oud',bpm:40,sharp:1,keys:[['Sounds in D',CANON]],order:[0,1,2,3,4],
 intro:'<p>The main themes of Pachelbel’s Canon. The music is written in Sol, which sounds in Re (D) on a Turkish oud. <b style="color:var(--bass)">Orange</b> is the bass, <b style="color:var(--mel)">green</b> is the melody.</p>',
@@ -231,6 +233,24 @@ S:[['Line 1, bars 1–2','Four quick notes to each beat. Strike down, up, down, 
 ['Line 3, endings 1 and 2','First time: play ending 1 and go back to bar 9. Second time: skip to ending 2, the long Mi.',run('e:1 e d c b a:1|e:4'),'m',{e:[0],v:[[0,0,'1.'],[1,1,'2.']]}],
 ['Line 4, bars 14–15','Four even steps up, then run back down.',run('a:1 b:1 c:1 d:1|e:1 e d c b a:1'),'m',{s:1}],
 ['Line 4, endings 1 and 2','First time: ending 1, wait on Si and go back to bar 14. Second time: ending 2, home to La.',run('b d c b b a s a|b:4|b d c b b a a s|a:4'),'m',{e:[1],v:[[0,1,'1.'],[2,3,'2.']]}]]},
+gulnihal:{name:'Yine Bir Gülnihal',title:'Yine Bir Gülnihal for Turkish oud',bpm:90,num:3,rests:1,sharp:1,rast:1,keys:[['Rast, written in Sol',RAST]],order:[0,1,2,3,4,5,6,7,8,'9:0-3',8,'9:0-1','9:4-5',10,11,10,11,12,'13:0-3',12,'13:0-1','13:4-5',14,15,14,15],
+intro:"<p>“Once again a rose sapling took this heart of mine”: a song in waltz time by Hammâmîzâde İsmail Dede Efendi (1778–1846), in makam <b>Rast</b>. It is written in Sol, which sounds in Re (D) on a Turkish oud. Everything is in first position. The interlude was added later by the oud player Udi Nevres Bey, so for the original song choose Part and start at “Song line 1”.</p><p><b>The in-between notes.</b> A small arrow ↓ after a position means: put your finger a little behind that spot, towards the pegs. <b>Si</b> is about a seventh of a position lower than on a piano, and <b>Fa♯</b> and <b>Do♯</b> are nearly the same. The page plays them at this lower pitch, and the neck picture shows where to press. The sign like a backwards ♭ at the start of each line is the Turkish way to write this low Si. Players differ a little, so also listen to a good recording and match it by ear.</p><p style=\"font-size:.85em\">Notes and tuning adapted from <a href=\"https://github.com/MTG/SymbTr\">SymbTr</a> (M. Kemal Karaosmanoğlu, 2012), licensed <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/\">CC BY-NC-SA 4.0</a>; this arrangement is shared under the same licence, for non-commercial use. Changed here: repeats folded up, fingerings added. For the second verse, see the <a href=\"https://www.neyzen.com/makamlar/rast.html\">Rast scores at neyzen.com</a>.</p>",
+S:[["Interlude, bars 1–4", "The interlude is for instruments only. Think “ONE two three” in every bar.", "D4:2 G4:2 G4:2|D4:2 G4:2 G4:2|F4:2 G4:2 A4:2|G4:4 r:2"],
+["Interlude, bars 5–8", "The same idea, higher. Si is a little lower than on a piano: follow the arrow.", "G4:2 B4:2 B4:2|G4:2 B4:2 B4:2|As:2 B4:2 C5:2|B4:4 r:2"],
+["Interlude, bars 9–12", "Higher again.", "B4:2 D5:2 D5:2|B4:2 D5:2 D5:2|Cs:2 D5:2 E5:2|D5:4 r:2"],
+["Interlude, bars 13–16", "Two notes to a beat, running down. The first Fa is natural, the next is sharp.", "A5:1 G5:1 Fn:1 E5:1 D5:1 E5:1|F5:1 E5:1 D5:1 C5:1 B4:1 A4:1|B4:2 C5:2 D5:2|B4:4 r:2"],
+["Interlude, bars 17–20", "Rock between two notes, then jump up to the long one.", "Cs:1 D5:1 Cs:1 D5:1 Cs:1 D5:1|G5:4 r:2|As:1 B4:1 As:1 B4:1 As:1 B4:1|E5:4 r:2"],
+["Interlude, bars 21–24", "Groups of three going down.", "C5:1 B4:1 A4:1 C5:1 B4:1 A4:1|G4:1 F4:1 E4:1 G4:1 F4:1 E4:1|D4:2 G4:2 A4:2|B4:4 G4:2"],
+["Interlude, bars 25–28", "The busiest line. Keep the strokes even and do not rush.", "C5:2 B4:2 A4:1 A4:1|B4:2 B4:1 A4:1 G4:2|Cs:1 D5:1 E5:1 Fn:1 E5:1 D5:1|Cs:1 D5:1 Cs:1 As:1 A4:1 G4:1"],
+["Interlude, bars 29–32", "Back home to Sol, ready for the song.", "C5:2 B4:2 A4:2|G4:1 F4:1 E4:2 F4:2|G4:2 B4:2 D5:2|G4:4 r:2"],
+["Song line 1, bars 33–36", "“Yine bir gülnihal”. Start here if you are new to the tune. Tremolo the long notes.", "G4:4 B4:2|A4:6|D4:2 E4:2 F4:2|G4:4 r:2", "m", {"s": 1}],
+["Song line 1, bars 37–42 (endings 1 and 2)", "“aldı bu gönlümü”. First time: play ending 1 and go back to bar 33. Second time: skip to ending 2.", "G4:4 B4:2|A4:6|D4:2 E4:2 F4:2|G4:4 r:2|A4:2 B4:2 C5:2|B4:4 r:2", "m", {"e": [3], "v": [[2, 3, "1."], [4, 5, "2."]]}],
+["Song line 2, bars 43–46", "“Simten gonca fem”. Some scores simply hold Re through bar 44.", "C5:4 E5:2|D5:2 C5:2 B4:2|A4:2 B4:2 C5:2|B4:4 r:2", "m", {"s": 1}],
+["Song line 2, bars 47–50 (repeat dots: go back to bar 43)", "“bîbedel ol güzel”. The same notes as bars 33–36.", "G4:4 B4:2|A4:6|D4:2 E4:2 F4:2|G4:4 r:2", "m", {"e": [3]}],
+["Song line 3, bars 51–54", "“Âteş-i ruhleri”. The high part, still in first position.", "G5:2 F5:2 E5:2|G5:2 F5:2 E5:2|Ds:2 E5:2 F5:2|E5:4 r:2", "m", {"s": 1}],
+["Song line 3, bars 55–60 (endings 1 and 2)", "“yaktı bu gönlümü”. Ending 1 has the highest note of the song, Si at position 4.", "G5:2 F5:2 E5:2|G5:2 F5:2 E5:2|B5:4 B5:2|B5:4 r:2|Ds:2 E5:2 F5:2|E5:4 r:2", "m", {"e": [3], "v": [[2, 3, "1."], [4, 5, "2."]]}],
+["Song line 4, bars 61–64", "“Pür eda, pür cefa”. Like line 2, with a quick turn at the end of bar 62.", "C5:4 E5:2|D5:4 C5:1 B4:1|A4:2 B4:2 C5:2|B4:4 r:2", "m", {"s": 1}],
+["Song line 4, bars 65–68 (repeat dots: go back to bar 61)", "“pek küçük, pek güzel”. End on Sol, the home note.", "G4:4 B4:2|A4:6|D4:2 E4:2 F4:2|G4:4 r:2", "m", {"e": [3]}]]},
 exercise53:{name:'Exercise 53: speed drill',drill:1,title:'Exercise 53: scale speed drill',bpm:50,sharp:1,keys:[['Written in Sol',EX53]],order:[0,0,1,1,2,3,2,3,4,5,4,5],
 intro:'<p>Exercise 53 by Baha Yetkin, from <i>Turkish Oud Method, Volume I</i> (© Baha Yetkin 2022, <a href="https://www.bahayetkin.com" style="color:inherit">www.bahayetkin.com</a>). A run up and down the scale of Sol, which sounds in Re (D) on a Turkish oud. Raise the tempo a little at a time, and only when every note is clear and even.</p>',
 S:[['Bar 1 (play twice)','Up five notes and back. Strike down, up, down, up throughout.',even('G4 A4 B4 C5 D5 C5 B4 A4 G4 A4 B4 C5 D5 C5 B4 A4',.5),'m',{s:1,e:[0]}],
@@ -268,7 +288,7 @@ S:[['Drill 1: the whole scale','Up to the open Sol string, then down to Sol♯ a
 };
 let song,D,KX={},S=[],E=[];
 const CH=['C','C♯','D','E♭','E','F','F♯','G','G♯','A','B♭','B'],chord=c=>c.replace(/^[A-G]/,v=>CH[(CH.indexOf(v)+(KX.up||0))%12]);
-const OPENPLACE='open',place=k=>CN[D[k][2]]+' '+(D[k][3]||OPENPLACE);
+const OPENPLACE='open',low=d=>d[5]<-9,place=k=>CN[D[k][2]]+' '+(D[k][3]||OPENPLACE)+(low(D[k])?', slightly low':'');
 const ln=(a,b,c,d,w=1,k='--ink')=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="var(${k})" stroke-width="${w}"/>`;
 const tx=(x,y,s,z=14,c='')=>`<text x="${x}" y="${y}" font-size="${z}" class="${c}">${s}</text>`;
 
@@ -287,7 +307,7 @@ function draw(){
    const close=()=>{if(grp.length>1)grp.forEach(v=>beams[v]=grp);grp=[]};
    b.forEach((n,q)=>{const beat=Math.floor(at/2);if(n.k==='r'||n.d>1.5||beat!==gb)close();gb=beat;if(n.k!=='r'&&n.d<=1.5&&n.d!==4/3)grp.push(q);at+=n.d});close();
    b.forEach((n,q)=>{
-    if(n.k==='r'){h+=(n.d===1?`<circle cx="${x-4}" cy="${Y(5)}" r="3" fill="var(--ink)"/><path d="M${x-5} ${Y(5)+1}q7 4 10 -4L${x-1} ${Y(2)}" fill="none" stroke="var(--ink)" stroke-width="1.8"/>`:`<rect x="${x-8}" y="${Y(4)-6}" width="16" height="6" fill="var(--ink)"/>`)+tx(x,176,'rest',14,'s');const v=last||(song.rests&&E.at(-1));if(song.rests){if(v){v.d+=n.d;v.mute=(v.mute||0)+n.d}clock.v+=n.d}x+=w;return}
+    if(n.k==='r'){h+=(n.d===1?`<circle cx="${x-4}" cy="${Y(5)}" r="3" fill="var(--ink)"/><path d="M${x-5} ${Y(5)+1}q7 4 10 -4L${x-1} ${Y(2)}" fill="none" stroke="var(--ink)" stroke-width="1.8"/>`:n.d===2?`<path d="M${x-3} ${Y(7)}l7 9q-7 5 0 12l3 4q-10 -4 -5 6" fill="none" stroke="var(--ink)" stroke-width="2.4"/>`:`<rect x="${x-8}" y="${Y(4)-6}" width="16" height="6" fill="var(--ink)"/>`)+tx(x,176,'rest',14,'s');const v=last||(song.rests&&E.at(-1));if(song.rests){if(v){v.d+=n.d;v.mute=(v.mute||0)+n.d}clock.v+=n.d}x+=w;return}
     const [nm,st,,,f]=D[n.k],y=Y(st);let g='';
     if(!n.t){flush();const bass=s.k==='b'||(s.k==='x'&&j%2===0)||(s.k==='e'&&j===0);last={id:E.length,bar:bi,at:clock.v,i,j,k:n.k,d:0,b:bass,g:'',x0:x};E.push(last);j++}
     const c=last.b?'--bass':'--mel',px=last.x1;last.d+=n.d;clock.v=Math.round((clock.v+n.d)*12)/12;last.x1=x;if(n.d===4/3&&++tri%3===0)h+=`<path d="M${x-2*w-8} 142v8H${x-w-12}M${x-w+12} 150H${x+8}v-8" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`+tx(x-w,150,'3',17);
@@ -303,15 +323,15 @@ function draw(){
     g+=`<ellipse class="hd" cx="${x}" cy="${y}" rx="7" ry="5.3" fill="${n.d>=4?'var(--card)':`var(${c})`}" stroke="var(${c})" stroke-width="2"/>`;
     if(n.d%1.5===0)g+=`<circle cx="${x+13}" cy="${y-(st%2?0:4)}" r="2.2" fill="var(--ink)"/>`;
     if(n.t)g+=`<path d="M${px+8} ${y+8}Q${(px+x)/2} ${y+20} ${x-8} ${y+8}" fill="none" stroke="var(--ink)" stroke-width="1.3"/>`;
-    else{if(song.sharp?/♮/.test(nm)||(/♯/.test(nm)&&b.slice(0,q).some(v=>v.k!=='r'&&D[v.k][0]===nm.slice(0,-1)+'♮')):/[♯♭]/.test(nm))g+=tx(x-16,y-1,nm.slice(-1),18);
-     g+=tx(x,176,nm,15)+`<circle cx="${x}" cy="205" r="11.5" fill="var(${c})"/>`+tx(x,205,f,14,'w')+tx(x,233,CN[D[n.k][2]],14)+tx(x,249,D[n.k][3]||(song.open0?0:OPENPLACE),14)}
+    else{const acc=v=>/[♯♭♮]$/.test(v)?v.slice(-1):'♮',was=song.rast&&b.slice(0,q).filter(v=>v.k!=='r'&&D[v.k][1]===st).at(-1),ks=was?acc(D[was.k][0]):nm.startsWith('Fa')?'♯':'♮';if(song.rast){if(acc(nm)!==ks)g+=tx(x-16,y-1,acc(nm),18)}else if(song.sharp?/♮/.test(nm)||(/♯/.test(nm)&&b.slice(0,q).some(v=>v.k!=='r'&&D[v.k][0]===nm.slice(0,-1)+'♮')):/[♯♭]/.test(nm))g+=tx(x-16,y-1,nm.slice(-1),18);
+     g+=tx(x,176,nm,15)+`<circle cx="${x}" cy="205" r="11.5" fill="var(${c})"/>`+tx(x,205,f,14,'w')+tx(x,233,CN[D[n.k][2]],14)+tx(x,249,(D[n.k][3]||(song.open0?0:OPENPLACE))+(low(D[n.k])?'↓':''),14)}
     last.g+=g;x+=w;
    });
    const gap=w*.35+(s.m.e&&s.m.e.includes(bi)?14:0);x+=gap;bars.push(x-w/2-(bi<s.bars.length-1?w*.175:w*.35-4));
   });
   flush();const end=bars.at(-1);let top='';
   for(let k=0;k<5;k++)top+=ln(12,Y(k*2),end,Y(k*2),1,'--soft');
-  top+=`<path transform="translate(8 -7) scale(1.2)" d="M30 90C30 85 37 85 37 91C37 99 22 100 21 89C20 78 37 72 37 57C37 45 29 47 29 58L34 108C35 117 25 117 25 110" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>`+(song.sharp?tx(66,Y(8),'♯',22):'')+tx(84,Y(6),song.num||4,22)+tx(84,Y(2),'4',22);
+  top+=`<path transform="translate(8 -7) scale(1.2)" d="M30 90C30 85 37 85 37 91C37 99 22 100 21 89C20 78 37 72 37 57C37 45 29 47 29 58L34 108C35 117 25 117 25 110" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>`+(song.rast?`<path d="M61 ${Y(4)-17}V${Y(4)+7}C50 ${Y(4)+1} 51 ${Y(4)-8} 61 ${Y(4)-4}" fill="none" stroke="var(--ink)" stroke-width="2"/>`:'')+(song.sharp?tx(song.rast?71:66,Y(8),'♯',22):'')+tx(84,Y(6),song.num||4,22)+tx(84,Y(2),'4',22);
 const R='--bass',dot2=v=>[3,5].map(k=>`<circle cx="${v}" cy="${Y(k)}" r="4" fill="var(${R})"/>`).join('');
   bars.forEach((v,q)=>{const e=s.m.e&&s.m.e.includes(q);top+=e?ln(v,Y(8)-1,v,Y(0)+1,7,R)+ln(v-8,Y(8),v-8,Y(0),2,R)+dot2(v-16):ln(v,Y(8),v,Y(0),v===end?2.5:1)});
   if(s.m.s)top+=ln(98,Y(8)-1,98,Y(0)+1,7,R)+ln(105,Y(8),105,Y(0),2,R)+dot2(113);
@@ -326,6 +346,7 @@ const R='--bass',dot2=v=>[3,5].map(k=>`<circle cx="${v}" cy="${Y(k)}" r="4" fill
 }
 
 // floating neck
+const at=d=>d[3]+(d[5]||0)/100;
 const nx=f=>f?(song.frets?98+(f-.35)*530/song.frets:60+f*112):78,ny=r=>50+r*30;
 function drawNeck(){
  const n=song.frets||4;let h=`<rect x="98" y="36" width="530" height="178" fill="var(--neck)"/>`;
@@ -339,10 +360,10 @@ function dots(){
  const e=E[cur];if(!e)return;const s=S[e.i],held=[];
  if(s.k==='x'&&e.j%2)held.push(cur-1);if(s.k==='e')for(let q=1;q<=e.j;q++)held.push(cur-q);
  const np=after(pos),nxt=np<0?-1:seq[np];let h='';
- if(nxt>=0&&E[nxt].k!==e.k){const d=D[E[nxt].k];h+=`<circle cx="${nx(d[3])}" cy="${ny(d[2])}" r="16" fill="none" stroke="var(${E[nxt].b?'--bass':'--mel'})" stroke-width="2.5" stroke-dasharray="5 4"/>`}
- held.concat(cur).forEach(q=>{const v=E[q],d=D[v.k],n=q===cur;h+=`<g opacity="${n?1:.6}"><circle cx="${nx(d[3])}" cy="${ny(d[2])}" r="${n?15:12}" fill="var(${v.b?'--bass':'--mel'})"/>${tx(nx(d[3]),ny(d[2]),d[4],n?17:14,'w')}${d[3]?song.frets?`<text x="${nx(d[3])}" y="${ny(d[2])+28}" font-size="17" font-weight="700" stroke="var(--neck)" stroke-width="5" paint-order="stroke">${d[0]}</text>`:tx(nx(d[3])+34,ny(d[2])-9,d[0],14):''}</g>`});
+ if(nxt>=0&&E[nxt].k!==e.k){const d=D[E[nxt].k];h+=`<circle cx="${nx(at(d))}" cy="${ny(d[2])}" r="16" fill="none" stroke="var(${E[nxt].b?'--bass':'--mel'})" stroke-width="2.5" stroke-dasharray="5 4"/>`}
+ held.concat(cur).forEach(q=>{const v=E[q],d=D[v.k],n=q===cur;h+=`<g opacity="${n?1:.6}"><circle cx="${nx(at(d))}" cy="${ny(d[2])}" r="${n?15:12}" fill="var(${v.b?'--bass':'--mel'})"/>${tx(nx(at(d)),ny(d[2]),d[4],n?17:14,'w')}${d[3]?song.frets?`<text x="${nx(at(d))}" y="${ny(d[2])+28}" font-size="17" font-weight="700" stroke="var(--neck)" stroke-width="5" paint-order="stroke">${d[0]}</text>`:tx(nx(at(d))+34,ny(d[2])-9,d[0],14):''}</g>`});
  $('dots').innerHTML=h;const d=D[e.k];
- $('say').textContent=`${d[0]}: ${CN[d[2]]} string ${d[3]?`${d[3]}, ${FN[d[4]]} finger (${d[4]})`:'open'}`;
+ $('say').textContent=`${d[0]}: ${CN[d[2]]} string ${d[3]?`${d[3]}${low(d)?' ↓ slightly low':''}, ${FN[d[4]]} finger (${d[4]})`:'open'}`;
 }
 
 // The play order: a list of note numbers, with repeats
@@ -383,7 +404,7 @@ function reveal(force){
 // sound
 let ac=null,out=null,timer=0,queue=[],beatQ=[],nextI=-1,nextT=0;
 function pluck(e,t){
- const d=D[e.k],len=e.ring*30/+$('bpm').value,hz=440*2**((OPEN[d[2]]+d[3]-69)/12),sr=ac.sampleRate,P=sr/hz-.5,N=Math.floor(P),fr=P-N,n=Math.floor(sr*(len+.4)),b=ac.createBuffer(1,n,sr),a=b.getChannelData(0);
+ const d=D[e.k],len=e.ring*30/+$('bpm').value,hz=440*2**((OPEN[d[2]]+d[3]+(d[5]||0)/100-69)/12),sr=ac.sampleRate,P=sr/hz-.5,N=Math.floor(P),fr=P-N,n=Math.floor(sr*(len+.4)),b=ac.createBuffer(1,n,sr),a=b.getChannelData(0);
  for(let i=0;i<n;i++){if(i<=N+1)a[i]=Math.random()*2-1;else{const p=(1-fr)*a[i-N]+fr*a[i-N-1],q=(1-fr)*a[i-N-1]+fr*(a[i-N-2]||0);a[i]=.498*(p+q)}}
  const s=ac.createBufferSource(),g=ac.createGain(),v=e.b?.3:.4;s.buffer=b;g.gain.setValueAtTime(v,t);g.gain.setValueAtTime(v,t+len);g.gain.linearRampToValueAtTime(0,t+len+.35);s.connect(g).connect(out);s.start(t);
 }
@@ -392,7 +413,7 @@ function pluck(e,t){
 let RATE=44100;const useMedia=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)||/[?&]media/.test(location.search);
 let el=null,elUrl='',line=[],lights=[],endT=0;
 function mixInto(o,e,t){
- const d=D[e.k],len=e.ring*30/+$('bpm').value,hz=440*2**((OPEN[d[2]]+d[3]-69)/12),P=RATE/hz-.5,N=Math.floor(P),fr=P-N,n=Math.floor(RATE*(len+.35)),a=new Float32Array(n),v=(e.b?.5:.65)*32767,at=Math.round(t*RATE),hold=len*RATE,fade=.35*RATE;
+ const d=D[e.k],len=e.ring*30/+$('bpm').value,hz=440*2**((OPEN[d[2]]+d[3]+(d[5]||0)/100-69)/12),P=RATE/hz-.5,N=Math.floor(P),fr=P-N,n=Math.floor(RATE*(len+.35)),a=new Float32Array(n),v=(e.b?.5:.65)*32767,at=Math.round(t*RATE),hold=len*RATE,fade=.35*RATE;
  for(let i=0;i<n;i++){
   if(i<=N+1)a[i]=Math.random()*2-1;else{const p=(1-fr)*a[i-N]+fr*a[i-N-1],q=(1-fr)*a[i-N-1]+fr*(a[i-N-2]||0);a[i]=.498*(p+q)}
   const k=at+i;if(k>=o.length)break;const g=i<hold?1:1-(i-hold)/fade;o[k]=Math.max(-32767,Math.min(32767,o[k]+a[i]*v*g))}
