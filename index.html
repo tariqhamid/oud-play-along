@@ -61,18 +61,39 @@ select{max-width:190px}svg text.s{fill:var(--soft)}svg text.w{fill:#fff;font-wei
 @media(prefers-reduced-motion:reduce){#beats i.on,#big i.on{animation:none}}
 #hd button{padding:2px 10px;min-height:32px}
 #fl svg{display:block;width:100%}#fl.min svg{display:none}
+#more{display:none}
+/* phones: short toolbar, neck fixed to an edge, music in the space that is left */
+@media (max-width:700px) and (orientation:portrait),(max-height:500px) and (orientation:landscape){
+ #bar{padding:6px 8px;gap:6px;flex-wrap:wrap;justify-content:flex-start}
+ #more{display:block}#bar button{padding:6px 10px;min-height:44px;min-width:44px}#play{min-width:72px!important}
+ #bar select{font-size:16px;min-height:44px}
+ #songl{flex:1 1 90px;min-width:0;font-size:0}#songl select{width:100%;max-width:none;min-width:0}
+ #bar:not(.open) .opt{display:none}
+ #snd{flex:1 0 100%;font-size:11px;line-height:1.1}
+ #big{gap:6px}#big i{height:22px;font-size:14px;line-height:18px}
+ main{padding:12px 8px 70vh}section{margin:10px 0;padding:8px 4px}
+ #fl{left:0;right:0;bottom:0;transform:none;width:100%;max-width:none;min-width:0;resize:none;border-radius:12px 12px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+ #hd{cursor:default;touch-action:auto;padding:4px 6px 4px 10px;height:46px}#say{font-size:14px;min-height:0;max-height:36px;overflow:hidden}
+}
+@media (max-height:500px) and (orientation:landscape){
+ #big{display:none}#snd{flex:0 1 auto}
+ body:not(.nomin) main{margin:0;max-width:none;padding-right:calc(46vw + 12px)}
+ #fl{left:auto;width:46vw;border-radius:12px 0 0 0}
+ #fl svg{max-height:calc(100vh - 120px)}
+}
 </style>
 </head>
 <body>
 <div id="bar">
-<label>Piece <select id="song"></select></label>
+<label id="songl">Piece <select id="song" aria-label="Piece"></select></label>
 <button id="prev" aria-label="Previous note">◀</button><button id="play">Play</button><button id="next" aria-label="Next note">▶</button>
-<label>Part <select id="part"></select></label>
-<label id="keyl">Key <select id="key"></select></label>
-<label>Tempo <input id="bpm" type="range" min="20" max="140" value="40"><span id="bv">40</span></label>
-<label><input id="loop" type="checkbox">Loop</label>
-<label id="rampl"><input id="ramp" type="checkbox">+5 each run</label>
-<label><input id="follow" type="checkbox" checked>Follow</label>
+<button id="more" aria-expanded="false" aria-label="More settings">More</button>
+<label class="opt">Part <select id="part"></select></label>
+<label class="opt" id="keyl">Key <select id="key"></select></label>
+<label class="opt">Tempo <input id="bpm" type="range" min="20" max="140" value="40"><span id="bv">40</span></label>
+<label class="opt"><input id="loop" type="checkbox">Loop</label>
+<label class="opt" id="rampl"><input id="ramp" type="checkbox">+5 each run</label>
+<label class="opt"><input id="follow" type="checkbox" checked>Follow</label>
 <span id="snd" hidden></span>
 <div id="big" role="img" aria-label="Beat beacon: one box for each beat in the bar"></div>
 </div>
@@ -91,7 +112,7 @@ select{max-width:190px}svg text.s{fill:var(--soft)}svg text.w{fill:#fff;font-wei
 <p>Printed sheets often leave out the number 1 and fit a different number of bars on each line. To compare a sheet with this page, match the bar numbers, not the lines.</p>
 </div>
 <div id="music"></div>
-<p>Version 6</p>
+<p>Version 7</p>
 </main>
 <div id="fl" role="region" aria-label="Floating fretboard">
 <div id="hd"><span id="say">Press Play, or click a note</span><span id="beats" role="img" aria-label="Beat lights"></span><button id="min" aria-expanded="true" aria-label="Hide neck">Hide</button></div>
@@ -271,10 +292,11 @@ function load(id,key=0){
  $('key-top').hidden=!song.chords;$('rep').hidden=!song.S.some(a=>a[4]);
  draw();setSeq();$('dots').innerHTML='';$('say').textContent='Press Play, or click a note';
 }
+const side=matchMedia('(max-height:500px) and (orientation:landscape)'),docked=matchMedia('(max-width:700px) and (orientation:portrait),(max-height:500px) and (orientation:landscape)');
 // keep the playing line in the space the toolbar and floating neck leave free
 function reveal(force){
  const s=$('s'+E[cur].i),f=$('fl').getBoundingClientRect(),top0=$('bar').offsetHeight,H=innerHeight;
- let a=top0,b=H;const above=f.top-top0,below=H-f.bottom;if(above>=below)b=f.top;else a=f.bottom;
+ let a=top0,b=H;const above=f.top-top0,below=H-f.bottom;if(!side.matches){if(above>=below)b=f.top;else a=f.bottom}
  let r=s.getBoundingClientRect();if(r.height>b-a)r=s.querySelector('.sc').getBoundingClientRect();
  const smooth=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
  if(force||r.top<a||(r.bottom>b+1&&r.height<=b-a))scrollTo({top:scrollY+r.top-a-Math.max(0,(b-a-r.height)/2),behavior:smooth});
@@ -291,7 +313,7 @@ function pluck(e,t){
 }
 // iPhone and iPad mute or block Web Audio in several situations, so there the tune is rendered to an
 // ordinary recording and played by a media element. Add ?media to the address to use this anywhere.
-const VERSION='Version 6';let RATE=44100;const useMedia=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)||/[?&]media/.test(location.search);
+const VERSION='Version 7';let RATE=44100;const useMedia=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)||/[?&]media/.test(location.search);
 let el=null,elUrl='',line=[],lights=[],endT=0;
 function mixInto(o,e,t){
  const d=D[e.k],len=e.ring*30/+$('bpm').value,hz=440*2**((OPEN[d[2]]+d[3]-69)/12),P=RATE/hz-.5,N=Math.floor(P),fr=P-N,n=Math.floor(RATE*(len+.35)),a=new Float32Array(n),v=(e.b?.5:.65)*32767,at=Math.round(t*RATE),hold=len*RATE,fade=.35*RATE;
@@ -371,15 +393,16 @@ addEventListener('keydown',e=>{
 // drag and hide
 const fl=$('fl');let dr=null;
 const put=(x,y)=>{fl.style.transform='none';fl.style.bottom='auto';fl.style.left=Math.max(0,Math.min(innerWidth-fl.offsetWidth,x))+'px';fl.style.top=Math.max(0,Math.min(innerHeight-fl.offsetHeight,y))+'px'};
-$('hd').onpointerdown=e=>{if(e.target.closest('button'))return;const r=fl.getBoundingClientRect();dr=[e.clientX-r.left,e.clientY-r.top];$('hd').setPointerCapture(e.pointerId)};
+$('hd').onpointerdown=e=>{if(docked.matches||e.target.closest('button'))return;const r=fl.getBoundingClientRect();dr=[e.clientX-r.left,e.clientY-r.top];$('hd').setPointerCapture(e.pointerId)};
 $('hd').onpointermove=e=>{if(dr)put(e.clientX-dr[0],e.clientY-dr[1])};
 $('hd').onpointerup=$('hd').onpointercancel=()=>{if(dr){dr=null;if(cur>=0&&$('follow').checked)reveal(true)}};
-$('min').onclick=()=>{const m=fl.classList.toggle('min');$('min').textContent=m?'Show':'Hide';$('min').setAttribute('aria-label',m?'Show neck':'Hide neck');$('min').setAttribute('aria-expanded',!m);if(fl.style.top)put(fl.offsetLeft,fl.offsetTop)};
+$('min').onclick=()=>{const m=fl.classList.toggle('min');$('min').textContent=m?'Show':'Hide';$('min').setAttribute('aria-label',m?'Show neck':'Hide neck');$('min').setAttribute('aria-expanded',!m);document.body.classList.toggle('nomin',m);if(fl.style.top)put(fl.offsetLeft,fl.offsetTop);if(cur>=0&&$('follow').checked)reveal(true)};
+$('more').onclick=()=>{const o=$('bar').classList.toggle('open');$('more').textContent=o?'Less':'More';$('more').setAttribute('aria-expanded',o);if(cur>=0&&$('follow').checked)reveal(true)};
 for(const[t,d]of[['Pieces',0],['Speed drills',1]]){const g=document.createElement('optgroup');g.label=t;for(const k in SONGS)if((SONGS[k].drill||0)===d)g.append(new Option(SONGS[k].name,k));$('song').append(g)}
 const route=()=>{const id=location.hash.slice(1),k=SONGS[id]?id:'canon';if(SONGS[k]===song)return;load(k);$('bpm').value=song.bpm;$('bpm').oninput();scrollTo(0,0)};
 if(useMedia){$('snd').hidden=false;$('snd').textContent=VERSION+' · sound ready'}
 addEventListener('hashchange',route);route();
-addEventListener('resize',()=>{if(fl.style.top)put(fl.offsetLeft,fl.offsetTop)});
+addEventListener('resize',()=>{if(docked.matches)fl.removeAttribute('style');else if(fl.style.top)put(fl.offsetLeft,fl.offsetTop);if(docked.matches&&cur>=0&&$('follow').checked)reveal()});
 </script>
 </body>
 </html>
