@@ -40,7 +40,7 @@ label{display:flex;gap:6px;align-items:center}
 section{margin:14px 0;padding:10px 8px;background:var(--card);border:1px solid var(--line);border-radius:12px}
 section.on{border-color:var(--mel)}
 h2{font-size:16px;margin:0}.pass{margin-left:12px;color:var(--mel);font-weight:600}.hint{font-size:14px;margin:0}
-.sc{overflow-x:auto}.sc svg{display:block;width:100%;min-width:600px}
+.sc{overflow-x:auto}.sc svg{display:block;width:100%;min-width:600px}@media(max-width:700px) and (orientation:portrait),(max-height:500px) and (orientation:landscape){.sc svg.dense{min-width:800px}}
 svg text{fill:var(--ink);font-family:system-ui,sans-serif;text-anchor:middle;dominant-baseline:central}
 select{max-width:190px}svg text.s{fill:var(--soft)}svg text.w{fill:#fff;font-weight:700}
 .nt{cursor:pointer}.nt .bg{fill:transparent}.nt:hover .bg{fill:var(--neck)}.nt.now .bg{fill:var(--now)}
@@ -138,6 +138,7 @@ const EX53={...CANON,F4:['Fa♯',1,3,2,2]};
 // Bars are split by |. A note is its key, ":" and its length in eighths; ~ ties it to the note before.
 const even=(t,d)=>{const a=t.split(' '),n=8/d;return a.map((k,i)=>(i&&i%n===0?'| ':'')+k+':'+d).join(' ').replace(/ \| /g,'|')};
 const run=t=>t.split('|').map(b=>b.split(' ').map(n=>n.includes(':')?n:n+':.5').join(' ')).join('|');
+const CANON_V={B5:['Si',11,0,4,4],A5:['La',10,0,2,2],G5:['Sol',9,0,0,0],F5:['Fa♯',8,1,4,4],E5:['Mi',7,1,2,2],D5:['Re',6,1,0,0],C5:['Do',5,2,3,3],B4:['Si',4,2,2,2],A4:['La',3,2,0,0],G4:['Sol',2,3,3,3],E4:['Mi',0,3,0,0],D6b:['Re',13,0,7,3],F4:['Fa♯',1,3,2,2],D6c:['Re',13,0,7,1],E6a:['Mi',14,0,9,3],C6:['Do',12,0,5,4],B5a:['Si',11,0,4,3],A5a:['La',10,0,2,1],E6:['Mi',14,0,9,4],D6:['Re',13,0,7,2],F6a:['Fa♯',15,0,11,3],G6:['Sol',16,0,12,4],D6a:['Re',13,0,7,4],B5b:['Si',11,0,4,1],C6a:['Do',12,0,5,2],E5a:['Mi',7,1,2,1],F5a:['Fa♯',8,1,4,3],D4:['Re',-1,4,3,3],C4:['Do',-2,4,1,1],B4a:['Si',4,2,2,1],E6b:['Mi',14,0,9,2],F6:['Fa♯',15,0,11,4],F5n:['Fa♮',8,1,3,3],F6n:['Fa♮',15,0,10,2],E6c:['Mi',14,0,9,1]};
 const SONGS={
 canon:{name:'Canon in D',title:'Canon in D for one Turkish oud',bpm:40,sharp:1,keys:[['Sounds in D',CANON]],order:[0,1,2,3,4],
 intro:'<p>The main themes of Pachelbel’s Canon. The music is written in Sol, which sounds in Re (D) on a Turkish oud. <b style="color:var(--bass)">Orange</b> is the bass, <b style="color:var(--mel)">green</b> is the melody.</p>',
@@ -146,6 +147,43 @@ S:[['Intro: bass alone','One note per beat. This bass line runs under everything
 ['Phrase 2: bass and melody','Same bass, with the melody lower down.',even('G4 G5 D4 F5 E4 E5 B3 D5 C4 C5 G3 B4 C4 C5 D4 A4',1),'x'],
 ['Phrase 3: melody alone','Even notes: strike down, up, down, up.',even('G4 B4 D5 C5 B4 G4 B4 A4 G4 E4 G4 D5 C5 E5 D5 C5',1),'m'],
 ['Ending: let it ring','Hold each finger down as you add the next note.',even('G3 G4 B4 G5',2),'e']]},
+'canon-violin':{name:'Canon in D: full melody',title:'Canon in D, the full melody, for one Turkish oud',bpm:40,sharp:1,bar0:3,rests:1,frets:12,open0:1,keys:[['Sounds in D',CANON_V]],order:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34],
+intro:"<p>The whole tune of Pachelbel’s Canon: the first violin part, moved down an octave so it sits well on one oud. All three violins in the original play this same tune, each starting two bars after the last. It is written in Sol, which sounds in Re (D) on a Turkish oud. Bars 1 and 2 are bass alone, so the tune starts at bar 3.</p><p>It starts easy, gets very fast in the middle, and calms down again. Use Part to learn one line at a time. The lines called Variation 1, 2, 8 and 12 are good ones to start with. A friend can play the bass under all of it, one note per beat: <b>Sol Re Mi Si Do Sol Do Re</b>, over and over. <b>Position 0</b> means an open string. Positions 8 to 12 are usually over the body, so find them by ear. The fingerings are suggestions.</p><p style=\"font-size:.85em\">Notes from the Mutopia Project edition by Michael Fischer v. Mollard (<a href=\"https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2047\">Mutopia 2015/09/02-2047</a>), licensed <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>. Changed here: first violin only, moved for Turkish oud, fingerings added, and the last three notes of bar 34 kept high, as in the handwritten copy in the Berlin State Library.</p>",
+S:[["Variation 1, bars 3–6 – the famous theme","One slow, even note per beat. Tremolo each note if you like. Your hand stays in first position until bar 9.","B5:2 A5:2 G5:2 F5:2|E5:2 D5:2 E5:2 F5:2|G5:2 F5:2 E5:2 D5:2|C5:2 B4:2 C5:2 A4:2"],
+["Variation 2, bars 7–8","Two notes per beat, down stroke then up stroke.","G4:1 B4:1 D5:1 C5:1 B4:1 G4:1 B4:1 A4:1|G4:1 E4:1 G4:1 D5:1 C5:1 E5:1 D5:1 C5:1"],
+["Variation 3, bars 9–10","Bar 9 climbs to position 7 on the Sol string. The open Re string that follows gives you time to move back.","B4:1 G4:1 A4:1 F5:1 G5:1 B5:1 D6b:1 D5:1|E5:1 C5:1 D5:1 B4:1 G4:1 G5:1 G5:1.5 F5:.5"],
+["Variation 4, bar 11","Four notes per beat from here. Practise it slowly: the last notes run up to position 9.","G5:.5 F5:.5 G5:.5 G4:.5 F4:.5 D5:.5 A4:.5 B4:.5 G4:.5 G5:.5 F5:.5 E5:.5 F5:.5 B5:.5 D6c:.5 E6a:.5"],
+["Variation 4, bar 12","A long run down. Start in second position, then move down one.","C6:.5 B5a:.5 A5a:.5 C6:.5 B5a:.5 A5:.5 G5:.5 F5:.5 E5:.5 D5:.5 C5:.5 B4:.5 A4:.5 C5:.5 B4:.5 A4:.5"],
+["Variation 5, bar 13","First position all the way.","G4:.5 A4:.5 B4:.5 C5:.5 D5:.5 A4:.5 D5:.5 C5:.5 B4:.5 E5:.5 D5:.5 C5:.5 D5:.5 C5:.5 B4:.5 A4:.5"],
+["Variation 5, bar 14","First position again.","G4:.5 E4:.5 E5:.5 F5:.5 G5:.5 F5:.5 E5:.5 D5:.5 C5:.5 B4:.5 A4:.5 E5:.5 D5:.5 E5:.5 D5:.5 C5:.5"],
+["Variation 6, bars 15–16","Slow and singing. Bar 16 is high on the Sol string, so slide up and take your time.","B4:1 B5:1 A5:2 r:1 G5:1 B5a:2|E6:2 D6:2 E6:2 F6a:2"],
+["Variation 6, bars 17–18","The first note is the highest in the piece: position 12, exactly halfway along the string.","G6:1 G5:1 F5:2 r:1 E5:1 G5:2|G5:3 G5:1 G5:1 C6:1 A5a:1 D6a:1"],
+["Variation 7, bar 19 – the fast one","The hardest part of the piece. Learn it one beat at a time, very slowly.","D6a:.5 B5b:.25 C6a:.25 D6a:.5 B5b:.25 C6a:.25 D6a:.25 D5:.25 E5a:.25 F5a:.25 G5:.25 A5a:.25 B5a:.25 C6:.25 B5a:.5 G5:.25 A5:.25 B5:.5 B4:.25 C5:.25 D5:.25 E5:.25 D5:.25 C5:.25 D5:.25 B4:.25 C5:.25 D5:.25"],
+["Variation 7, bar 20","Mostly in first position until the climb at the end.","C5:.5 E5:.25 D5:.25 C5:.5 B4:.25 A4:.25 B4:.25 A4:.25 G4:.25 A4:.25 B4:.25 C5:.25 D5:.25 E5:.25 C5:.5 E5:.25 D5:.25 E5:.5 F5:.25 G5:.25 D5:.25 E5:.25 F5:.25 G5:.25 A5:.25 B5:.25 C6a:.25 D6a:.25"],
+["Variation 7, bar 21","Start up at position 4, then drop back.","B5b:.5 G5:.25 A5:.25 B5:.5 A5:.25 G5:.25 A5:.25 F5:.25 G5:.25 A5:.25 B5:.25 A5:.25 G5:.25 F5:.25 G5:.5 E5:.25 F5:.25 G5:.5 G4:.25 A4:.25 B4:.25 C5:.25 B4:.25 A4:.25 B4:.25 G5:.25 F5:.25 G5:.25"],
+["Variation 7, bar 22","The last fast bar. First position all the way.","E5:.5 G5:.25 F5:.25 E5:.5 D5:.25 C5:.25 D5:.25 C5:.25 B4:.25 C5:.25 D5:.25 E5:.25 F5:.25 G5:.25 E5:.5 G5:.25 F5:.25 G5:.5 F5:.25 E5:.25 F5:.25 G5:.25 A5:.25 G5:.25 F5:.25 G5:.25 E5:.25 F5:.25"],
+["Variation 8, bars 23–24 – short notes","Play a note, then rest. Stop the string during each rest.","G5:1 r:1 F5:1 r:1 E5:1 r:1 G5:1 r:1|G4:1 r:1 G4:1 r:1 G4:1 r:1 A4:1 r:1"],
+["Variation 8, bars 25–26 – off the beat","Now the rest comes first, so you play on the “and”.","r:1 D5:1 r:1 D5:1 r:1 B4:1 r:1 D5:1|r:1 C5:1 r:1 B4:1 r:1 C5:1 r:1 A5:1"],
+["Variation 9, bar 27 – octave jumps","Pairs of the same note, high and low.","B5:.5 B4:.5 C5:.5 B4:.5 A4:.5 A5:.5 B5:.5 A5:.5 G5:.5 B4:.5 G4:.5 E5:.5 D5:.5 D4:.5 C4:.5 D4:.5"],
+["Variation 9, bar 28","Keep your hand in first position and let your strokes jump across the strings.","E4:.5 E5:.5 F5:.5 E5:.5 D5:.5 D4:.5 C4:.5 D4:.5 E4:.5 E5:.5 D5:.5 E5:.5 F5:.5 F4:.5 E4:.5 F4:.5"],
+["Variation 9, bar 29","The same idea, climbing.","G4:.5 G5:.5 A5:.5 G5:.5 F5:.5 F4:.5 G4:.5 F4:.5 E4:.5 E5:.5 D5:.5 E5:.5 F5:.5 F4:.5 B4:.5 A4:.5"],
+["Variation 9, bar 30","A short move up to reach position 5, then back.","G4:.5 G5:.5 A5:.5 C6:.5 B5a:.5 B4a:.5 D5:.5 B5a:.5 G5:.5 C6:.5 B5a:.5 C6:.5 A5:.5 D5:.5 C5:.5 D5:.5"],
+["Variation 10, bar 31 – repeated notes","Good right-hand practice. Keep all the strokes even.","B4:.5 D5:.5 D5:.5 D5:.5 D5:.5 D5:.5 D5:.5 D5:.5 B4:.5 B4:.5 B4:.5 B4:.5 B4:.5 B4:.5 D5:.5 D5:.5"],
+["Variation 10, bar 32","Carry on in the same way.","C5:.5 C5:.5 C5:.5 G5:.5 G5:.5 G5:.5 G5:.5 G5:.5 G5:.5 G5:.5 E5:.5 E5:.5 D5:.5 D5:.5 A5:.5 F5:.5"],
+["Variation 10, bar 33","The same rhythm, climbing to position 11.","D5:.5 B5:.5 B5:.5 B5:.5 A5:.5 A5:.5 A5:.5 A5:.5 G5:.5 G5:.5 G5:.5 G5:.5 D6a:.5 D6a:.5 D6a:.5 D6:.5"],
+["Variation 10, bar 34","Carry on in the same way.","E6:.5 E6:.5 E6:.5 E6:.5 D6:.5 D6:.5 D6:.5 D6:.5 E6:.5 E6:.5 E6:.5 E6b:.5 F6:.5 F6:.5 F6:.5 F6:.5"],
+["Variation 11, bar 35","One long note and two quick ones: “long, quick-quick”.","G5:.5 G4:.25 A4:.25 B4:.5 G4:.5 F4:.5 F5:.25 G5:.25 A5:.5 F5:.5 E5:.5 E4:.25 F4:.25 G4:.5 E4:.5 F4:.5 D5:.25 C5:.25 B4:.5 A4:.5"],
+["Variation 11, bar 36","First position all the way.","G4:.5 C5:.25 B4:.25 A4:.5 C5:.5 B4:.5 G4:.25 A4:.25 B4:.5 D5:.5 C5:.5 E5:.25 D5:.25 C5:.5 B4:.5 A4:.5 D5:.25 C5:.25 B4:.5 A4:.5"],
+["Variation 11, bar 37","The same rhythm, higher up.","B4:.5 G5:.25 F5:.25 G5:.5 B4:.5 D5:.5 D5:.25 E5:.25 F5:.5 D5:.5 B4:.5 G5:.25 A5:.25 B5:.5 G5:.5 B5:.5 B5:.25 A5:.25 G5:.5 F5:.5"],
+["Variation 11, bar 38","The last of the busy bars.","E5:.5 E5:.25 D5:.25 E5:.5 F5:.5 G5:.5 B5:.25 A5:.25 G5:.5 B5a:.5 C6:.5 G5:.25 F5:.25 E5:.5 E5:.5 D5:.5 A4:.5 D5:.5 D5:.5"],
+["Variation 12, bars 39–42 – calm again","Slow down and rest your hand. Long notes in first position.","D5:3 D5:1 G4:3 D5:1|C5:2 D5:2 C5:1 G4:1 G4:1.5 F4:.5|G4:1 G5:1 F5:2 E5:2 D5:2|G4:1.5 A4:.5 B4:2 E5:2 A4:1.5 A4:.5"],
+["Variation 13, bars 43–44","Dotted rhythm: long, then short. ♮ marks Fa natural, one position lower than Fa♯.","B4:1.5 B5a:.5 B5a:.5 C6:.5 B5a:.5 A5:.5 G5:1.5 G5:.5 G5:.5 A5:.5 G5:.5 F5:.5|E5:2 G5:2 G5:.5 F5n:.5 E5:.5 F5n:.5 D5:1.5 D5:.5"],
+["Variation 13, bars 45–46","The same rhythm, higher, then back down.","D5:1.5 D6:.5 D6:.5 E6:.5 D6:.5 C6:.5 B5a:1.5 B5a:.5 B5a:.5 C6:.5 B5a:.5 A5:.5|G5:.5 F5n:.5 E5:.5 F5n:.5 D5:1.5 D5:.5 C5:1 G5:1 F5:1.5 F5:.5"],
+["Variation 14, bars 47–48 – across the beat","Notes start between the beats. Watch the lights and keep counting.","G5:1 G5:2 F5:2 E5:2 D5:1|~D5:1 C5:2 B4:1 ~B4:1.5 A4:.5 A4:2"],
+["Variation 14, bars 49–50","The same idea, up at the top of the Sol string.","B4:1 B5:2 A5:1 G5:1 G6:2 F6n:1|E6c:2 G6:1 D6:1 E6:2 D6:2"],
+["Variation 14, bars 51–52","Coming back down.","D6:2 D5:1.5 C5:.5 B4:2 B5:1.5 A5:.5|G5:3 G5:1 G5:2 F5:2"],
+["Variation 15, bars 53–54 – octaves","High and low pairs, winding down.","G5:1 G4:1 F4:1 F5:1 E5:1 E4:1 D4:1 D5:1|C5:1 C6:1 B5a:1 B4:1 A4:1 E5:1 A4:1 A5:1"],
+["Ending, bars 55–57","Slow down at the very end and let the last note ring.","B5:1 B4:1 A4:1 A5:1 G5:1 G4:1 F4:1 F5:1|E5:1 E6:1 D6:1 D5:1 C5:1.5 A5:.5 D5:1 D5:1|D5:2 r:2 r:4"]]},
 misirlou:{name:'Misirlou',chords:{1:'D',9:'Gm',11:'D',13:'Cm',15:'D',17:'Gm',19:'F',21:'Bm',22:'A',23:'D',25:'Cm',27:'D',29:'Cm',31:'D',33:'Gm',34:'A',35:'D'},title:'Misirlou for Turkish oud',bpm:70,keys:[['As sheet (in A)',MIS_A],['In D',MIS_D]],order:[0,1,2,3,0,1,2,3,4,5,6,7,4,5,6,7,8],
 intro:'<p>The melody, credited to N. Roubanis (1934). Play section 1 twice, section 2 twice, then the coda. “Whole piece” does this for you. Your hand stays in one place, with one finger for each position. Pluck long notes as a fast, even tremolo so they keep sounding.</p>',
 S:[['Section 1, bars 1–4','Strike down on every note, except up on the last La of bar 2.','D:3 E:1 F:2 G:2|A:3 B:1 K:2 B:1 A:1|A:8|~A:8','m',{s:1}],
@@ -241,31 +279,32 @@ function draw(){
  let barNo=song.bar0||1;
  $('music').innerHTML=S.map((s,i)=>{
   const no=barNo;barNo+=s.bars.length;
-  const Y=k=>112-k*6,cnt=s.bars.reduce((a,b)=>a+b.length,0),clock={v:0},x1=s.m.s?14:0,w=Math.min(108,(850-x1-(s.m.e||[]).length*14)/(cnt+(s.bars.length-1)*.35)),x0=s.k==='e'?132:104+x1+w/2;
+  const hi=Math.max(0,...s.bars.flat().map(n=>n.k==='r'?0:(D[n.k][1]-11)*6+(s.bars[0].length>24?20:6)))*(song.open0||0),Y=k=>112-k*6,cnt=s.bars.reduce((a,b)=>a+b.length,0),clock={v:0},x1=s.m.s?14:0,w=Math.min(108,(850-x1-(s.m.e||[]).length*14)/(cnt+(s.bars.length-1)*.35)),x0=s.k==='e'?132:104+x1+w/2;
   let h='',body='',x=x0,j=0,last=null,tri=0;const bars=[];
-  const flush=()=>{if(last){const e=last,[nm,,,,f]=D[e.k];body+=`<g class="nt" id="n${e.id}" data-e="${e.id}" style="--c:var(${e.b?'--bass':'--mel'})" tabindex="0" role="button" aria-label="${nm}, ${place(e.k)}, ${f?'finger '+f:'open string'}"><rect class="bg" x="${e.x0-w/2+1}" y="6" width="${e.x1-e.x0+w-2}" height="252" rx="6"/>${e.g}</g>`;last=null}};
+  const flush=()=>{if(last){const e=last,[nm,,,,f]=D[e.k];body+=`<g class="nt" id="n${e.id}" data-e="${e.id}" style="--c:var(${e.b?'--bass':'--mel'})" tabindex="0" role="button" aria-label="${nm}, ${place(e.k)}, ${f?'finger '+f:'open string'}"><rect class="bg" x="${e.x0-w/2+1}" y="${6-hi}" width="${e.x1-e.x0+w-2}" height="${252+hi-(hi&&5)}" rx="6"/>${e.g}</g>`;last=null}};
   s.bars.forEach((b,bi)=>{
    const beams={};let at=0,grp=[],gb=-1;
    const close=()=>{if(grp.length>1)grp.forEach(v=>beams[v]=grp);grp=[]};
-   b.forEach((n,q)=>{const beat=Math.floor(at/2);if(n.d>1||beat!==gb)close();gb=beat;if(n.d<=1)grp.push(q);at+=n.d});close();
+   b.forEach((n,q)=>{const beat=Math.floor(at/2);if(n.k==='r'||n.d>1.5||beat!==gb)close();gb=beat;if(n.k!=='r'&&n.d<=1.5&&n.d!==4/3)grp.push(q);at+=n.d});close();
    b.forEach((n,q)=>{
-    if(n.k==='r'){h+=`<rect x="${x-8}" y="${Y(4)-6}" width="16" height="6" fill="var(--ink)"/>`+tx(x,176,'rest',14,'s');if(song.rests&&last){last.d+=n.d;last.mute=n.d;clock.v+=n.d}x+=w;return}
+    if(n.k==='r'){h+=(n.d===1?`<circle cx="${x-4}" cy="${Y(5)}" r="3" fill="var(--ink)"/><path d="M${x-5} ${Y(5)+1}q7 4 10 -4L${x-1} ${Y(2)}" fill="none" stroke="var(--ink)" stroke-width="1.8"/>`:`<rect x="${x-8}" y="${Y(4)-6}" width="16" height="6" fill="var(--ink)"/>`)+tx(x,176,'rest',14,'s');const v=last||(song.rests&&E.at(-1));if(song.rests){if(v){v.d+=n.d;v.mute=(v.mute||0)+n.d}clock.v+=n.d}x+=w;return}
     const [nm,st,,,f]=D[n.k],y=Y(st);let g='';
     if(!n.t){flush();const bass=s.k==='b'||(s.k==='x'&&j%2===0)||(s.k==='e'&&j===0);last={id:E.length,bar:bi,at:clock.v,i,j,k:n.k,d:0,b:bass,g:'',x0:x};E.push(last);j++}
-    const c=last.b?'--bass':'--mel',px=last.x1;last.d+=n.d;clock.v=Math.round((clock.v+n.d)*6)/6;last.x1=x;if(n.d===4/3&&++tri%3===0)h+=`<path d="M${x-2*w-8} 142v8H${x-w-12}M${x-w+12} 150H${x+8}v-8" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`+tx(x-w,150,'3',17);
+    const c=last.b?'--bass':'--mel',px=last.x1;last.d+=n.d;clock.v=Math.round((clock.v+n.d)*12)/12;last.x1=x;if(n.d===4/3&&++tri%3===0)h+=`<path d="M${x-2*w-8} 142v8H${x-w-12}M${x-w+12} 150H${x+8}v-8" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`+tx(x-w,150,'3',17);
     for(let v=-2;v>=st;v-=2)g+=ln(x-12,Y(v),x+12,Y(v),1,'--soft');
     for(let v=10;v<=st;v+=2)g+=ln(x-12,Y(v),x+12,Y(v),1,'--soft');
     let up=st<4,e=y+(up?-38:38),m=beams[q];
     if(m){const o=m.map(v=>D[b[v].k][1]);up=o.reduce((a,v)=>a+v)/o.length<4;e=up?Y(Math.max(...o))-26:Y(Math.min(...o))+26}
     const dx=up?6.5:-6.5,nb=m&&m.includes(q+1);
-    if(nb){h+=ln(x+dx,e,x+w+dx,e,5);if(n.d===.5&&b[q+1].d===.5)h+=ln(x+dx,e+(up?8:-8),x+w+dx,e+(up?8:-8),5)}
+    if(nb)h+=ln(x+dx,e,x+w+dx,e,5);
+    if(m)[.5,.25].forEach((v,l)=>{if(n.d>v)return;const z=e+(up?8:-8)*(l+1);if(nb&&b[q+1].d<=v)h+=ln(x+dx,z,x+w+dx,z,5);else if(!(m.includes(q-1)&&b[q-1].d<=v))h+=ln(x+dx,z,x+dx+(m.includes(q-1)?-9:9),z,5)});
     if(n.d<8)g+=ln(x+dx,y,x+dx,e,1.5);
-    if(n.d===1&&!m)g+=`<path d="M${x+dx} ${e}q9 ${up?7:-7} 6 ${up?17:-17}" fill="none" stroke="var(--ink)" stroke-width="1.8"/>`;
+    if((n.d===1||n.d===1.5)&&!m)g+=`<path d="M${x+dx} ${e}q9 ${up?7:-7} 6 ${up?17:-17}" fill="none" stroke="var(--ink)" stroke-width="1.8"/>`;
     g+=`<ellipse class="hd" cx="${x}" cy="${y}" rx="7" ry="5.3" fill="${n.d>=4?'var(--card)':`var(${c})`}" stroke="var(${c})" stroke-width="2"/>`;
-    if(n.d%3===0)g+=`<circle cx="${x+13}" cy="${y-(st%2?0:4)}" r="2.2" fill="var(--ink)"/>`;
+    if(n.d%1.5===0)g+=`<circle cx="${x+13}" cy="${y-(st%2?0:4)}" r="2.2" fill="var(--ink)"/>`;
     if(n.t)g+=`<path d="M${px+8} ${y+8}Q${(px+x)/2} ${y+20} ${x-8} ${y+8}" fill="none" stroke="var(--ink)" stroke-width="1.3"/>`;
-    else{if(!song.sharp&&/[♯♭]/.test(nm))g+=tx(x-16,y-1,nm.slice(-1),18);
-     g+=tx(x,176,nm,15)+`<circle cx="${x}" cy="205" r="11.5" fill="var(${c})"/>`+tx(x,205,f,14,'w')+tx(x,233,CN[D[n.k][2]],14)+tx(x,249,D[n.k][3]||OPENPLACE,14)}
+    else{if(song.sharp?/♮/.test(nm)||(/♯/.test(nm)&&b.slice(0,q).some(v=>v.k!=='r'&&D[v.k][0]===nm.slice(0,-1)+'♮')):/[♯♭]/.test(nm))g+=tx(x-16,y-1,nm.slice(-1),18);
+     g+=tx(x,176,nm,15)+`<circle cx="${x}" cy="205" r="11.5" fill="var(${c})"/>`+tx(x,205,f,14,'w')+tx(x,233,CN[D[n.k][2]],14)+tx(x,249,D[n.k][3]||(song.open0?0:OPENPLACE),14)}
     last.g+=g;x+=w;
    });
    const gap=w*.35+(s.m.e&&s.m.e.includes(bi)?14:0);x+=gap;bars.push(x-w/2-(bi<s.bars.length-1?w*.175:w*.35-4));
@@ -276,12 +315,12 @@ function draw(){
 const R='--bass',dot2=v=>[3,5].map(k=>`<circle cx="${v}" cy="${Y(k)}" r="4" fill="var(${R})"/>`).join('');
   bars.forEach((v,q)=>{const e=s.m.e&&s.m.e.includes(q);top+=e?ln(v,Y(8)-1,v,Y(0)+1,7,R)+ln(v-8,Y(8),v-8,Y(0),2,R)+dot2(v-16):ln(v,Y(8),v,Y(0),v===end?2.5:1)});
   if(s.m.s)top+=ln(98,Y(8)-1,98,Y(0)+1,7,R)+ln(105,Y(8),105,Y(0),2,R)+dot2(113);
-  top+=tx(74,50,'Bar',13,'s');if(KX.ott)top+=tx(28,28,'<tspan font-weight="700" font-style="italic">8va</tspan>',18);if(song.chords)top+=tx(72,26,'Chord',13,'s');
+  top+=tx(74,50-hi,'Bar',13,'s');if(KX.ott)top+=tx(28,28,'<tspan font-weight="700" font-style="italic">8va</tspan>',18);if(song.chords)top+=tx(72,26,'Chord',13,'s');
   s.bars.forEach((_,q)=>{const c=song.chords&&song.chords[no+q];if(c)top+=`<text x="${(q?bars[q-1]:104)+8}" y="26" font-size="19" font-weight="700" style="text-anchor:start">${chord(c)}</text>`});
-  s.bars.forEach((_,q)=>top+=`<text x="${q?bars[q-1]:s.m.s?98:104}" y="50" font-size="17" font-style="italic" font-weight="600">${no+q}</text>`);
+  s.bars.forEach((_,q)=>top+=`<text x="${q?bars[q-1]:s.m.s?98:104}" y="${50-hi}" font-size="17" font-style="italic" font-weight="600">${no+q}</text>`);
   (s.m.v||[]).forEach(([a,b,t])=>{const p=a?bars[a-1]+7:102,q=bars[b]-1;top+=ln(p,12,q,12,3,R)+ln(p,12,p,38,3,R)+ln(q,12,q,38,3,R)+`<text x="${p+9}" y="29" font-size="26" font-weight="800" style="text-anchor:start;fill:var(${R})">${t}</text>`});
   top+=tx(40,176,'Note',13,'s')+tx(40,205,'Finger',13,'s')+tx(40,233,'String',13,'s')+tx(40,249,'Position',13,'s');
-  return `<section id="s${i}"><h2>${s.t}<span class="pass"></span></h2><p class="hint">${s.h}</p><div class="sc"><svg viewBox="0 0 1000 262"><g pointer-events="none">${top}</g>${body}<g pointer-events="none">${h}</g></svg></div></section>`;
+  return `<section id="s${i}"><h2>${s.t}<span class="pass"></span></h2><p class="hint">${s.h}</p><div class="sc"><svg class="${w<40?"dense":""}" viewBox="0 ${-hi} 1000 ${262+hi}"><g pointer-events="none">${top}</g>${body}<g pointer-events="none">${h}</g></svg></div></section>`;
  }).join('');
  E.forEach(e=>{e.ring=S[e.i].k==='e'?(5-e.j)*2:S[e.i].k==='x'?2:e.d-(e.mute||0)});
 }
