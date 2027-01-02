@@ -63,7 +63,7 @@ svg text{fill:var(--ink);font-family:system-ui,sans-serif;text-anchor:middle;dom
 @keyframes beat{from{box-shadow:0 0 0 7px var(--b);filter:brightness(1.7)}to{box-shadow:0 0 0 0 transparent;filter:none}}
 @media(prefers-reduced-motion:reduce){#beats i.on,#big i.on{animation:none}}
 #hd button{padding:2px 10px;min-height:32px}
-#fl svg{display:block;width:100%}#fl.min svg{display:none}#fl.wait{visibility:hidden}
+#fl svg{display:block;width:100%}#fl.min svg,#fl.min #nv{display:none}#nv{display:flex;align-items:center;gap:10px;padding:2px 8px 6px;font-size:12px;line-height:1.2;color:var(--soft)}#sw{display:flex;flex:none}#sw button{padding:2px 12px;min-height:32px;font-size:14px;border-radius:8px 0 0 8px}#sw button+button{border-radius:0 8px 8px 0;border-left:0}#sw button[aria-pressed=true]{background:var(--mel);border-color:var(--mel);color:#fff;font-weight:600}#fl.wait{visibility:hidden}
 #more{display:none}
 #intro table.tight td,#intro table.tight th{padding:4px 5px;font-size:13px}
 /* small computer windows: keep the toolbar in two rows */
@@ -86,10 +86,12 @@ svg text{fill:var(--ink);font-family:system-ui,sans-serif;text-anchor:middle;dom
  #metro{display:none}
  body:not(.nomin) main{margin:0;max-width:none;padding-right:calc(46vw + 12px)}
  #fl{left:auto;width:46vw;border-radius:12px 0 0 0}
- #fl svg{max-height:calc(100vh - 120px)}
+ #fl svg{max-height:calc(100vh - 150px)}#nv{padding-bottom:3px}
 }
 #vids,#sheet{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px;margin:12px 0}#vids h2,#sheet>h2{font-size:18px;margin:0 0 8px}#vids p{margin:10px 0 0;color:var(--soft)}.vl{display:flex;flex-wrap:wrap;gap:8px}.vl a,.vl button{min-height:0;display:inline-block;padding:9px 12px;border:2px solid var(--mel);border-radius:8px;color:var(--ink);text-decoration:none}.vl a.on,.vl button[aria-expanded=true]{background:var(--mel);color:#fff}.vb{scroll-margin:190px 0 90px}.vb video{display:block;width:100%;max-width:640px;max-height:70vh;margin-top:12px;border-radius:8px;background:#000}
 #shbox{margin-top:14px}.sh .sys{display:block;width:100%;height:auto;margin:0 0 4px;break-inside:avoid}.sh path,.sh circle{fill:var(--ink)}.sh path.l{fill:none;stroke:var(--ink)}.sh path.o{fill:none;stroke:var(--ink);stroke-width:1.6}.sh h2{font-size:22px;text-align:center}.shb{display:flex;justify-content:space-between;gap:12px;margin:2px 0 10px;font-size:15px}.sh p{color:var(--ink);margin:10px 0 0;max-width:none}.shk{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px}.shk svg{vertical-align:middle}.sh text.no,.sh text.lab,.sh text.en,.sh text.ott{text-anchor:start}.sh text.no{fill:var(--soft)}.sh text.lab{font-weight:600}.sh text.ts{font-weight:800;font-family:Georgia,serif}.sh text.tr,.sh text.ott{font-style:italic}.sh text.f{fill:var(--soft)}
+/* short screens: the Oud / Guitar switch goes beside the neck, so the music keeps its space */
+@media (min-height:501px) and (max-height:600px),(max-height:500px) and (orientation:portrait){#fl:not(.min){display:grid;grid-template-columns:auto 1fr}#hd{grid-column:1/3}#nv{grid-area:2/1;padding:0 0 0 6px}#nl{display:none}#sw{flex-direction:column}#sw button,#sw button+button{padding:2px 6px;min-height:40px;font-size:13px;border:1px solid var(--line);border-radius:8px 8px 0 0}#sw button+button{border-radius:0 0 8px 8px;border-top:0}#fl svg{grid-area:2/2;min-width:0}}
 </style>
 </head>
 <body>
@@ -128,7 +130,8 @@ svg text{fill:var(--ink);font-family:system-ui,sans-serif;text-anchor:middle;dom
 </main>
 <div id="fl" role="region" aria-label="Floating fretboard">
 <div id="hd"><span id="say">Press Play, or click a note</span><span id="mini"><span>Metronome</span><span id="beats" role="img" aria-label="Metronome beat lights"></span></span><button id="min" aria-expanded="true" aria-label="Hide neck">Hide</button></div>
-<svg id="neck" viewBox="0 0 640 236" role="img" aria-label="Oud neck showing the current and next note"></svg>
+<svg id="neck" viewBox="0 0 640 218" role="img" aria-label="Oud neck showing the current and next note"></svg>
+<div id="nv"><span id="sw" role="group" aria-label="Neck to show"><button id="vo" aria-pressed="true">Oud</button><button id="vg" aria-pressed="false">Guitar</button></span><span id="nl"></span></div>
 </div>
 <script>
 const $=q=>document.getElementById(q);
@@ -2265,15 +2268,41 @@ function drawNeck(){
  h+=tx(n>4?70:78,18,'open',13,'s')+ln(98,36,98,214,5);
  CN.forEach((c,r)=>h+=ln(60,ny(r),628,ny(r),1+r*.35,'--soft')+tx(30,ny(r),c,14));
  if(n>7)h+=`<path d="M${(nx(7)+nx(8))/2} 36V214" stroke="var(--bass)" stroke-width="2" stroke-dasharray="6 5"/>`;
- $('neck').innerHTML=h+tx(340,227,'Dashed ring = next note'+(n>7?'. Dashed line = where the body usually starts':''),11.5,'s')+'<g id="dots"></g>'}
+ $('neck').innerHTML=h+'<g id="dots"></g>';$('nl').textContent='Dashed ring = next note.'+(n>7?' Dashed line = where the body usually starts.':'')}
+// guitar view: the same sounding notes on a guitar in normal tuning (E A D G B E)
+let guitar=false,G=null;
+const GO=[64,59,55,50,45,40],GN=['high E','B','G','D','A','low E'],SH=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'],FL=['C','D♭','D','E♭','E','F','G♭','G','A♭','A','B♭','B'];
+// for every note choose string, fret and finger so that the hand moves as little as possible
+function guitarMap(){
+ const at=e=>{const d=D[e.k],c=d[5]||0;let m=OPEN[d[2]]+(d[6]||d[3]),up=0;while(m<40){m+=12;up=1}return{m,up,mid:Math.abs(c)>=20,nm:(d[0].includes('♭')?FL:SH)[m%12]}};
+ const memo={},opts=m=>memo[m]||(memo[m]=GO.flatMap((o,s)=>{const f=m-o;if(f<0||f>14)return[];if(!f)return Array.from({length:12},(_,i)=>({s,f,h:i+1,g:0,c:0}));return[1,2,3,4].filter(g=>f-g>=0).map(g=>({s,f,h:f-g+1,g,c:.06*f+.3*(f-g)+(g===4?.05:0)}))}));
+ let prev=null;const back=[],notes=E.map(at);
+ notes.forEach(n=>{const o=opts(n.m),c=[],b=[];o.forEach((v,i)=>{let best=0,w=0;if(prev){best=Infinity;prev.o.forEach((p,j)=>{const t=prev.c[j]+(p.h!==v.h?1.5+.5*Math.abs(p.h-v.h):0)+.15*Math.abs(p.s-v.s)+(p.g&&p.g===v.g&&p.s!==v.s&&p.f===v.f?.4:0);if(t<best){best=t;w=j}})}c[i]=best+v.c;b[i]=w});back.push({o,b});prev={o,c}});
+ const r=[];if(prev){let i=prev.c.indexOf(Math.min(...prev.c));for(let q=notes.length-1;q>=0;q--){r[q]={...notes[q],...back[q].o[i]};i=back[q].b[i]}}
+ r.frets=Math.max(5,...r.map(v=>v.f));return r}
+const gx=f=>f?98+(f-.5)*530/G.frets:78;
+function drawGuitar(){
+ G=guitarMap();const n=G.frets,w=530/n;let h=`<rect x="98" y="36" width="530" height="178" fill="var(--neck)"/>`;
+ for(const f of[3,5,7,9])if(f<=n)h+=`<circle cx="${gx(f)}" cy="125" r="7" fill="var(--line)"/>`;if(n>11)h+=`<circle cx="${gx(12)}" cy="95" r="7" fill="var(--line)"/><circle cx="${gx(12)}" cy="155" r="7" fill="var(--line)"/>`;
+ for(let f=1;f<=n;f++)h+=ln(98+f*w,36,98+f*w,214,3,'--soft')+tx(gx(f),18,f,15,'s');
+ h+=tx(70,18,'open',13,'s')+ln(98,36,98,214,7);
+ GN.forEach((c,r)=>h+=ln(60,ny(r),628,ny(r),1+r*.35,'--soft')+tx(30,ny(r),c,14));
+ $('neck').innerHTML=h+'<g id="dots"></g>';$('nl').textContent='Letters are the notes you hear. Dashed ring = next.'+(G.some(v=>v.mid)?' ≈ oud note is between frets.':'')+(G.some(v=>v.up)?' ⁺⁸ one octave up.':'')}
+const neck=()=>{G=null;guitar?drawGuitar():drawNeck();$('neck').setAttribute('aria-label',(guitar?'Guitar':'Oud')+' neck showing the current and next note')};
+// where a note sits on the neck in view
+const spot=q=>{const e=E[q],d=D[e.k];if(!guitar)return{x:nx(at(d)),y:ny(d[2]),s:d[2],f:d[3],g:d[4],n:d[0],har:d[6],c:e.b?'--bass':'--mel',wide:!!song.frets};const v=G[q];return{x:gx(v.f),y:ny(v.s),s:v.s,f:v.f,g:v.g,n:v.nm,c:e.b?'--bass':'--mel',wide:true}};
+const setView=v=>{guitar=v;$('vo').setAttribute('aria-pressed',!v);$('vg').setAttribute('aria-pressed',v);try{localStorage.setItem('neck',v?'guitar':'oud')}catch(e){}if(!song)return;neck();if(cur>=0)dots()};
+$('vo').onclick=()=>setView(false);$('vg').onclick=()=>setView(true);try{if(localStorage.getItem('neck')==='guitar')setTimeout(()=>{if(!guitar)setView(true)})}catch(e){}
 let cur=-1,pos=-1,seq=[];
 function dots(){
  const e=E[cur];if(!e)return;const s=S[e.i],held=[];
  if(s.k==='x'&&e.j%2)held.push(cur-1);if(s.k==='e')for(let q=1;q<=e.j;q++)held.push(cur-q);
  const np=after(pos),nxt=np<0?-1:seq[np];let h='';
- if(nxt>=0&&E[nxt].k!==e.k){const d=D[E[nxt].k];h+=(d[6]?`<path d="${DIA(nx(at(d)),ny(d[2]),19)}" `:`<circle cx="${nx(at(d))}" cy="${ny(d[2])}" r="16" `)+`fill="none" stroke="var(${E[nxt].b?'--bass':'--mel'})" stroke-width="2.5" stroke-dasharray="5 4"/>`}
- held.concat(cur).forEach(q=>{const v=E[q],d=D[v.k],n=q===cur;h+=`<g opacity="${n?1:.6}">`+(d[6]?`<path d="${DIA(nx(at(d)),ny(d[2]),n?19:15)}" fill`:`<circle cx="${nx(at(d))}" cy="${ny(d[2])}" r="${n?15:12}" fill`)+`="var(${v.b?'--bass':'--mel'})"/>${tx(nx(at(d)),ny(d[2]),d[4],n?17:14,'w')}${d[3]?song.frets?`<text x="${nx(at(d))}" y="${ny(d[2])+28}" font-size="17" font-weight="700" stroke="var(--neck)" stroke-width="5" paint-order="stroke">${d[0]}</text>`:tx(nx(at(d))+34,ny(d[2])-9,d[0],14):''}</g>`});
+ const shape=(p,r)=>p.har?`<path d="${DIA(p.x,p.y,r+4-(r<15))}" `:`<circle cx="${p.x}" cy="${p.y}" r="${r}" `;
+ if(nxt>=0){const a=spot(cur),p=spot(nxt);if(E[nxt].k!==e.k||p.x!==a.x||p.y!==a.y)h+=shape(p,p.har?15:16)+`fill="none" stroke="var(${p.c})" stroke-width="2.5" stroke-dasharray="5 4"/>`}
+ held.filter(q=>!guitar||spot(q).s!==spot(cur).s).concat(cur).forEach(q=>{const p=spot(q),n=q===cur;h+=`<g opacity="${n?1:.6}">`+shape(p,n?15:12)+`fill="var(${p.c})"/>${tx(p.x,p.y,p.g,n?17:14,'w')}${p.f?p.wide?`<text x="${p.x}" y="${p.y+28}" font-size="17" font-weight="700" stroke="var(--neck)" stroke-width="5" paint-order="stroke">${p.n}</text>`:tx(p.x+34,p.y-9,p.n,14):''}</g>`});
  $('dots').innerHTML=h;const d=D[e.k];
+ if(guitar){const v=G[cur];$('say').textContent=`${v.nm}${v.up?'⁺⁸':''}${v.mid?' ≈':''}: ${GN[v.s]} string, ${v.f?`fret ${v.f}, ${FN[v.g]} finger (${v.g})`:'open'}`;return}
  $('say').textContent=`${d[0]}: ${CN[d[2]]} string ${d[3]?`${d[3]}${low(d)?'↓':''}, ${FN[d[4]]} finger (${d[4]})${d[6]?', harmonic: touch, do not press':''}`:'open'}`;
 }
 
@@ -2305,7 +2334,7 @@ function load(id,key=0){
  $('beats').classList.toggle('many',song.num>6);$('beats').style.gridTemplateColumns=song.num>10?'repeat(6,14px)':'';
  $('rampl').hidden=!song.drill;$('ramp').checked=false;
  $('key-top').hidden=!song.chords||!!song.swing;$('rep').hidden=!song.S.some(a=>a[4]&&(a[4].s||a[4].e||a[4].v));
- drawNeck();draw();if(song.swing)E.forEach(e=>{const w=x=>{const b=Math.floor(x/2+1e-9)*2,f=x-b;return b+(f<1?f*4/3:4/3+(f-1)*2/3)},p=e.pre?w(e.at)-w(e.at-e.pre):0,a=w(e.at);e.d=w(e.at+e.d)-a;e.at=a;if(p)e.pre=p});setSeq();$('dots').innerHTML='';$('say').textContent='Press Play, or click a note';sheet();
+ draw();neck();if(song.swing)E.forEach(e=>{const w=x=>{const b=Math.floor(x/2+1e-9)*2,f=x-b;return b+(f<1?f*4/3:4/3+(f-1)*2/3)},p=e.pre?w(e.at)-w(e.at-e.pre):0,a=w(e.at);e.d=w(e.at+e.d)-a;e.at=a;if(p)e.pre=p});setSeq();$('dots').innerHTML='';$('say').textContent='Press Play, or click a note';sheet();
 }
 const side=matchMedia('(max-height:500px) and (orientation:landscape)'),docked=matchMedia('(max-width:700px) and (orientation:portrait),(max-height:500px) and (orientation:landscape)');
 // keep the playing line in the space the toolbar and floating neck leave free
@@ -2453,7 +2482,7 @@ $('cat').onchange=$('lev').onchange=fill;fill();
 const route=()=>{const id=location.hash.slice(1),k=SONGS[id]?id:'canon';if(SONGS[k]===song){$('song').value=k;return}if(!pick($('cat').value,$('lev').value).includes(k))$('cat').value=$('lev').value='';load(k);fill();$('bpm').value=song.bpm;$('bpm').oninput();scrollTo(0,0)};
 addEventListener('hashchange',route);route();
 // open the newest version if this copy is an old saved one; never once something has been played
-const VER='76';
+const VER='77';
 if(/(^|\.)github\.io$|^127\.0\.0\.1$/.test(location.hostname)){
  const fresh=()=>{if(cur<0&&!timer)fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(/^\d+$/.test(t)&&+t>+VER&&cur<0&&!timer&&!location.search.includes('v='+t))location.replace('?v='+t+location.hash)}).catch(()=>{})};
  fresh();document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresh()});
