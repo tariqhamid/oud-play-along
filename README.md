@@ -83,7 +83,7 @@ A single web page for practising on one Turkish oud. Choose pieces by category a
 - **Ya se van los pastores**: a traditional song from Asturias, Spain (Torner, 1920, number 442).
 - **Hüzzam Peşrev** (Seyfeddin Efendi, 1874–1927) and **Nihavent Peşrev “Mini Mini”** (Hüseyin Sadeddin Arel, 1880–1955).
 - **Triplet exercise**, **Finger exercise in makam Kürdi** and **Nihavent scale and thirds**: exercises by Baha Yetkin, used with his permission.
-- **Lesson videos** (`lessons/` and `videos/`): by Baha Yetkin, published with his permission. All rights in the videos stay with him.
+- **Lesson videos** (`lessons/` and `videos/`): by Baha Yetkin, only the ones he chose to share, with his permission. All rights in the videos stay with him.
 - **Sheet music** (`sheets/`): one PDF for each piece and key, made from the notes on the page. The music symbols are outlines from Noto Music, SIL Open Font License 1.1.
 - **Printed scores** (`scores/`): made by other people, mostly Yücel Usta and others at neyzen.com, and shown unchanged. All rights in the scores stay with their makers. The violin part of Canon in D is © 2009 Launceston Youth and Community Orchestra, CC BY-SA 3.0 AU.
 - **Exercise 53**: a scale speed drill by Baha Yetkin, from *Turkish Oud Method, Volume I* (© Baha Yetkin 2022, www.bahayetkin.com)
