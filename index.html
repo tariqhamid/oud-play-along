@@ -2150,6 +2150,7 @@ $('more').onclick=()=>{const o=$('bar').classList.toggle('open');$('more').textC
 const CATS={
 'Arabic':'lamma shalabiya helwa zourouni badr nakhal salma biladi mahla samai ten-beats',
 'Turkish':'uskudar kadife entarisi baharin vucud sehnaz gulnihal yuzundur sadeyledi gelse karlidag darildin nihavent-semai huseyni-semai mahur-semai kurdi-longa ussak-semai mahur-pesrev acem-semai kurdi-semai rast-pesrev hicaz-pesrev huseyni-pesrev nihavent-pesrev acem-pesrev vasilaki-pesrev kurdi-pesrev hicazkar-pesrev muhayyer-pesrev muhayyerkurdi-pesrev neva-pesrev suzidil-pesrev aldi-beni hicaz-express sarigelin nikriz nine-beats uskudar-drill sehnaz-drill exercise53',
+'Turkish choir':'yuzundur darildin gulnihal karlidag gelse',
 'Greek and Jewish':'misirlou misirlou-1941 misirlou-one misirlou-surf misirlou-drill hava',
 'Indian':'yaman darbari raghupati bhairav',
 'Spanish and flamenco':'elvito lagrima capricho sorstudy romance alhambra solea asturias',
@@ -2178,7 +2179,7 @@ $('cat').onchange=$('lev').onchange=fill;fill();
 const route=()=>{const id=location.hash.slice(1),k=SONGS[id]?id:'canon';if(SONGS[k]===song){$('song').value=k;return}if(!pick($('cat').value,$('lev').value).includes(k))$('cat').value=$('lev').value='';load(k);fill();$('bpm').value=song.bpm;$('bpm').oninput();scrollTo(0,0)};
 addEventListener('hashchange',route);route();
 // open the newest version if this copy is an old saved one; never once something has been played
-const VER='72';
+const VER='73';
 if(/(^|\.)github\.io$|^127\.0\.0\.1$/.test(location.hostname)){
  const fresh=()=>{if(cur<0&&!timer)fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(/^\d+$/.test(t)&&+t>+VER&&cur<0&&!timer&&!location.search.includes('v='+t))location.replace('?v='+t+location.hash)}).catch(()=>{})};
  fresh();document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresh()});
