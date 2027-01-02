@@ -85,6 +85,7 @@ A single web page for practising on one Turkish oud. Choose pieces by category a
 - **Triplet exercise**, **Finger exercise in makam Kürdi** and **Nihavent scale and thirds**: exercises by Baha Yetkin, used with his permission.
 - **Lesson videos** (`lessons/` and `videos/`): by Baha Yetkin, published with his permission. All rights in the videos stay with him.
 - **Sheet music** (`sheets/`): one PDF for each piece and key, made from the notes on the page. The music symbols are outlines from Noto Music, SIL Open Font License 1.1.
+- **Printed score of Yine Bir Gülnihal** (`scores/`): by Yücel Usta, from neyzen.com. All rights in the score stay with its maker.
 - **Exercise 53**: a scale speed drill by Baha Yetkin, from *Turkish Oud Method, Volume I* (© Baha Yetkin 2022, www.bahayetkin.com)
 - **Speed drills** for Canon in D, Misirlou and Üsküdar’a, written for this page, with an option to raise the tempo by 5 after every run
 

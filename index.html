@@ -88,7 +88,7 @@ svg text{fill:var(--ink);font-family:system-ui,sans-serif;text-anchor:middle;dom
  #fl{left:auto;width:46vw;border-radius:12px 0 0 0}
  #fl svg{max-height:calc(100vh - 150px)}#nv{padding-bottom:3px}
 }
-#vids,#sheet{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px;margin:12px 0}#vids h2,#sheet>h2{font-size:18px;margin:0 0 8px}#vids p{margin:10px 0 0;color:var(--soft)}.vl{display:flex;flex-wrap:wrap;gap:8px}.vl a,.vl button{min-height:0;display:inline-block;padding:9px 12px;border:2px solid var(--mel);border-radius:8px;color:var(--ink);text-decoration:none}.vl a.on,.vl button[aria-expanded=true]{background:var(--mel);color:#fff}.vb{scroll-margin:190px 0 90px}.vb video{display:block;width:100%;max-width:640px;max-height:70vh;margin-top:12px;border-radius:8px;background:#000}
+#vids,#sheet{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px;margin:12px 0}#vids h2,#sheet>h2{font-size:18px;margin:0 0 8px}#shn{margin:10px 0 0;font-size:14px}#vids p{margin:10px 0 0;color:var(--soft)}.vl{display:flex;flex-wrap:wrap;gap:8px}.vl a,.vl button{min-height:0;display:inline-block;padding:9px 12px;border:2px solid var(--mel);border-radius:8px;color:var(--ink);text-decoration:none}.vl a.on,.vl button[aria-expanded=true]{background:var(--mel);color:#fff}.vb{scroll-margin:190px 0 90px}.vb video{display:block;width:100%;max-width:640px;max-height:70vh;margin-top:12px;border-radius:8px;background:#000}
 #shbox{margin-top:14px}.sh .sys{display:block;width:100%;height:auto;margin:0 0 4px;break-inside:avoid}.sh path,.sh circle{fill:var(--ink)}.sh path.l{fill:none;stroke:var(--ink)}.sh path.o{fill:none;stroke:var(--ink);stroke-width:1.6}.sh h2{font-size:22px;text-align:center}.shb{display:flex;justify-content:space-between;gap:12px;margin:2px 0 10px;font-size:15px}.sh p{color:var(--ink);margin:10px 0 0;max-width:none}.shk{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px}.shk svg{vertical-align:middle}.sh text.no,.sh text.lab,.sh text.en,.sh text.ott{text-anchor:start}.sh text.no{fill:var(--soft)}.sh text.lab{font-weight:600}.sh text.ts{font-weight:800;font-family:Georgia,serif}.sh text.tr,.sh text.ott{font-style:italic}.sh text.f{fill:var(--soft)}
 /* phones: names on two lines, to leave room for the help text */
 @media (max-width:700px) and (orientation:portrait),(max-height:500px) and (orientation:landscape){#sw button{width:62px;padding:1px 4px;font-size:12px;line-height:1.1;min-height:34px}#nv{font-size:11px;gap:8px}}
@@ -115,7 +115,7 @@ svg text{fill:var(--ink);font-family:system-ui,sans-serif;text-anchor:middle;dom
 <h1 id="title"></h1>
 <p id="levnote"></p>
 <section id="vids" hidden></section>
-<div id="sheet"><h2>Sheet music</h2><div class="vl"><button id="sho" aria-expanded="false" aria-controls="shbox">Show sheet music</button><a id="shp" target="_blank" rel="noopener">Open PDF</a></div><div id="shbox" hidden></div></div>
+<div id="sheet"><h2>Sheet music</h2><div class="vl"><button id="sho" aria-expanded="false" aria-controls="shbox">Show sheet music</button><a id="shp" target="_blank" rel="noopener">Open PDF</a><a id="shc" target="_blank" rel="noopener" hidden></a></div><p id="shn" hidden></p><div id="shbox" hidden></div></div>
 <div id="intro"></div>
 <p>Fingers: 1 index, 2 middle, 3 ring, 4 little, 0 open string. “Mi” with “3” under it means the Mi string, three semitones up from the nut. Strings use their Turkish written names. Click any note to hear it and start from there. Space plays and pauses; the arrow keys step. The numbered boxes at the top flash once on every beat, and beat 1 is orange.</p>
 <p id="rep" hidden>Repeats: two dots before a bar line mean go back to the bar line with two dots after it and play again. Under a bracket marked <b>1.</b>, play that ending the first time. The second time, skip it and play the ending marked <b>2.</b> “Whole piece” does all of this for you.</p>
@@ -2338,7 +2338,10 @@ function show(p){
 // the neck is hidden while the sheet is open, and comes back with Play
 let shOpen=false,shW=0,shMin=false;
 const neckBack=()=>{if(shMin&&fl.classList.contains('min'))$('min').click();shMin=false};
-function sheet(){const k=+$('key').value||0;$('shp').href='sheets/'+songId()+(k?'-'+(k+1):'')+'.pdf';shW=0;sheetFit()}
+// printed scores by other people, unchanged and with credit: [button, file, note]
+const SCORES={gulnihal:['Printed score with the words','scores/yine-bir-gulnihal.pdf','The printed score is by Yücel Usta, from <a href="https://www.neyzen.com/" target="_blank" rel="noopener">neyzen.com</a>. It starts with a shorter interlude than this page, and it has the words of both verses.']};
+function sheet(){const c=SCORES[songId()];$('shc').hidden=$('shn').hidden=!c;if(c){$('shc').textContent=c[0];$('shc').href=c[1];$('shn').innerHTML=c[2]}
+ const k=+$('key').value||0;$('shp').href='sheets/'+songId()+(k?'-'+(k+1):'')+'.pdf';shW=0;sheetFit()}
 function sheetFit(){$('shbox').hidden=!shOpen;if(!shOpen)return;const W=Math.round(Math.max(470,Math.min(1040,$('shbox').clientWidth/.78)));if(W!==shW){shW=W;$('shbox').innerHTML=SHEET.html(W)}}
 function load(id,key=0){
  stop();ended=false;song=SONGS[id];$('fl').classList.toggle('wait',!!song.lesson);D=song.keys[key][1];KX=song.keys[key][2]||{};cur=pos=-1;
@@ -2497,7 +2500,7 @@ $('cat').onchange=$('lev').onchange=fill;fill();
 const route=()=>{const id=location.hash.slice(1),k=SONGS[id]?id:'canon';if(SONGS[k]===song){$('song').value=k;return}if(!pick($('cat').value,$('lev').value).includes(k))$('cat').value=$('lev').value='';load(k);fill();$('bpm').value=song.bpm;$('bpm').oninput();scrollTo(0,0)};
 addEventListener('hashchange',route);route();
 // open the newest version if this copy is an old saved one; never once something has been played
-const VER='78';
+const VER='79';
 if(/(^|\.)github\.io$|^127\.0\.0\.1$/.test(location.hostname)){
  const fresh=()=>{if(cur<0&&!timer)fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(/^\d+$/.test(t)&&+t>+VER&&cur<0&&!timer&&!location.search.includes('v='+t))location.replace('?v='+t+location.hash)}).catch(()=>{})};
  fresh();document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresh()});
